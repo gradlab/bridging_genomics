@@ -1,0 +1,46 @@
+population,downsample_rate,median_n_sequences,range_n_sequences,median_proportion,range_proportion
+Detected Only,100,27565.0,23506-32807,0.64,0.63-0.65
+Detected Only,50,13779.5,11751-16400,0.32,0.31-0.32
+Detected Only,25,6887.0,5873-8197,0.16,0.16-0.16
+Detected Only,10,2752.0,2346-3276,0.064,0.063-0.065
+Detected Only,5,1374.0,1171-1635,0.032,0.031-0.032
+Detected Only,4,1097.5,936-1308,0.025,0.025-0.026
+Detected Only,3,822.0,701-980,0.019,0.019-0.019
+Detected Only,2,546.5,467-652,0.013,0.012-0.013
+Detected Only,1,270.5,230-324,0.0063,0.0061-0.0064
+Symptomatic Only,100,26237.5,22461-31183,0.61,0.6-0.61
+Symptomatic Only,50,13115.5,11228-15590,0.3,0.3-0.31
+Symptomatic Only,25,6555.5,5612-7792,0.15,0.15-0.15
+Symptomatic Only,10,2618.5,2241-3113,0.061,0.06-0.061
+Symptomatic Only,5,1307.0,1119-1554,0.03,0.03-0.03
+Symptomatic Only,4,1044.0,893-1242,0.024,0.024-0.024
+Symptomatic Only,3,782.5,669-931,0.018,0.018-0.018
+Symptomatic Only,2,519.0,445-618,0.012,0.012-0.012
+Symptomatic Only,1,257.0,219-307,0.006,0.0059-0.006
+Symptomatic Men,100,17064.5,14181-20615,0.4,0.38-0.42
+Symptomatic Men,50,8529.5,7087-10304,0.2,0.19-0.21
+Symptomatic Men,25,4261.5,3541-5148,0.099,0.094-0.1
+Symptomatic Men,10,1701.5,1414-2057,0.039,0.038-0.042
+Symptomatic Men,5,848.0,705-1026,0.02,0.019-0.021
+Symptomatic Men,4,677.0,562-819,0.016,0.015-0.017
+Symptomatic Men,3,506.0,422-614,0.012,0.011-0.012
+Symptomatic Men,2,336.5,278-407,0.0078,0.0074-0.0082
+Symptomatic Men,1,166.5,137-202,0.0038,0.0037-0.0041
+High Activity Symptomatic Men,100,7853.0,6647-9803,0.18,0.17-0.21
+High Activity Symptomatic Men,50,3924.0,3320-4899,0.091,0.084-0.11
+High Activity Symptomatic Men,25,1959.5,1657-2446,0.046,0.042-0.053
+High Activity Symptomatic Men,10,780.5,660-976,0.018,0.017-0.021
+High Activity Symptomatic Men,5,387.5,326-486,0.009,0.0082-0.01
+High Activity Symptomatic Men,4,310.0,262-388,0.0072,0.0066-0.0084
+High Activity Symptomatic Men,3,231.0,195-289,0.0054,0.0049-0.0062
+High Activity Symptomatic Men,2,152.0,127-190,0.0035,0.0032-0.0041
+High Activity Symptomatic Men,1,73.0,61-93,0.0017,0.0016-0.002
+Random Subsample High Activity,100,2201.0,1673-2902,0.051,0.044-0.062
+Random Subsample High Activity,50,1098.5,834-1448,0.025,0.022-0.031
+Random Subsample High Activity,25,546.5,414-721,0.013,0.011-0.015
+Random Subsample High Activity,10,215.5,163-284,0.005,0.0042-0.0061
+Random Subsample High Activity,5,105.0,78-140,0.0024,0.0021-0.003
+Random Subsample High Activity,4,82.5,61-111,0.0019,0.0016-0.0024
+Random Subsample High Activity,3,61.5,47-83,0.0014,0.0012-0.0018
+Random Subsample High Activity,2,39.0,28-53,0.0009,0.00073-0.0011
+Random Subsample High Activity,1,19.0,10-24,0.00043,0.00027-0.00051

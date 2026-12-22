@@ -14,8 +14,14 @@ suppressPackageStartupMessages({
 # 1. SETUP DIRECTORIES
 # ============================================================================
 
-FIGURES_DIR <- "../12_19_output/figures/gt_vs_phylo_downsamples"
-TABLES_DIR <- "../12_19_output/tables/gt_vs_phylo_downsamples"
+# --- repo layout -----------------------------------------------------------
+# Paths are relative to the repository root. Run this script from its own
+# directory; set ROOT to "." to run from the repository root instead.
+ROOT <- "../.."
+# ---------------------------------------------------------------------------
+
+FIGURES_DIR <- file.path(ROOT, "figures", "gt_vs_phylo_downsamples")
+TABLES_DIR <- file.path(ROOT, "output", "tables", "gt_vs_phylo_downsamples")
 
 dir.create(FIGURES_DIR, recursive = TRUE, showWarnings = FALSE)
 dir.create(TABLES_DIR, recursive = TRUE, showWarnings = FALSE)
@@ -30,9 +36,11 @@ message("   Tables:  ", TABLES_DIR)
 
 message("\n📂 Loading data...")
 
-gt_full <- read.csv("../output/11_7_complete_50sims/MASTER_ground_truth_bridging_results.csv")
-phylo_full <- read.csv("../output/11_7_complete_50sims/MASTER_phylogenetic_bridging_30_results.csv")
-filtering_data <- read.csv("../12_19_output/MASTER_filtering_aggregated.csv")
+MASTER_DIR <- file.path(ROOT, "output", "main_analysis_rho")
+
+gt_full <- read.csv(file.path(MASTER_DIR, "MASTER_ground_truth_bridging_results.csv"))
+phylo_full <- read.csv(file.path(MASTER_DIR, "MASTER_phylogenetic_bridging_30_results.csv"))
+filtering_data <- read.csv(file.path(MASTER_DIR, "MASTER_filtering_aggregated.csv"))
 
 message("✅ Data loaded")
 

@@ -22,7 +22,13 @@ source("11_19_helper_functions.R")
 # 2. SETUP DIRECTORIES
 # ============================================================================
 
-OUTPUT_DIR <- "../11_19_output/tables/kw_dunn_rho_tests/"
+# --- repo layout -----------------------------------------------------------
+# Paths are relative to the repository root. Run this script from its own
+# directory; set ROOT to "." to run from the repository root instead.
+ROOT <- "../.."
+# ---------------------------------------------------------------------------
+
+OUTPUT_DIR <- file.path(ROOT, "output", "tables", "kw_dunn_rho_tests")
 dir.create(OUTPUT_DIR, recursive = TRUE, showWarnings = FALSE)
 
 message("📂 Output directory: ", OUTPUT_DIR)
@@ -35,14 +41,14 @@ message("📂 Loading data...")
 
 # Parameter sweep (all 4 batches)
 param_sweep <- bind_rows(
-  read.csv("../output/11_4_param_sweep/batch_1/bridging_values.csv") %>% mutate(batch = 1),
-  read.csv("../output/11_4_param_sweep/batch_2/bridging_values.csv") %>% mutate(batch = 2),
-  read.csv("../output/11_4_param_sweep/batch_3/bridging_values.csv") %>% mutate(batch = 3),
-  read.csv("../output/11_4_param_sweep/batch_4/bridging_values.csv") %>% mutate(batch = 4)
+  read.csv(file.path(ROOT, "output", "baseline_parameter_sweeps", "full", "batch1", "bridging_values.csv")) %>% mutate(batch = 1),
+  read.csv(file.path(ROOT, "output", "baseline_parameter_sweeps", "full", "batch2", "bridging_values.csv")) %>% mutate(batch = 2),
+  read.csv(file.path(ROOT, "output", "baseline_parameter_sweeps", "full", "batch3", "bridging_values.csv")) %>% mutate(batch = 3),
+  read.csv(file.path(ROOT, "output", "baseline_parameter_sweeps", "full", "batch4", "bridging_values.csv")) %>% mutate(batch = 4)
 )
 
 # Phylogenetic full data
-phylo_full <- read.csv("../output/11_7_complete_50sims/MASTER_phylogenetic_bridging_30_results.csv")
+phylo_full <- read.csv(file.path(ROOT, "output", "main_analysis_rho", "MASTER_phylogenetic_bridging_30_results.csv"))
 
 message("✅ Data loaded")
 

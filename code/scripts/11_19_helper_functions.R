@@ -231,7 +231,7 @@ create_bridging_plots_single <- function(
 create_master_summary_table <- function(
   phylo_data,
   gt_data,
-  output_dir = "../11_19_output/tables",
+  output_dir,
   write_csv = TRUE,
   pop_order = c("all", "detected_only", "symptomatic_only", "symptomatic_men", 
                 "high_activity_symptomatic_men", "random_subsample_high_activity"),

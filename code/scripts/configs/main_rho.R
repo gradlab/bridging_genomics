@@ -8,8 +8,8 @@
 # this driver demonstrably did not change the analysis.
 #
 # ---------------------------------------------------------------------------
-# STILL NEEDS ITS INPUT FILES. The two published MASTER files must be placed in
-# master_main_rho/ before this will run. expected_levels is now set.
+# The two published MASTER files are committed to output/main_analysis_rho/,
+# so this runs from a clone with no further setup. expected_levels is set.
 # ---------------------------------------------------------------------------
 # Provenance of the five rho values, since they were not read from the data:
 #
@@ -35,7 +35,10 @@ CONFIG <- list(
   # expansion and a missing destination copied one MASTER file over another on
   # the cluster, and the cheapest defence against that class of mistake is that
   # every analysis's inputs live somewhere only that analysis reads.
-  input_dir = "master_main_rho",
+  # Relative to code/scripts/, matching the ROOT convention in the other
+  # scripts: run this from code/scripts/ with
+  #   Rscript run_figures.R configs/main_rho.R
+  input_dir = "../../output/main_analysis_rho",
   phylo_csv = "MASTER_phylogenetic_bridging_30_results.csv",
   gt_csv    = "MASTER_ground_truth_bridging_results.csv",
 

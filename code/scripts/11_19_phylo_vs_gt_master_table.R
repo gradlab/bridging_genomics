@@ -16,7 +16,13 @@ source("11_19_helper_functions.R")
 # 2. SETUP DIRECTORIES
 # ============================================================================
 
-OUTPUT_DIR <- "../11_19_output/tables/absolute_relative_differences/"
+# --- repo layout -----------------------------------------------------------
+# Paths are relative to the repository root. Run this script from its own
+# directory; set ROOT to "." to run from the repository root instead.
+ROOT <- "../.."
+# ---------------------------------------------------------------------------
+
+OUTPUT_DIR <- file.path(ROOT, "output", "tables", "absolute_relative_differences")
 dir.create(OUTPUT_DIR, recursive = TRUE, showWarnings = FALSE)
 
 message("📂 Output directory: ", OUTPUT_DIR)
@@ -27,8 +33,8 @@ message("📂 Output directory: ", OUTPUT_DIR)
 
 message("📂 Loading data...")
 
-gt_full <- read.csv("../output/11_7_complete_50sims/MASTER_ground_truth_bridging_results.csv")
-phylo_full <- read.csv("../output/11_7_complete_50sims/MASTER_phylogenetic_bridging_30_results.csv")
+gt_full <- read.csv(file.path(ROOT, "output", "main_analysis_rho", "MASTER_ground_truth_bridging_results.csv"))
+phylo_full <- read.csv(file.path(ROOT, "output", "main_analysis_rho", "MASTER_phylogenetic_bridging_30_results.csv"))
 
 message("✅ Data loaded")
 

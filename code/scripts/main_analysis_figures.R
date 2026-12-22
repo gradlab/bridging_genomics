@@ -176,7 +176,16 @@ out$save_table(diffs$summary, "fig4_complete_pops_differences_summary")
 # 5. FIGURE 5 — regressions, both orientations
 # ============================================================================
 
-ORIENTATIONS <- list(as_published = "gt~phylo", flipped = "phylo~gt")
+# Named for WHERE GROUND TRUTH SITS, not for its relationship to the preprint.
+# "as_published" and "flipped" required knowing the publication history to read;
+# these say what you are looking at:
+#
+#   gt_yaxis  lm(gt ~ phylo)  x = phylo, y = ground truth   <- the preprint's
+#   gt_xaxis  lm(phylo ~ gt)  x = ground truth, y = phylo   <- conventional
+#
+# Matches run_figures.R:203. See the ORIENTATION note in figure_plot_helpers.R:
+# these are not reciprocals.
+ORIENTATIONS <- list(gt_yaxis = "gt~phylo", gt_xaxis = "phylo~gt")
 regression_tables <- list()
 
 for (nm in names(ORIENTATIONS)) {

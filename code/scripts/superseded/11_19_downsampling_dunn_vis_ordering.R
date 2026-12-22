@@ -4,8 +4,14 @@
 
 library(tidyverse)
 
-FIGURES_DIR <- "../11_19_output/figures/downsampling_dunn_viz"
-TABLES_DIR <- "../11_19_output/tables"
+# --- repo layout -----------------------------------------------------------
+# Paths are relative to the repository root. Run this script from its own
+# directory; set ROOT to "." to run from the repository root instead.
+ROOT <- "../../.."
+# ---------------------------------------------------------------------------
+
+FIGURES_DIR <- file.path(ROOT, "figures", "downsampling_dunn_viz")
+TABLES_DIR <- file.path(ROOT, "output", "tables")
 
 dir.create(FIGURES_DIR, recursive = TRUE, showWarnings = FALSE)
 
@@ -13,7 +19,7 @@ dir.create(FIGURES_DIR, recursive = TRUE, showWarnings = FALSE)
 # LOAD & FILTER
 # ============================================================================
 
-dunn_data <- read_csv(file.path("../11_19_output/tables/downsampling_kw_dunn", "downsampling_dunn_results.csv")) %>%
+dunn_data <- read_csv(file.path(file.path(ROOT, "output", "tables", "downsampling_kw_dunn"), "downsampling_dunn_results.csv")) %>%
   filter(!grepl("^all", `Population Comparison`, ignore.case = TRUE))
 
 # ============================================================================

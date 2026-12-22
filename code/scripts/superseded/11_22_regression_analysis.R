@@ -18,8 +18,14 @@ suppressPackageStartupMessages({
 # 1. SETUP DIRECTORIES
 # ============================================================================
 
-FIGURES_DIR <- "../11_22_output/figures/regression_analysis"
-TABLES_DIR <- "../11_22_output/tables/regression_tables"
+# --- repo layout -----------------------------------------------------------
+# Paths are relative to the repository root. Run this script from its own
+# directory; set ROOT to "." to run from the repository root instead.
+ROOT <- "../../.."
+# ---------------------------------------------------------------------------
+
+FIGURES_DIR <- file.path(ROOT, "figures", "regression_analysis")
+TABLES_DIR <- file.path(ROOT, "output", "tables", "regression_tables")
 
 dir.create(FIGURES_DIR, recursive = TRUE, showWarnings = FALSE)
 dir.create(TABLES_DIR, recursive = TRUE, showWarnings = FALSE)
@@ -34,8 +40,8 @@ message("   Tables:  ", TABLES_DIR)
 
 message("\n📂 Loading data...")
 
-gt_full <- read.csv("../output/11_7_complete_50sims/MASTER_ground_truth_bridging_results.csv")
-phylo_full <- read.csv("../output/11_7_complete_50sims/MASTER_phylogenetic_bridging_30_results.csv")
+gt_full <- read.csv(file.path(ROOT, "output", "main_analysis_rho", "MASTER_ground_truth_bridging_results.csv"))
+phylo_full <- read.csv(file.path(ROOT, "output", "main_analysis_rho", "MASTER_phylogenetic_bridging_30_results.csv"))
 
 message("✅ Data loaded")
 
@@ -241,7 +247,7 @@ facet_annotations_allinfections <- facet_annotations %>%
   filter(pop_factor == "All Infections")
 
 # Get axis limits from panel A (Bridging Metric/product panel)
-plot_df_3panel <- read.csv("../11_22_output/tables/gt_vs_phylo_allseq/allseq_comparison_plot_data.csv")
+plot_df_3panel <- read.csv(file.path(ROOT, "output", "tables", "gt_vs_phylo_allseq", "allseq_comparison_plot_data.csv"))
 product_data <- plot_df_3panel %>% filter(name == "product")
 y_min_A <- min(product_data$q25, na.rm = TRUE)
 y_max_A <- max(product_data$q75, na.rm = TRUE)
@@ -580,7 +586,7 @@ message("✅ Full scatter plot created")
 message("\n🎨 Creating combined figure with GT styling...")
 
 # Load the 3-panel plot from first script
-plot_3panel <- readRDS("../11_22_output/figures/gt_vs_phylo_allseq/plot_3panel_allseq.rds")
+plot_3panel <- readRDS(file.path(ROOT, "figures", "gt_vs_phylo_allseq", "plot_3panel_allseq.rds"))
 
 # Remove title from 3-panel plot
 plot_A_clean <- plot_3panel + 

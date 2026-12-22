@@ -4,13 +4,35 @@ import os
 from pathlib import Path
 import numpy as np
 
-# Base directory
-base_dir = Path("/n/netscratch/grad_lab/Lab/mkline/bridging_project/output/baseline_phylo_bridging_complete_fresh_v2")
+# --- input: NOT in the repository -------------------------------------------
+# This script reads the per-simulation pipeline output: fifty simulation
+# directories, each holding filtering/filtering_summary.csv and
+# filtering/dates.txt. That tree lives on the cluster and is far too large to
+# commit, so this script cannot be run from a clone of this repository.
+#
+# It ships as the provenance record for output/main_analysis_rho/
+# MASTER_filtering_aggregated.csv, which IS committed and is what the figure
+# and table scripts actually read.
+#
+# To re-run it, point RUN_DIR at that tree. The name below is the directory as
+# it exists on the cluster; the repository calls the same analysis
+# main_analysis_rho, but renaming it here would not rename it there.
+RUN_DIR = Path(
+    "/n/netscratch/grad_lab/Lab/mkline/bridging_project/output"
+    "/baseline_phylo_bridging_complete_fresh_v2"
+)
+
+# --- output: in the repository ----------------------------------------------
+ROOT = Path(__file__).resolve().parents[2]
+OUT_DIR = ROOT / "output" / "main_analysis_rho"
+# ---------------------------------------------------------------------------
+
+base_dir = RUN_DIR
 phylo_dir = base_dir / "phylo"
 
-# Output files
-output_detailed = base_dir / "MASTER_filtering_detailed.csv"
-output_aggregated = base_dir / "MASTER_filtering_aggregated.csv"
+OUT_DIR.mkdir(parents=True, exist_ok=True)
+output_detailed = OUT_DIR / "MASTER_filtering_detailed.csv"
+output_aggregated = OUT_DIR / "MASTER_filtering_aggregated.csv"
 
 # List to store all data
 all_data = []
