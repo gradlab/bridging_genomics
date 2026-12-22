@@ -104,14 +104,19 @@ GT_CSV    <- loaded$paths$gt
 GROUP_COL <- cfg$group_col
 levels_found <- loaded$levels
 
-out <- init_outputs(cfg$tag, base = cfg$output_base)
+out <- init_outputs(cfg$tag,
+                    base     = cfg$output_base,
+                    fig_dir  = cfg$fig_dir,
+                    tab_dir  = cfg$tab_dir,
+                    info_dir = cfg$info_dir)
 
 message("\n paths in use:")
 message("   working dir : ", getwd())
 message("   config      : ", normalizePath(CONFIG_PATH, mustWork = FALSE))
 message("   helpers     : ", normalizePath(HELPERS_PATH, mustWork = FALSE))
 message("   inputs      : ", normalizePath(cfg$input_dir, mustWork = FALSE))
-message("   outputs     : ", normalizePath(cfg$output_base, mustWork = FALSE))
+message("   figures     : ", normalizePath(out$fig, mustWork = FALSE))
+message("   tables      : ", normalizePath(out$tab, mustWork = FALSE))
 
 
 message("\n Simulations per ", GROUP_COL, " level:")
@@ -300,8 +305,7 @@ out$save_table(all_regressions, "fig5_regression_results_both_directions")
 # describes a complete run. A run that died partway leaves no manifest, which
 # is the honest signal.
 
-manifest_path <- file.path(cfg$output_base, cfg$tag,
-                           paste0(cfg$tag, "__RUN_INFO.txt"))
+manifest_path <- file.path(out$inf, paste0(cfg$tag, "__RUN_INFO.txt"))
 
 produced <- sort(c(list.files(out$fig, full.names = TRUE),
                    list.files(out$tab, full.names = TRUE)))
@@ -336,7 +340,8 @@ writeLines(c(
   paste0("  parse_label     : ", cfg$parse_label),
   paste0("  x_lab           : ", paste(deparse(cfg$x_lab), collapse = " ")),
   paste0("  expected_levels : ", paste(sort(cfg$expected_levels), collapse = ", ")),
-  paste0("  output_base     : ", cfg$output_base),
+  paste0("  figures dir     : ", normalizePath(out$fig, mustWork = FALSE)),
+  paste0("  tables dir      : ", normalizePath(out$tab, mustWork = FALSE)),
   if (!is.null(cfg$fixed_params))
     paste0("  held fixed      : ",
            paste(names(cfg$fixed_params), cfg$fixed_params,

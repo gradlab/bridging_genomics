@@ -42,6 +42,18 @@ CONFIG <- list(
   phylo_csv = "MASTER_phylogenetic_bridging_30_results.csv",
   gt_csv    = "MASTER_ground_truth_bridging_results.csv",
 
+  # Figures and tables go to the repository's own two trees rather than the
+  # self-contained figure_output/<tag>/ layout, which would put published
+  # output inside code/scripts/. Every filename is still prefixed "main_rho__",
+  # so these directories stay unambiguous even though the directory name drops
+  # the "analysis".
+  #
+  # The manifest goes with the tables: it is a text record, not an image, and
+  # putting it in figures/ would leave a stray .txt among the PNGs.
+  fig_dir   = "../../figures/main_rho",
+  tab_dir   = "../../output/tables/main_rho",
+  info_dir  = "../../output/tables/main_rho",
+
   group_col = "p_msmw_w",
 
   # rho DOES have a Greek symbol in the manuscript, so unlike the two

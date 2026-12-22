@@ -44,8 +44,12 @@ HELPERS_DIR <- file.path(ROOT, "code", "scripts")
 INPUT_DIR   <- file.path(ROOT, "output", "main_analysis_rho")
 
 # Output goes to its own directory so that it cannot collide with the
-# main_rho__* files that run_figures.R writes for the published figures.
-OUTPUT_BASE <- file.path(ROOT, "output", "tables", "main_analysis_figures_check")
+# main_rho__* files that run_figures.R writes for the published figures — the
+# two produce identically named files, main_rho__fig5_regression_results_*.csv
+# among them. Not under output/tables/, because this keeps the self-contained
+# <base>/<tag>/{figures,tables} layout and nesting a figures/ directory inside
+# tables/ would be a lie about what is in it.
+OUTPUT_BASE <- file.path(ROOT, "output", "main_analysis_figures_check")
 
 # --- resolution and checks; no need to edit below this line -----------------
 

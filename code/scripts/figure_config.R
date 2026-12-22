@@ -20,7 +20,15 @@
 #   expected_levels numeric; the grouping levels this analysis must contain
 #
 # Optional:
-#   output_base     default "figure_output"
+#   output_base     default "figure_output". Parent of <tag>/figures and
+#                   <tag>/tables — the self-contained layout, for a run outside
+#                   the repository.
+#   fig_dir         figures go here instead, verbatim; no <tag> is appended
+#   tab_dir         tables go here instead, verbatim
+#   info_dir        the run manifest goes here instead, verbatim
+#                   Set all three to put figures and tables in separate trees,
+#                   which is what the repository's figures/ + output/tables/
+#                   layout needs. See configs/main_rho.R.
 #   fixed_params    named numeric, recorded in the manifest, never computed with
 #   fig3_title      default below
 #   fig4_title      default below
@@ -78,7 +86,8 @@
 
 CONFIG_REQUIRED <- c("tag", "input_dir", "phylo_csv", "gt_csv", "group_col",
                      "group_label", "parse_label", "x_lab", "expected_levels")
-CONFIG_OPTIONAL <- c("output_base", "fixed_params", "fig3_title", "fig4_title")
+CONFIG_OPTIONAL <- c("output_base", "fig_dir", "tab_dir", "info_dir",
+                     "fixed_params", "fig3_title", "fig4_title")
 
 load_config <- function(path) {
 

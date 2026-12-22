@@ -108,9 +108,20 @@ names(POP_COLORS) <- unname(POP_LABELS[POP_LEVELS])
 #'
 #' @param tag   Short identifier for this analysis, e.g. "prop_hi", "main_rho".
 #'              Becomes both the output subdirectory and a filename prefix.
-#' @param base  Root output directory.
+#' @param base  Root output directory. Used only to build the defaults for the
+#'              three arguments below.
+#' @param fig_dir,tab_dir,info_dir  Where figures, tables and the run manifest
+#'              go. Default to the self-contained `base/tag/...` layout, which
+#'              is what a run outside the repository wants. Pass them
+#'              explicitly to put figures and tables in separate trees — the
+#'              repository keeps `figures/` and `output/tables/` apart, so a
+#'              config that writes there sets all three. See configs/main_rho.R.
 #' @return A list with `fig`, `tab`, `save_plot()`, `save_table()`, `save_rds()`.
-init_outputs <- function(tag, base = "figure_output") {
+init_outputs <- function(tag,
+                         base     = "figure_output",
+                         fig_dir  = NULL,
+                         tab_dir  = NULL,
+                         info_dir = NULL) {
 
   if (!is.character(tag) || length(tag) != 1 || !nzchar(tag)) {
     stop("`tag` must be a single non-empty string.", call. = FALSE)
@@ -120,10 +131,23 @@ init_outputs <- function(tag, base = "figure_output") {
          "Got: '", tag, "'", call. = FALSE)
   }
 
-  fig <- file.path(base, tag, "figures")
-  tab <- file.path(base, tag, "tables")
+  # NULL rather than a default expression referring to `base`, so that a caller
+  # passing base = NULL (an absent config key) still gets a usable layout
+  # instead of file.path(NULL, ...), which is character(0) and fails later with
+  # an error that does not name the cause.
+  #
+  # Written with is.null() rather than %||%: that operator is defined in
+  # figure_config.R, which run_figures.R sources but the standalone drivers
+  # (sensitivity_*_figures.R, superseded/main_analysis_figures.R) do not. They
+  # source this file alone, so this function must not depend on it.
+  if (is.null(base)) base <- "figure_output"
+  fig <- if (is.null(fig_dir))  file.path(base, tag, "figures") else fig_dir
+  tab <- if (is.null(tab_dir))  file.path(base, tag, "tables")  else tab_dir
+  inf <- if (is.null(info_dir)) file.path(base, tag)            else info_dir
+
   dir.create(fig, recursive = TRUE, showWarnings = FALSE)
   dir.create(tab, recursive = TRUE, showWarnings = FALSE)
+  dir.create(inf, recursive = TRUE, showWarnings = FALSE)
 
   # Fresh registry per context, so re-running one script overwrites its own
   # outputs (expected) while a duplicate name inside one run is caught.
@@ -149,6 +173,7 @@ init_outputs <- function(tag, base = "figure_output") {
     tag = tag,
     fig = fig,
     tab = tab,
+    inf = inf,
 
     save_plot = function(plot, name, width, height, dpi = 300) {
       for (ext in c("png", "tiff")) {
@@ -177,7 +202,7 @@ init_outputs <- function(tag, base = "figure_output") {
     # A short record of what produced this directory, so an output folder is
     # self-describing once it has been copied somewhere else.
     write_manifest = function(inputs, group_col, extra = character()) {
-      p <- register(file.path(base, tag, paste0(tag, "__RUN_INFO.txt")))
+      p <- register(file.path(inf, paste0(tag, "__RUN_INFO.txt")))
       writeLines(c(
         paste0("analysis tag : ", tag),
         paste0("written      : ", format(Sys.time(), "%Y-%m-%d %H:%M:%S %Z")),
