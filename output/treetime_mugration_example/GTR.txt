@@ -1,0 +1,22 @@
+Character to attribute mapping:
+  C: ?
+  A: MSMW_MSM
+  B: WSM_MSW
+
+
+Substitution rate (mu): 11.342692
+
+Equilibrium frequencies (pi_i):
+  A: 0.0916
+  B: 0.9084
+
+Symmetrized rates from j->i (W_ij):
+	A	B
+  A	0	6.0091
+  B	6.0091	0
+
+Actual rates from j->i (Q_ij):
+	A	B
+  A	0	0.5504
+  B	5.4586	0
+

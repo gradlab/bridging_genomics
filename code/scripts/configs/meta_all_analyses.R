@@ -1,0 +1,31 @@
+# ============================================================================
+# META — main analysis plus both sensitivity analyses, on shared axes
+# ============================================================================
+#   Rscript run_figures_shared.R configs/meta_all_analyses.R
+#
+# NEEDS main_rho's inputs present: configs/main_rho.R must have its
+# expected_levels filled in (0.05, 0.25, 0.5, 0.75, 0.95) and the published
+# MASTER files must be in its input_dir. Until then the run stops with a named
+# error, which is the intended behaviour — use configs/meta_sensitivities.R
+# for the two sweeps alone.
+#
+# Each analysis is still drawn SEPARATELY. Only the y scale is shared.
+#
+# Note the main analysis spans five rho levels against the sweeps' three, so
+# including it will generally widen the shared range. That is the point: the
+# three become directly comparable by eye.
+# ============================================================================
+
+META <- list(
+
+  configs = c(
+    "configs/main_rho.R",
+    "configs/sens_prop_hi.R",
+    "configs/sens_behav_prop.R"
+  ),
+
+  output_base = "figure_output_sharedaxes_all",
+
+  pad_frac   = 0.05,
+  clamp_zero = TRUE
+)
