@@ -12,9 +12,10 @@
 #      difference in the sensitivity figures is the DATA. Compare the
 #      'gt~phylo' rows printed at the end against Supp Table 3.
 #
-# NOT YET RUN — the published MASTER files are on the cluster, not here.
-# Set the two paths below and run:
-#   Rscript main_analysis_figures.R
+# This script produces no figure or table that appears in the paper. Figures 3,
+# 4 and 5 as published come from run_figures.R with configs/main_rho.R. What is
+# kept here is the check itself: compare the 'gt~phylo' rows printed at the end
+# against Supplementary Table 3.
 #
 # The published ground-truth file is in LONG layout (measure/method/value);
 # read_ground_truth() detects that and pivots. No edit needed.
@@ -28,15 +29,23 @@
 # ============================================================================
 
 # ============================================================================
-# PATHS — change these if you run from somewhere else
+# PATHS
 # ============================================================================
-# Identical mechanism to sensitivity_prop_hi_figures.R; see the longer comment
-# there. Defaults assume helpers, inputs and this script share one directory.
-# Set these to absolute paths when running from elsewhere.
+# --- repo layout -----------------------------------------------------------
+# Paths are relative to the repository root, matching the ROOT convention in
+# the other scripts here. Run this script from its own directory:
+#   cd code/scripts/superseded && Rscript main_analysis_figures.R
+#
+# The generalised helpers stay in code/scripts/ with run_figures.R, which is
+# still current; only this driver is superseded.
 
-HELPERS_DIR <- NULL   # NULL = working directory, then this script's directory
-INPUT_DIR   <- "."    # where the published MASTER CSVs live
-OUTPUT_BASE <- "figure_output"
+ROOT        <- "../../.."
+HELPERS_DIR <- file.path(ROOT, "code", "scripts")
+INPUT_DIR   <- file.path(ROOT, "output", "main_analysis_rho")
+
+# Output goes to its own directory so that it cannot collide with the
+# main_rho__* files that run_figures.R writes for the published figures.
+OUTPUT_BASE <- file.path(ROOT, "output", "tables", "main_analysis_figures_check")
 
 # --- resolution and checks; no need to edit below this line -----------------
 
