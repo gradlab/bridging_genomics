@@ -1,0 +1,327 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1860 2234" width="1860" height="2234"
+     font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+
+  <!-- =====================================================================
+       Main analysis, end to end.
+
+       Revised 2026-12-19 (c) at MK's direction: tighten the chrome, and
+       stop the "Run each simulation attempt" band wasting its right-hand
+       half.
+
+       Height 2530 -> 2258. Nothing was removed to get there. Where it came
+       from:
+         - Band B's four boxes were 820 wide inside a 1300 band, leaving a
+           dead column where the old red stop box used to sit. They are now
+           full width (1252), like every other band's content. Classify
+           Infections drops from 3 lines to 2 as a result.
+         - Band header block tightened: title at +30 instead of +34,
+           subheading at +52, content at +66 (or +60 with no subheading).
+           Bottom padding 20 -> 16, inter-band arrows 18 -> 14.
+         - Band E goes three across (Infer Tree | Tip Dates | Date the
+           Tree) instead of two-plus-one. All three hold short labels, so
+           no box had to grow.
+         - The rail heading moved up to sit level with the figure title,
+           which pulled the whole drawing up 40px.
+         - Legend 104 -> 86.
+
+       Revised again 2026-12-19 (d): the all-sequences box no longer
+       advertises coverage levels and replicates.  The script does write 80
+       downsamples of the all-sequences dataset, but none of them reach the
+       analysis: `All Infections` appears at 100% only, everywhere in the
+       results.  Showing those coverage levels implied they feed something.
+       Now reads "Every infection, no downsampling", and the box title is
+       singular.  See revision-checklist.md R23.
+
+       Revised again 2026-12-20 (e): the "Figures" band was REMOVED.
+       MK: the box made it look as though `run_figures.R` generates all the
+       figures in the paper, and it does not.  It builds the Figure 3, 4 and
+       5 family for one rho configuration.  Figure 2 comes from a separate
+       ground-truth script, Figure 6 and Supplementary Figures 2-3 come from
+       the coverage/downsampling layer, and Figure 1 and the parameter
+       tables are not generated at all.  Rather than qualify the box, the
+       band comes out: the schematic now ends where the pipeline actually
+       ends, at the two MASTER CSVs, and claims nothing about figures.
+
+       Nothing else moved.  The legend shifted up 68px into the space the
+       band left (H bottom 2096, legend top 2120, the same 24px gap the band
+       had) and the canvas went 2302 -> 2234.  No box was resized, no text
+       rewrapped, no content removed beyond that one band.
+
+       At a 6.5in page width this is 6.5 x 7.81in (was 7.89 in (d)), so it
+       remains width-limited
+       with headroom on a portrait page. Type sizes are unchanged from the
+       2026-11-27 re-set, which is the size MK approved.
+
+       Two color codes, both stated in the footer legend:
+         band fill  = what the step runs over (once, per simulation,
+                      per sampled dataset, per behavior grouping)
+         text fill  = project script / external tool / output file
+
+       Counts. rho values and 1,000 attempts per value from the preprint
+       Results and the Figure 2 caption. 10 simulations per rho from the
+       Figure 3 caption.
+       ===================================================================== -->
+
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#A9B1BC"/>
+    </marker>
+    <style>
+      .mono   { font-family: 'SF Mono','Menlo','DejaVu Sans Mono','Consolas',monospace; }
+      .step   { font-size: 20px; font-weight: 600; fill: #26303B; }
+      .scr    { font-size: 16px; fill: #3C6CA8; }
+      .ext    { font-size: 16px; fill: #2A7F72; font-weight: 600; }
+      .out    { font-size: 16px; fill: #68727F; }
+      .txt    { font-size: 17px; fill: #5F6874; }
+      .note   { font-size: 15px; fill: #949CA8; }
+      .btitle { font-size: 22px; font-weight: 700; fill: #26303B; }
+      .bsub   { font-size: 15.5px; fill: #868E9A; }
+      .num    { font-size: 17px; font-weight: 700; fill: #26303B; }
+      .rail   { font-size: 16px; fill: #6E7684; }
+      .railh  { font-size: 16px; font-weight: 700; fill: #8E7AB0; letter-spacing: 0.7px; }
+      .leg    { font-size: 16px; fill: #68727F; }
+    </style>
+  </defs>
+
+  <rect width="1860" height="2234" fill="#FFFFFF"/>
+
+  <text x="60" y="50" font-size="38" font-weight="700" fill="#26303B">Main Analysis</text>
+
+  <text x="1400" y="50" class="railh">COULD BE SWAPPED OR EXTENDED</text>
+  <line x1="1400" y1="64" x2="1800" y2="64" stroke="#DED5EA" stroke-width="1.5"/>
+
+  <!-- ===================== A · PARAMETER SWEEP ===================== -->
+  <rect x="60" y="84" width="1300" height="186" rx="16" fill="#F5F6F8" stroke="#DFE3E9" stroke-width="1.5"/>
+  <text x="84" y="114" class="btitle">Parameter sweep</text>
+  <text x="84" y="136" class="bsub">To assess whether bridging varies with the tested parameter, which was &#961; in the main analysis</text>
+
+  <rect x="84" y="150" width="612" height="104" rx="12" fill="#FFFFFF" stroke="#E4E8ED" stroke-width="1.5"/>
+  <text x="106" y="180" class="step">Base Parameters</text>
+  <text x="106" y="206" class="mono out">11_3_base_params.json</text>
+  <text x="106" y="232" class="txt">10,000 agents &#183; 2,000 + 10,000 burn-in + 3,650 days</text>
+
+  <rect x="724" y="150" width="612" height="104" rx="12" fill="#FFFFFF" stroke="#E4E8ED" stroke-width="1.5"/>
+  <text x="746" y="180" class="step">Sweep Design</text>
+  <text x="746" y="206" class="txt">&#961; &#8712; <tspan class="mono">{0.05, 0.25, 0.50, 0.75, 0.95}</tspan></text>
+  <text x="746" y="232" class="txt">1,000 attempts per value &#8212; <tspan class="num">5,000 runs</tspan></text>
+
+  <path d="M 710 270 L 710 284" stroke="#A9B1BC" stroke-width="2.2" marker-end="url(#a)"/>
+
+  <!-- ===================== B · RUN EACH SIMULATION ATTEMPT ===================== -->
+  <rect x="60" y="286" width="1300" height="492" rx="16" fill="#EDF3FA" stroke="#CFDFF0" stroke-width="1.5"/>
+  <text x="84" y="316" class="btitle">Run each simulation attempt</text>
+  <rect x="420" y="298" width="90" height="26" rx="13" fill="#B9D2EC"/>
+  <text x="465" y="317" text-anchor="middle" font-size="15" font-weight="700" fill="#2C5A8C">&#215; 5,000</text>
+  <text x="84" y="338" class="bsub">Each attempt is simulated, tested for a single lineage, and has behavior classified and ground truth bridging calculated</text>
+
+  <rect x="84" y="352" width="1252" height="82" rx="12" fill="#FFFFFF" stroke="#E4E8ED" stroke-width="1.5"/>
+  <circle cx="120" cy="393" r="17" fill="#DCE7F5"/>
+  <text x="120" y="399" text-anchor="middle" font-size="16" font-weight="700" fill="#3C6CA8">1</text>
+  <text x="158" y="384" class="step">Run Simulation</text>
+  <text x="158" y="414" class="mono scr">10_16_core_sim.py</text>
+  <text x="700" y="414" class="mono out">nodes_df &#183; edge_df &#183; transmission_df</text>
+
+  <path d="M 710 434 L 710 448" stroke="#A9B1BC" stroke-width="2.2" marker-end="url(#a)"/>
+
+  <rect x="84" y="450" width="1252" height="82" rx="12" fill="#FFFFFF" stroke="#A8C4E3" stroke-width="2.5"/>
+  <circle cx="120" cy="491" r="17" fill="#DCE7F5"/>
+  <text x="120" y="497" text-anchor="middle" font-size="16" font-weight="700" fill="#3C6CA8">2</text>
+  <text x="158" y="482" class="step">Lineage Gate</text>
+  <text x="158" y="512" class="mono scr">10_17_single_lineage_test_script.py</text>
+  <text x="700" y="512" class="mono out">lineage_test_results.json</text>
+
+  <path d="M 710 532 L 710 580" stroke="#A9B1BC" stroke-width="2.2" marker-end="url(#a)"/>
+  <text x="740" y="550" class="note">Continues only if all infections descend from one lineage</text>
+  <text x="740" y="570" class="note">and there are enough infections to proceed</text>
+
+  <rect x="84" y="582" width="1252" height="82" rx="12" fill="#FFFFFF" stroke="#E4E8ED" stroke-width="1.5"/>
+  <circle cx="120" cy="623" r="17" fill="#DCE7F5"/>
+  <text x="120" y="629" text-anchor="middle" font-size="16" font-weight="700" fill="#3C6CA8">3</text>
+  <text x="158" y="614" class="step">Classify Infections</text>
+  <text x="158" y="644" class="mono scr">10_17_infection_behavior_classification_analysis.py</text>
+  <text x="700" y="644" class="mono out">infection_behavior_classifications.csv</text>
+
+  <path d="M 710 664 L 710 678" stroke="#A9B1BC" stroke-width="2.2" marker-end="url(#a)"/>
+
+  <rect x="84" y="680" width="1252" height="82" rx="12" fill="#FFFFFF" stroke="#E4E8ED" stroke-width="1.5"/>
+  <circle cx="120" cy="721" r="17" fill="#DCE7F5"/>
+  <text x="120" y="727" text-anchor="middle" font-size="16" font-weight="700" fill="#3C6CA8">4</text>
+  <text x="158" y="712" class="step">Ground Truth Bridging</text>
+  <text x="158" y="742" class="mono scr">10_30_ground_truth_bridging.py</text>
+  <text x="700" y="742" class="mono out">bridging_analysis.csv</text>
+
+  <path d="M 710 778 L 710 792" stroke="#A9B1BC" stroke-width="2.2" marker-end="url(#a)"/>
+
+  <rect x="1400" y="352" width="400" height="152" rx="12" fill="#FFFFFF" stroke="#B9A3D6" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="1424" y="382" class="step" style="fill:#7A5CA5">Individual-based simulation</text>
+  <circle cx="1430" cy="409" r="3.5" fill="#B9A3D6"/>
+  <text x="1444" y="414" class="rail">Partnership formation model</text>
+  <text x="1444" y="434" class="note">Sexual network structure</text>
+  <circle cx="1430" cy="461" r="3.5" fill="#B9A3D6"/>
+  <text x="1444" y="466" class="rail">Transmission model</text>
+  <text x="1444" y="486" class="note">Disease transmission dynamics</text>
+
+  <rect x="1400" y="680" width="400" height="96" rx="12" fill="#FFFFFF" stroke="#B9A3D6" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="1424" y="710" class="step" style="fill:#7A5CA5">Bridging metric</text>
+  <text x="1424" y="736" class="rail">Bridging calculation from the</text>
+  <text x="1424" y="758" class="rail">transmission log</text>
+
+  <!-- ===================== C · SELECT A SUBSET ===================== -->
+  <rect x="60" y="794" width="1300" height="134" rx="16" fill="#F5F6F8" stroke="#DFE3E9" stroke-width="1.5"/>
+  <text x="84" y="824" class="btitle">Select a subset of simulations randomly</text>
+  <text x="84" y="846" class="bsub">Downstream analysis will run on this subset</text>
+
+  <rect x="84" y="860" width="1252" height="52" rx="12" fill="#FFFFFF" stroke="#E4E8ED" stroke-width="1.5"/>
+  <text x="106" y="894" class="step">Select Seeds</text>
+  <text x="460" y="894" class="mono scr">10_30_seed_selector.py</text>
+  <text x="940" y="894" class="txt">10 per &#961; &#8212; <tspan class="num">50 carried forward</tspan></text>
+
+  <path d="M 710 928 L 710 942" stroke="#A9B1BC" stroke-width="2.2" marker-end="url(#a)"/>
+
+  <!-- ===================== D · TREES, SEQUENCES, SAMPLING ===================== -->
+  <rect x="60" y="944" width="1300" height="456" rx="16" fill="#EDF3FA" stroke="#CFDFF0" stroke-width="1.5"/>
+  <text x="84" y="974" class="btitle">Build transmission trees, simulate sequences, and apply sampling schemes</text>
+  <rect x="930" y="956" width="70" height="26" rx="13" fill="#B9D2EC"/>
+  <text x="965" y="975" text-anchor="middle" font-size="15" font-weight="700" fill="#2C5A8C">&#215; 50</text>
+
+  <rect x="84" y="1004" width="1252" height="104" rx="12" fill="#FFFFFF" stroke="#E4E8ED" stroke-width="1.5"/>
+  <text x="106" y="1034" class="step">Build Transmission Tree</text>
+  <text x="600" y="1034" class="mono scr">10_21_build_hybrid_transmission_tree.py</text>
+  <text x="600" y="1060" class="mono scr">10_20_tree_trimmer.R</text>
+  <text x="600" y="1086" class="mono scr">10_21_tree_additional_trimming.R</text>
+  <text x="1040" y="1034" class="mono out">final_trimmed_tree.nwk</text>
+
+  <path d="M 710 1108 L 710 1124" stroke="#A9B1BC" stroke-width="2.2" marker-end="url(#a)"/>
+
+  <rect x="84" y="1126" width="1252" height="66" rx="12" fill="#FFFFFF" stroke="#E4E8ED" stroke-width="1.5"/>
+  <text x="106" y="1166" class="step">Simulate Sequences</text>
+  <text x="600" y="1166" class="mono ext">Seq-Gen 1.3.5</text>
+  <text x="1040" y="1166" class="mono out">sequences.fasta</text>
+
+  <path d="M 710 1192 L 710 1208" stroke="#A9B1BC" stroke-width="2.2" marker-end="url(#a)"/>
+
+  <rect x="84" y="1210" width="612" height="174" rx="12" fill="#FFFFFF" stroke="#E4E8ED" stroke-width="1.5"/>
+  <text x="106" y="1240" class="step">Filter and Downsample</text>
+  <text x="106" y="1266" class="mono scr">10_26_infection_filtering_downsampling.py</text>
+  <text x="106" y="1292" class="txt">Five sampling schemes</text>
+  <text x="106" y="1314" class="note">Detected only &#183; symptomatic only &#183; symptomatic men &#183;</text>
+  <text x="106" y="1334" class="note">high activity symptomatic men &#183; random subsample</text>
+  <text x="106" y="1362" class="txt">Coverage <tspan class="mono">50% 25% 10% 5% 4% 3% 2% 1%</tspan> &#183; &#215; 10 replicates</text>
+
+  <rect x="724" y="1210" width="612" height="174" rx="12" fill="#FFFFFF" stroke="#E4E8ED" stroke-width="1.5"/>
+  <text x="746" y="1240" class="step">Build All-Sequences Dataset</text>
+  <text x="746" y="1266" class="mono scr">create_full_sequences_downsamples.py</text>
+  <text x="746" y="1292" class="txt">Every infection</text>
+
+  <path d="M 710 1400 L 710 1414" stroke="#A9B1BC" stroke-width="2.2" marker-end="url(#a)"/>
+
+  <rect x="1400" y="1126" width="400" height="74" rx="12" fill="#FFFFFF" stroke="#B9A3D6" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="1424" y="1156" class="step" style="fill:#7A5CA5">Sequence simulation</text>
+  <text x="1424" y="1182" class="rail">Sequence evolution parameters</text>
+
+  <rect x="1400" y="1210" width="400" height="96" rx="12" fill="#FFFFFF" stroke="#B9A3D6" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="1424" y="1240" class="step" style="fill:#7A5CA5">Sampling schemes</text>
+  <text x="1424" y="1266" class="rail">Which types and proportions of</text>
+  <text x="1424" y="1288" class="rail">infections are sequenced</text>
+
+  <!-- ===================== E · DATED PHYLOGENETIC TREE ===================== -->
+  <rect x="60" y="1416" width="1300" height="186" rx="16" fill="#EEF6F3" stroke="#CBE2DB" stroke-width="1.5"/>
+  <text x="84" y="1446" class="btitle">Build dated phylogenetic tree</text>
+  <text x="84" y="1468" class="bsub">For each dataset from each simulation</text>
+
+  <rect x="84" y="1482" width="404" height="104" rx="12" fill="#FFFFFF" stroke="#E4E8ED" stroke-width="1.5"/>
+  <text x="106" y="1512" class="step">Infer Tree</text>
+  <text x="106" y="1540" class="mono ext">IQ-TREE 3.0.1</text>
+  <text x="106" y="1566" class="note">-m GTR+G --fast</text>
+
+  <path d="M 488 1534 L 506 1534" stroke="#A9B1BC" stroke-width="2.2" marker-end="url(#a)"/>
+
+  <rect x="508" y="1482" width="404" height="104" rx="12" fill="#FFFFFF" stroke="#E4E8ED" stroke-width="1.5"/>
+  <text x="530" y="1512" class="step">Tip Dates</text>
+  <text x="530" y="1540" class="mono scr">10_27_extract_tip_dates.py</text>
+  <text x="530" y="1566" class="mono out">dates.txt</text>
+
+  <path d="M 912 1534 L 930 1534" stroke="#A9B1BC" stroke-width="2.2" marker-end="url(#a)"/>
+
+  <rect x="932" y="1482" width="404" height="104" rx="12" fill="#FFFFFF" stroke="#E4E8ED" stroke-width="1.5"/>
+  <text x="954" y="1512" class="step">Date the Tree</text>
+  <text x="954" y="1540" class="mono ext">LSD2</text>
+  <text x="954" y="1566" class="out">Time-calibrated tree</text>
+
+  <path d="M 710 1602 L 710 1616" stroke="#A9B1BC" stroke-width="2.2" marker-end="url(#a)"/>
+
+  <rect x="1400" y="1482" width="400" height="74" rx="12" fill="#FFFFFF" stroke="#B9A3D6" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="1424" y="1512" class="step" style="fill:#7A5CA5">Phylogenetic tree construction</text>
+  <text x="1424" y="1538" class="rail">Tree building and dating tools</text>
+
+  <!-- ===================== F · RECONSTRUCT ANCESTRAL STATES ===================== -->
+  <rect x="60" y="1618" width="1300" height="186" rx="16" fill="#EFE7F7" stroke="#CFBEE5" stroke-width="1.5"/>
+  <text x="84" y="1648" class="btitle">Reconstruct ancestral states</text>
+  <rect x="430" y="1630" width="58" height="26" rx="13" fill="#D8CBE8"/>
+  <text x="459" y="1649" text-anchor="middle" font-size="15" font-weight="700" fill="#6B4F92">&#215; 2</text>
+  <text x="84" y="1670" class="bsub">msmw_msm and msmw_msw, run independently</text>
+
+  <rect x="84" y="1684" width="1252" height="104" rx="12" fill="#FFFFFF" stroke="#E4E8ED" stroke-width="1.5"/>
+  <text x="106" y="1716" class="step">Reconstruct Ancestral States</text>
+  <text x="600" y="1716" class="mono scr">10_27_extract_tip_states.py</text>
+  <text x="600" y="1742" class="mono out">behaviors_{grouping}_states.csv</text>
+  <text x="600" y="1768" class="mono ext">TreeTime 0.11.4</text>
+  <text x="1040" y="1716" class="mono out">annotated_tree.nexus</text>
+
+  <path d="M 710 1804 L 710 1818" stroke="#A9B1BC" stroke-width="2.2" marker-end="url(#a)"/>
+
+  <rect x="1400" y="1684" width="400" height="96" rx="12" fill="#FFFFFF" stroke="#B9A3D6" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="1424" y="1714" class="step" style="fill:#7A5CA5">Ancestral state reconstruction</text>
+  <text x="1424" y="1740" class="rail">Inference of internal node</text>
+  <text x="1424" y="1762" class="rail">behavior groups</text>
+
+  <!-- ===================== G · PHYLODYNAMIC BRIDGING ===================== -->
+  <rect x="60" y="1820" width="1300" height="128" rx="16" fill="#EEF6F3" stroke="#CBE2DB" stroke-width="1.5"/>
+  <text x="84" y="1850" class="btitle">Calculate phylodynamic bridging from reconstructed states</text>
+
+  <rect x="84" y="1880" width="1252" height="52" rx="12" fill="#FFFFFF" stroke="#E4E8ED" stroke-width="1.5"/>
+  <text x="106" y="1914" class="step">Estimate Bridging</text>
+  <text x="460" y="1914" class="mono scr">10_30_treetime_bridging.py</text>
+  <text x="940" y="1914" class="mono out">tree_bridging_treetime_bridging.csv</text>
+
+  <path d="M 710 1948 L 710 1962" stroke="#A9B1BC" stroke-width="2.2" marker-end="url(#a)"/>
+
+  <rect x="1400" y="1880" width="400" height="96" rx="12" fill="#FFFFFF" stroke="#B9A3D6" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="1424" y="1910" class="step" style="fill:#7A5CA5">Bridging estimate</text>
+  <text x="1424" y="1936" class="rail">Estimate of bridging from the</text>
+  <text x="1424" y="1958" class="rail">phylogenetic tree</text>
+
+  <!-- ===================== H · AGGREGATE FOR ANALYSIS ===================== -->
+  <rect x="60" y="1964" width="1300" height="132" rx="16" fill="#F5F6F8" stroke="#DFE3E9" stroke-width="1.5"/>
+  <text x="84" y="1994" class="btitle">Aggregate for analysis</text>
+
+  <rect x="84" y="2024" width="612" height="56" rx="12" fill="#FFFFFF" stroke="#E4E8ED" stroke-width="1.5"/>
+  <text x="106" y="2060" class="mono out">MASTER_phylogenetic_bridging.csv</text>
+
+  <rect x="724" y="2024" width="612" height="56" rx="12" fill="#FFFFFF" stroke="#E4E8ED" stroke-width="1.5"/>
+  <text x="746" y="2060" class="mono out">MASTER_ground_truth_bridging.csv</text>
+
+  <!-- Band I (Figures) was REMOVED in (e). See the header comment. -->
+
+  <!-- ===================== LEGEND ===================== -->
+  <rect x="60" y="2120" width="1740" height="86" rx="14" fill="#FDFDFE" stroke="#DFE3E9" stroke-width="1.5"/>
+
+  <text x="84" y="2156" class="leg" font-weight="700" style="fill:#26303B">Band color</text>
+  <rect x="250" y="2143" width="18" height="18" rx="5" fill="#F5F6F8" stroke="#DFE3E9" stroke-width="1.5"/>
+  <text x="280" y="2156" class="leg">Once</text>
+  <rect x="360" y="2143" width="18" height="18" rx="5" fill="#EDF3FA" stroke="#CFDFF0" stroke-width="1.5"/>
+  <text x="390" y="2156" class="leg">Per simulation</text>
+  <rect x="550" y="2143" width="18" height="18" rx="5" fill="#EEF6F3" stroke="#CBE2DB" stroke-width="1.5"/>
+  <text x="580" y="2156" class="leg">Per sampled dataset</text>
+  <rect x="780" y="2143" width="18" height="18" rx="5" fill="#EFE7F7" stroke="#CFBEE5" stroke-width="1.5"/>
+  <text x="810" y="2156" class="leg">Per behavior grouping</text>
+  <rect x="1026" y="2143" width="18" height="18" rx="5" fill="#FFFFFF" stroke="#B9A3D6" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="1056" y="2156" class="leg">Not a pipeline step</text>
+
+  <text x="84" y="2188" class="leg" font-weight="700" style="fill:#26303B">Text color</text>
+  <text x="250" y="2188" class="mono scr">Project script</text>
+  <text x="430" y="2188" class="mono ext">External tool and version</text>
+  <text x="716" y="2188" class="mono out">File written</text>
+
+</svg>

@@ -39,6 +39,7 @@ output/
   treetime_mugration_example/   one representative TreeTime mugration run
   tables/                       analysis tables, one directory per analysis
 figures/          manuscript and supplementary figures, one directory per analysis
+  schematics/     the three drawn figures — see figures/schematics/README.md
 provenance/       one manifest per analysis — see provenance/README.md
 writeup/
 ```
@@ -160,14 +161,14 @@ on. `code/scripts/README.md` lays it out, with a schematic.
 
 | item | script |
 |---|---|
-| Figure 1 | not generated — schematic drawn by hand |
+| Figure 1 | not generated — drawn by hand; `figures/schematics/figure_01.tif` |
 | Figure 2 | `main_ground_truth_plots.R` |
 | Figure 3 | `run_figures.R` with `configs/main_rho.R` |
 | Figure 4 | `run_figures.R` with `configs/main_rho.R` |
 | Figure 5 | `run_figures.R` with `configs/main_rho.R` |
 | Figure 6A, 6B | `12_19_gt_vs_phylo_downsamples.R` → `06_combined_rho05_downsampling_dunn` |
 | Figure 6C | `12_19_gt_vs_phylo_downsamples.R` → `04_downsamples_by_proportion_rho05` |
-| Figure 7 | not generated — schematic drawn by hand |
+| Figure 7 | not generated — drawn by hand; `figures/schematics/figure_07.tif` |
 
 Figure 5 is written in five layouts and two regression orientations. The orientation
 suffix names where ground truth sits: `gt_xaxis` is `lm(phylo ~ gt)` and is the
@@ -181,7 +182,7 @@ published orientation; `gt_yaxis` is `lm(gt ~ phylo)`.
 | S2 | `12_19_gt_vs_phylo_downsamples.R` → `05_dunn_heatmap_colored_labels` |
 | S3 | `pairwise_overlay_figure.py` |
 | S4 | `12_19_gt_vs_phylo_downsamples.R` → `01_downsamples_unified` |
-| S5 | not generated — schematic |
+| S5 | not generated — drawing; `figures/schematics/pipeline_main_analysis_2026-12-19e.pdf` |
 | S6–S12 | `run_summary_figures.py`, driving `summary_figures.py`, `matching_figures.py` and the table layer; output in `figures/summary_figures/` |
 | S13, S17 | `prop_hi_ground_truth_plots.R`, `behav_prop_ground_truth_plots.R` |
 | S14–S16, S18–S20 | `sensitivity_prop_hi_figures.R`, `sensitivity_behav_prop_figures.R` |
@@ -257,8 +258,10 @@ Supplementary Table 10.
 
 Stated plainly so that a reader does not go looking for things that are not here.
 
-- **Schematics are not included.** Figures 1, 7 and Supplementary Figure 5 were
-  drawn rather than generated.
+- **The three schematics have no producing script here.** Figures 1 and 7 were
+  drawn in PowerPoint; Supplementary Figure 5 is a vector drawing, committed as
+  both SVG and PDF. The files are in `figures/schematics/`; nothing in this
+  repository generates them.
 - **The per-simulation diagnostic figures are not committed.** `run_diagnostics.py`
   is here and runs on any of the ten committed simulations, but its output is not
   checked in; only the across-simulation summary figures are.
