@@ -2,7 +2,7 @@
 # 11.19 — STATISTICAL TESTS: KW & DUNN
 # ============================================================================
 # Purpose: Run KW & Dunn tests on ground truth & phylo data
-# Output: All test results saved to ../11_19_output/tables/
+# Output: All test results saved to output/tables/kw_dunn_rho_tests/
 # ============================================================================
 
 suppressPackageStartupMessages({

@@ -1,0 +1,94 @@
+============================================================
+FIGURE RUN — PROVENANCE
+============================================================
+analysis tag   : main_rho
+written        : 2026-12-22 21:35:10 EST
+working dir    : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/code/scripts
+
+CODE
+  driver   : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/code/scripts/run_figures.R
+    sha256 : 8e7bb97e3e427a460a3e92194f3ea74d51f06ac4bf75572af8029a4555e4d44f
+  helpers  : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/code/scripts/figure_plot_helpers.R
+    sha256 : a9b53acabb27c49b89b0d56968977146f33d2f4b1e6a88ef7b6df540b205fca0
+  config   : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/code/scripts/configs/main_rho.R
+    sha256 : 31d4665b5b8f109f72d4ec8a4b97005878ab277ce10b86520a97f72013567af9
+
+CONFIGURATION (as resolved, including defaults)
+  group_col       : p_msmw_w
+  group_label     : rho
+  parse_label     : TRUE
+  x_lab           : rho ~ " - probability MSMW seek WSM partner"
+  expected_levels : 0.05, 0.25, 0.5, 0.75, 0.95
+  figures dir     : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/figures/main_rho
+  tables dir      : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/output/tables/main_rho
+  held fixed      : (none declared)
+
+INPUTS
+  /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/output/main_analysis_rho/MASTER_phylogenetic_bridging_30_results.csv
+    bytes  : 20438194
+    sha256 : 571a25231dc007691d3eca6be2aa56f90cbaa397d7334a9149eca13b4a5015d0
+  /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/output/main_analysis_rho/MASTER_ground_truth_bridging_results.csv
+    bytes  : 66977
+    sha256 : 3a7b96e2fe5d22330b0a895cfda2cbd9649447d853edb96708968186af9d6a78
+
+DATA AS LOADED
+  rows            : 350
+  levels found    : 0.05, 0.25, 0.5, 0.75, 0.95
+  simulations per level:
+    0.05 : 10
+    0.25 : 10
+    0.5 : 10
+    0.75 : 10
+    0.95 : 10
+
+ENVIRONMENT
+  R version 4.5.1 (2025-06-13)
+  platform : aarch64-apple-darwin20
+  packages:
+  tidyverse 2.0.0
+  ggplot2 4.0.0
+  dplyr 1.1.4
+  readr 2.1.5
+  broom 1.0.10
+  cowplot 1.2.0
+
+OUTPUTS (38 files)
+  0ead32216dcef528367f5dfc0f2df4dc56d56bc612d9e76f31f168bc9781ac8f  main_rho__fig3_allseq_3panel.png
+  c962b9e38dba2738a7988ac68e26f04036471d23f8eecca1e7ae5f07b24f4ecc  main_rho__fig3_allseq_3panel.rds
+  91867349fa804dd8b31f6e39b45757b0fd68a42652b9601988040ad17ce348a5  main_rho__fig3_allseq_3panel.tiff
+  e2b681aa2f618639c90bb04419e0abb0141fd396308a298f2e120712717b98a6  main_rho__fig3_combined_gt_xaxis.png
+  91c259e626221e43a7ea4f767d63a764dfe37a5050b4e7a67c31f253b5ab68e3  main_rho__fig3_combined_gt_xaxis.tiff
+  e7638e12be735642a06e16782a5fc5b91efce60e72c1089038bfa4b4ea85126f  main_rho__fig3_combined_gt_yaxis.png
+  1f7c141c93cc9e7ba164a542781709383625997480f4258a3376cb67ecac77c1  main_rho__fig3_combined_gt_yaxis.tiff
+  488c0a6dac658cc229cfa413c48977bc9102afb3b3c96019f3a4a027e65b83c1  main_rho__fig4_complete_pops.png
+  811f0b4e21b9b3c0c8cd003f5c4fcfb22dc68e09d29549fa29ca07bf7383eb02  main_rho__fig4_complete_pops.tiff
+  5de37677609d9b3c5affb6428ab59eeaf0fad684353b97b4d99836b71724966c  main_rho__fig5_allinfections_gt_xaxis.png
+  3387b92e7090a5a20f7a32071cb5ebe0c8e146accfdf5147c018ec5ff609f873  main_rho__fig5_allinfections_gt_xaxis.tiff
+  34ca2f1755f19f97438d8f50f64a053fd2f96525c3c563fad8bc373c3d06587e  main_rho__fig5_allinfections_gt_yaxis.png
+  82bf1e33feed60178a007fe4813bc5f3b31b6beb7561518a4960c9b9ab672706  main_rho__fig5_allinfections_gt_yaxis.tiff
+  9fed0969697ec83585e385d2c0bb787d1b496fe089beb26fd23114a2c88dbc26  main_rho__fig5_combined_gt_xaxis.png
+  e665ea290e713e0650d457063155e8401c4a6225211b843f89d96eb0cdbc62f6  main_rho__fig5_combined_gt_xaxis.tiff
+  335bfd6ffb6eaee31bbb131c792427f4126fb13e6b18616e89a5559c77d6ae5a  main_rho__fig5_combined_gt_yaxis.png
+  1593394cb13e10c997ce680d1cba786ad6bbcb8b0ecfeebf237b362424bc2dd0  main_rho__fig5_combined_gt_yaxis.tiff
+  283e97db003b6464b8e65c419ffefa6865b2aa053cac6c0943daba7ef9bc6387  main_rho__fig5_five_populations_faceted_gt_xaxis.png
+  e10a4d12a71ea7b0825d11e964b9a1039c1dd82042d9241a30580dfbc5af1cf4  main_rho__fig5_five_populations_faceted_gt_xaxis.tiff
+  23a23ac5a0d999f06c5e42c8f6a6550f31a7dd64215e53492a78f9a66a337dd4  main_rho__fig5_five_populations_faceted_gt_yaxis.png
+  f6cfc7ff02d0d43fd7b801642764ffab25af64821685eaf1f3094491e64a63f8  main_rho__fig5_five_populations_faceted_gt_yaxis.tiff
+  6204deca72346e71bfc34005c63a104fb5a98e72b3e4c354fcd0e0f83f7cdb11  main_rho__fig5_five_populations_grid_gt_xaxis.png
+  4c6ed599c00e8f373051937fac16aa0580054d978586e36be8822500cebe8245  main_rho__fig5_five_populations_grid_gt_xaxis.tiff
+  1ecb1baa84929b4efb26c70d6099b2045f2221b0569d0559aaf17911b2f0954f  main_rho__fig5_five_populations_grid_gt_yaxis.png
+  02530be9d3371d83bd8b7d52abf16e636cdee508fbb3782fd08dfa621d137e24  main_rho__fig5_five_populations_grid_gt_yaxis.tiff
+  f89855fb7c083860709fc634598836a0e989168e97e13acc7063d327a030cd07  main_rho__fig5_five_populations_row_gt_xaxis.png
+  38c9719832fa1ede82ee59ff5a79eb4f7fc598e242499c4f53dca9965938e121  main_rho__fig5_five_populations_row_gt_xaxis.tiff
+  bec5c3a6a86e69a90627d896989b1fc2fe50f41bb531e98a23e8caea90df6c29  main_rho__fig5_five_populations_row_gt_yaxis.png
+  aa3a0bdb2f95e20edae0d78486f3d7023e6a206ed7499337e0e658b087c77d8c  main_rho__fig5_five_populations_row_gt_yaxis.tiff
+  94ae6792f2ef32ccb4969b85dfdf16cc47aec28ff0be6f7d80040bda2480bb48  main_rho__fig3_allseq_differences_summary.csv
+  f21567e31ee6674540104344c0c2914aba5a85f489fec05192fb1b41fa545f10  main_rho__fig3_allseq_plot_data.csv
+  59d5847aa8ceda80eadcbce925205de0fff870870954c12ae0ba2193eea78858  main_rho__fig3_allseq_raw_differences.csv
+  ae983e22b687a8951e6a6c5b3e4d2598ab6de1835d498a9dfa9a89c12bf79953  main_rho__fig4_complete_pops_differences_summary.csv
+  b214fd3ed91cacda346c0cb1373b1b2793206105a857c3208ad95c204fe376bd  main_rho__fig4_complete_pops_raw_differences.csv
+  f5169e1d77d756438dac8d9e5596ba718c9f77cf8cc37b627dd6735cb6b5f096  main_rho__fig4_plot_data.csv
+  159c028912833d747c91427dd90586497a40d520e22b14a2b0f3d0d81b8af74f  main_rho__fig5_regression_results_both_directions.csv
+  3efdfb00a145d34684b638ba7f739af60be8dd29cacf83b8fef5d4f9ca9ace44  main_rho__fig5_regression_results_gt_xaxis.csv
+  93d58f99ff594efd1a5c31da9283a8e9fda04cd233bc415da0e8f9ec6c580006  main_rho__fig5_regression_results_gt_yaxis.csv
+============================================================

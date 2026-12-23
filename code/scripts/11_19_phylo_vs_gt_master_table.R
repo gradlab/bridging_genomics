@@ -110,6 +110,6 @@ message("   Rho values: ", n_distinct(master_table$Rho))
 message("\n📋 PREVIEW (first 15 rows):")
 print(head(master_table, 15))
 
-message("\n📁 Saved to: ../11_19_output/tables/phylo_vs_gt_master_table.csv")
+message("\n📁 Saved to: ", file.path(OUTPUT_DIR, "phylo_vs_gt_master_table.csv"))
 message(strrep("=", 85))
 message("✅ Script complete!")

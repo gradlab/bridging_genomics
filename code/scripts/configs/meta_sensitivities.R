@@ -19,10 +19,12 @@ META <- list(
     "configs/sens_behav_prop.R"
   ),
 
-  # MUST differ from the per-analysis output_base ("figure_output"), or the
-  # shared-axis figures would overwrite the independent-axis ones. The driver
-  # checks this and refuses.
-  output_base = "../../output/shared_axes_sensitivities",
+  # Relative to code/scripts/. Figures live with the other figures; the tables
+  # and the run manifest live with the other tables. These MUST differ from the
+  # per-analysis fig_dir/tab_dir, or the shared-axis figures would overwrite the
+  # independent-axis ones. The driver resolves both and refuses if they collide.
+  fig_base = "../../figures/shared_axes_sensitivities",
+  tab_base = "../../output/tables/shared_axes_sensitivities",
 
   pad_frac   = 0.05,   # 5% of the span, matching allseq_axis_limits()
   clamp_zero = TRUE    # a floor at zero: an IQR of a proportion cannot be < 0

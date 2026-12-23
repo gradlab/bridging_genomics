@@ -30,11 +30,20 @@
 #
 # META CONTRACT. The meta config assigns a list named META:
 #   configs      character vector of analysis config paths (2 or more)
-#   output_base  where shared-axis figures go; MUST differ from the
-#                per-analysis output_base, or they would overwrite each other
+#   fig_base     where shared-axis FIGURES go; each analysis gets
+#                <fig_base>/<tag>/. MUST differ from the per-analysis fig_dir.
+#   tab_base     where shared-axis TABLES and the run manifest go; each
+#                analysis gets <tab_base>/<tag>/.
+#   output_base  legacy single root, used only when fig_base/tab_base are
+#                absent; then the layout is <output_base>/<tag>/{figures,tables}.
+#                Give either output_base, or both fig_base and tab_base.
 #   pad_frac     optional, default 0.05 — padding as a fraction of the span
 #   clamp_zero   optional, default TRUE — do not let the lower bound fall
 #                below 0 when the data are non-negative
+#
+# Whichever form is used, the destinations MUST differ from the per-analysis
+# ones or the shared-axis figures would overwrite the independent-axis ones.
+# The driver resolves both and refuses if they collide.
 # ============================================================================
 
 suppressPackageStartupMessages({
@@ -88,7 +97,8 @@ load_meta <- function(path) {
   }
   m <- get("META", envir = env)
 
-  known <- c("configs", "output_base", "pad_frac", "clamp_zero")
+  known <- c("configs", "output_base", "fig_base", "tab_base",
+             "pad_frac", "clamp_zero")
   unknown <- setdiff(names(m), known)
   if (length(unknown)) {
     stop("Meta config has unrecognised field(s): ",
@@ -122,9 +132,24 @@ load_meta <- function(path) {
     }
     hit[1]
   }, character(1), USE.NAMES = FALSE)
-  if (!is.character(m$output_base) || length(m$output_base) != 1 ||
-      !nzchar(m$output_base)) {
-    stop("META$output_base must be a single non-empty string.", call. = FALSE)
+  # Either the split form (fig_base + tab_base) or the legacy single root.
+  .str1 <- function(x) is.character(x) && length(x) == 1 && nzchar(x)
+  has_split <- !is.null(m$fig_base) || !is.null(m$tab_base)
+  if (has_split) {
+    if (!.str1(m$fig_base) || !.str1(m$tab_base)) {
+      stop("META gives one of fig_base/tab_base but not both. Figures and ",
+           "tables each need a destination; give both as single non-empty ",
+           "strings, or give output_base alone for the legacy layout.",
+           call. = FALSE)
+    }
+    if (!is.null(m$output_base)) {
+      stop("META gives output_base as well as fig_base/tab_base. Those are ",
+           "two different layouts and only one can be in force; drop ",
+           "output_base.", call. = FALSE)
+    }
+  } else if (!.str1(m$output_base)) {
+    stop("META must give either output_base, or both fig_base and tab_base.",
+         call. = FALSE)
   }
   m$pad_frac   <- m$pad_frac   %||% 0.05
   m$clamp_zero <- m$clamp_zero %||% TRUE
@@ -137,6 +162,22 @@ load_meta <- function(path) {
 }
 
 meta <- load_meta(META_PATH)
+
+# Where this meta run writes, for one analysis. One definition, used by the
+# collision guard, by init_outputs and by the closing messages, so the three
+# can never disagree about where the files went.
+.meta_fig_dir <- function(meta, tag) {
+  if (is.null(meta$fig_base)) file.path(meta$output_base, tag, "figures")
+  else                        file.path(meta$fig_base, tag)
+}
+.meta_tab_dir <- function(meta, tag) {
+  if (is.null(meta$tab_base)) file.path(meta$output_base, tag, "tables")
+  else                        file.path(meta$tab_base, tag)
+}
+# The manifest sits with the tables: it is a record, not a figure.
+.meta_info_dir <- function(meta) {
+  if (is.null(meta$tab_base)) meta$output_base else meta$tab_base
+}
 
 #' lo..hi padded by pad_frac of the span, with the lower bound optionally
 #' prevented from going below zero.
@@ -171,8 +212,8 @@ for (p in meta$configs) {
   # output_base alone. A config that sets fig_dir/tab_dir leaves output_base at
   # its default, so comparing output_base would let a real collision through.
   .norm <- function(p) normalizePath(p, mustWork = FALSE)
-  meta_fig <- .norm(file.path(meta$output_base, cfg$tag, "figures"))
-  meta_tab <- .norm(file.path(meta$output_base, cfg$tag, "tables"))
+  meta_fig <- .norm(.meta_fig_dir(meta, cfg$tag))
+  meta_tab <- .norm(.meta_tab_dir(meta, cfg$tag))
   cfg_fig <- .norm(if (is.null(cfg$fig_dir))
                      file.path(cfg$output_base, cfg$tag, "figures") else cfg$fig_dir)
   cfg_tab <- .norm(if (is.null(cfg$tab_dir))
@@ -247,7 +288,11 @@ for (tag in names(analyses)) {
   cfg <- a$cfg
   message("\n  ", tag)
 
-  out <- init_outputs(tag, base = meta$output_base)
+  out <- init_outputs(tag,
+                      base     = meta$output_base,
+                      fig_dir  = .meta_fig_dir(meta, tag),
+                      tab_dir  = .meta_tab_dir(meta, tag),
+                      info_dir = .meta_tab_dir(meta, tag))
 
   # Figure 3 panel A: the bridging metric alone, which is what the manuscript's
   # Figure 3A shows.
@@ -282,7 +327,8 @@ for (tag in names(analyses)) {
 # PROVENANCE
 # ============================================================================
 
-manifest_path <- file.path(meta$output_base, "SHARED_AXES_RUN_INFO.txt")
+manifest_path <- file.path(.meta_info_dir(meta), "SHARED_AXES_RUN_INFO.txt")
+dir.create(dirname(manifest_path), recursive = TRUE, showWarnings = FALSE)
 
 pkg_line <- function(p) paste0("  ", p, " ",
                                tryCatch(as.character(packageVersion(p)),
@@ -333,10 +379,11 @@ writeLines(c(
           fig4_lims[1], fig4_lims[2]),
   "",
   paste0("OUTPUTS (", length(written), " files)"),
+  # The path as written, not a trimmed tail. Under split fig_base/tab_base a
+  # figure and a table share their last two components, so a tail cannot say
+  # which tree a file landed in.
   vapply(sort(written), function(f)
-    paste0("  ", .sha256(f), "  ",
-           file.path(basename(dirname(dirname(f))), basename(dirname(f)),
-                     basename(f))),
+    paste0("  ", .sha256(f), "  ", f),
     character(1), USE.NAMES = FALSE),
   "============================================================"
 ), manifest_path)
@@ -344,6 +391,11 @@ writeLines(c(
 message("\n", strrep("=", 76))
 message("SHARED-AXES FIGURES COMPLETE — ", length(analyses), " analyses")
 message(strrep("=", 76))
-message("Outputs  : ", normalizePath(meta$output_base, mustWork = FALSE))
+message("Figures  : ", normalizePath(
+  if (is.null(meta$fig_base)) meta$output_base else meta$fig_base,
+  mustWork = FALSE))
+message("Tables   : ", normalizePath(
+  if (is.null(meta$tab_base)) meta$output_base else meta$tab_base,
+  mustWork = FALSE))
 message("Manifest : ", normalizePath(manifest_path, mustWork = FALSE))
 message(strrep("=", 76))

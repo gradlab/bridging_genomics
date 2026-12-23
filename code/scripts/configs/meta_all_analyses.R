@@ -26,7 +26,8 @@ META <- list(
 
   # Relative to code/scripts/. Its own tree: these are the same figures on a
   # shared y scale, so they must not land on the independent-axis ones.
-  output_base = "../../output/shared_axes_all",
+  fig_base = "../../figures/shared_axes_all",
+  tab_base = "../../output/tables/shared_axes_all",
 
   pad_frac   = 0.05,
   clamp_zero = TRUE

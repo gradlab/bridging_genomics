@@ -1,0 +1,64 @@
+============================================================
+SHARED-AXES FIGURE RUN — PROVENANCE
+============================================================
+written      : 2026-12-22 21:49:03 EST
+working dir  : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/code/scripts
+
+CODE
+  driver   : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/code/scripts/run_figures_shared.R
+    sha256 : a84b3057e37c8420a94d64cca79116587a1e4f9bfc95eee8ae944562dbab3379
+  config lib: /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/code/scripts/figure_config.R
+    sha256 : fc8bf908e1acf29d2a0bbe4befb56f809c3b98e4c0cd5590f8b69225a7fefd50
+  helpers  : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/code/scripts/figure_plot_helpers.R
+    sha256 : a9b53acabb27c49b89b0d56968977146f33d2f4b1e6a88ef7b6df540b205fca0
+  meta cfg : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/code/scripts/configs/meta_sensitivities.R
+    sha256 : 53328dba8559ffde6f93a44fd1063dda1df1ba8a159bbf410cd9c7ac54326663
+
+ANALYSES
+  sens_prop_hi
+    config : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/code/scripts/configs/sens_prop_hi.R
+      sha256 : 3e0d4d4b189bb88292533a6825e09f58dfa88a79f63bd8a439cfc28ab6924beb
+    phylo  : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/output/sens_prop_hi/MASTER_phylogenetic_bridging.csv
+      sha256 : 6a3dffe154cc555b02531e6651bcbf1a9ccfc33dd3adf982dc65d5cf23e33cd0
+    gt     : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/output/sens_prop_hi/MASTER_ground_truth_bridging.csv
+      sha256 : 6b88747c0e92e8b631876afc9ad513d7318fb43d871ad3664e6ff35318347432
+    levels : 0.075, 0.15, 0.3
+    rows   : 210
+  sens_behav_prop
+    config : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/code/scripts/configs/sens_behav_prop.R
+      sha256 : 2a874bbea73d5b625ce005c5cc369db2a56ff893343aa61f24e253a691d85624
+    phylo  : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/output/sens_behav_prop/MASTER_phylogenetic_bridging.csv
+      sha256 : a6b338617b4220e67f98aeaa3618febbe81b9eb757e7f1df864ef313cc6e0e15
+    gt     : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/output/sens_behav_prop/MASTER_ground_truth_bridging.csv
+      sha256 : faefa11ce5583215072de739414484a597deb3a770406c9f1ddd65b28000bef7
+    levels : 0.01, 0.02, 0.04
+    rows   : 210
+
+SHARED LIMITS
+  pad_frac   : 0.05
+  clamp_zero : TRUE
+  applied with geom_blank(), which can only WIDEN a scale -- never
+  scale_y_continuous(limits=), which deletes data outside the range.
+  fig3  Bridging Prop. 1   [0.0139557, 0.106067]
+  fig3  Bridging Prop. 2   [0.0155792, 0.0929888]
+  fig3  Bridging Metric    [0, 0.00956958]
+  fig4  (all facets)       [0, 0.0132897]
+
+OUTPUTS (16 files)
+  ee106ac5a2fed917ec9d101a0abd5766e4407a883278545b24d407bf0c52da5a  ../../figures/shared_axes_sensitivities/sens_behav_prop/sens_behav_prop__fig3_allseq_3panel_sharedaxes.png
+  604116c677ef947d6efa1c85a8d597464043829cc6d16ec5ac20c3e3addfaa53  ../../figures/shared_axes_sensitivities/sens_behav_prop/sens_behav_prop__fig3_allseq_3panel_sharedaxes.tiff
+  af98917215b39a9dc3121c931ece71f8d261d7ee74bd35719a0029b17af14b77  ../../figures/shared_axes_sensitivities/sens_behav_prop/sens_behav_prop__fig3A_bridging_metric_sharedaxes.png
+  ec36d0c586a00c345f17842dbae0f0ec21136371510515004aa2a4cc1bb342cd  ../../figures/shared_axes_sensitivities/sens_behav_prop/sens_behav_prop__fig3A_bridging_metric_sharedaxes.tiff
+  4e6634b720be9214a4b85d3ebd7200d64f6cad78ad4da4a88b46dc9e627cbd99  ../../figures/shared_axes_sensitivities/sens_behav_prop/sens_behav_prop__fig4_complete_pops_sharedaxes.png
+  4e6ccffe1ef122fa21e98c88a73518fbdf233dd3322a1b934a437115a4bc209b  ../../figures/shared_axes_sensitivities/sens_behav_prop/sens_behav_prop__fig4_complete_pops_sharedaxes.tiff
+  e5c2134914d99cf983eac346966c93d29d6d4e421bbc6e21a2cd77beb6096802  ../../figures/shared_axes_sensitivities/sens_prop_hi/sens_prop_hi__fig3_allseq_3panel_sharedaxes.png
+  7bfe86d78563950898d218a5c36ab82cdaecec2a32b9845753961e9692ed674d  ../../figures/shared_axes_sensitivities/sens_prop_hi/sens_prop_hi__fig3_allseq_3panel_sharedaxes.tiff
+  b499deb212f90294f29fa77ed1d2388507117e5777d96d108330d55b4cdb64e7  ../../figures/shared_axes_sensitivities/sens_prop_hi/sens_prop_hi__fig3A_bridging_metric_sharedaxes.png
+  75a9a26810a5fc17b118f88ea039b64cd5cfbcac5bc24f81fe6f4f193eb2ea29  ../../figures/shared_axes_sensitivities/sens_prop_hi/sens_prop_hi__fig3A_bridging_metric_sharedaxes.tiff
+  401f7d09e989c9d06cbdb5239bb476f175da699fdc0c74a49c3371f3de85e3da  ../../figures/shared_axes_sensitivities/sens_prop_hi/sens_prop_hi__fig4_complete_pops_sharedaxes.png
+  8ccbd62309b9a893f3d7523dfc02b6d5389502c6f2bd2cc27cd0e2071769f228  ../../figures/shared_axes_sensitivities/sens_prop_hi/sens_prop_hi__fig4_complete_pops_sharedaxes.tiff
+  c1aa32f4d022cda89780fe5f65b5fe89767e87bd3c55381324aaf18b76c14544  ../../output/tables/shared_axes_sensitivities/sens_behav_prop/sens_behav_prop__fig3A_bridging_metric_sharedaxes_plot_data.csv
+  d87de552c1242ad604b903e0fbe08ef2dec922b8c8c9cf3dab9a6635c5f7b80f  ../../output/tables/shared_axes_sensitivities/sens_behav_prop/sens_behav_prop__fig4_complete_pops_sharedaxes_plot_data.csv
+  20ad46c70ea61bb4aa5948f93b1cc362cba2b28de73036fa5956e8059283fb47  ../../output/tables/shared_axes_sensitivities/sens_prop_hi/sens_prop_hi__fig3A_bridging_metric_sharedaxes_plot_data.csv
+  ac93729f3b6183d140b6700ab359d9eea1516fed6f127d586db86fb86333df65  ../../output/tables/shared_axes_sensitivities/sens_prop_hi/sens_prop_hi__fig4_complete_pops_sharedaxes_plot_data.csv
+============================================================

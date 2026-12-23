@@ -1,0 +1,92 @@
+============================================================
+FIGURE RUN — PROVENANCE
+============================================================
+analysis tag   : sens_behav_prop
+written        : 2026-12-22 21:36:21 EST
+working dir    : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/code/scripts
+
+CODE
+  driver   : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/code/scripts/run_figures.R
+    sha256 : 8e7bb97e3e427a460a3e92194f3ea74d51f06ac4bf75572af8029a4555e4d44f
+  helpers  : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/code/scripts/figure_plot_helpers.R
+    sha256 : a9b53acabb27c49b89b0d56968977146f33d2f4b1e6a88ef7b6df540b205fca0
+  config   : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/code/scripts/configs/sens_behav_prop.R
+    sha256 : 2a874bbea73d5b625ce005c5cc369db2a56ff893343aa61f24e253a691d85624
+
+CONFIGURATION (as resolved, including defaults)
+  group_col       : arm
+  group_label     : MSMW share of population
+  parse_label     : FALSE
+  x_lab           : "Proportion of the population classified MSMW"
+  expected_levels : 0.01, 0.02, 0.04
+  figures dir     : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/figures/sens_behav_prop
+  tables dir      : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/output/tables/sens_behav_prop
+  held fixed      : p_MSMW_W = 0.5, MSMW_prop_hi = 0.15
+
+INPUTS
+  /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/output/sens_behav_prop/MASTER_phylogenetic_bridging.csv
+    bytes  : 168758
+    sha256 : a6b338617b4220e67f98aeaa3618febbe81b9eb757e7f1df864ef313cc6e0e15
+  /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/output/sens_behav_prop/MASTER_ground_truth_bridging.csv
+    bytes  : 22882
+    sha256 : faefa11ce5583215072de739414484a597deb3a770406c9f1ddd65b28000bef7
+
+DATA AS LOADED
+  rows            : 210
+  levels found    : 0.01, 0.02, 0.04
+  simulations per level:
+    0.01 : 10
+    0.02 : 10
+    0.04 : 10
+
+ENVIRONMENT
+  R version 4.5.1 (2025-06-13)
+  platform : aarch64-apple-darwin20
+  packages:
+  tidyverse 2.0.0
+  ggplot2 4.0.0
+  dplyr 1.1.4
+  readr 2.1.5
+  broom 1.0.10
+  cowplot 1.2.0
+
+OUTPUTS (38 files)
+  16476435fce1ab8bf61b76cb5188c9e45b7c5e9b5fd85ab8f9eac6514815bce2  sens_behav_prop__fig3_allseq_3panel.png
+  228bfb52cde99665d86f11c6cc5b2e23d598346931a9f95968c0d47f01ea2172  sens_behav_prop__fig3_allseq_3panel.rds
+  528ec0a766ffd17150353ebd0b5da8b3b3a154adbe46a9c857d4a9b6ddf947bb  sens_behav_prop__fig3_allseq_3panel.tiff
+  6cde8947946e9f57fa59ed8cdad55215f97ff7c95b1a8ca14543688f95f3a97d  sens_behav_prop__fig3_combined_gt_xaxis.png
+  eb1af85bbe26fb4f64cb9f76eed26083d86e7496ccd0abbeaf1f0b8b70787dc8  sens_behav_prop__fig3_combined_gt_xaxis.tiff
+  ac45054b17230f69e864491a06c97791215782b94a25c593acd92267126cc1a6  sens_behav_prop__fig3_combined_gt_yaxis.png
+  b825caae09ba271bab419d089eb34b502d0ce466d3c0f8784c77d3843d7d6fd2  sens_behav_prop__fig3_combined_gt_yaxis.tiff
+  542f52b847fbcf6ee3e1faf8c145f3be4bae864adea82f022f27a95f1fe1c738  sens_behav_prop__fig4_complete_pops.png
+  eed716739647aaa3edaac1391b331575511a4eeb4f56801d47eab28a924a6d72  sens_behav_prop__fig4_complete_pops.tiff
+  f627a8c5edfadb0aa80fbf97e2ae7eec7e6d7624032a5642198ba19fa3025c1c  sens_behav_prop__fig5_allinfections_gt_xaxis.png
+  7576ed9f360c068c9d7103d3c52acbea98d91acc81a7f668977cf692cd128c14  sens_behav_prop__fig5_allinfections_gt_xaxis.tiff
+  249da871e1a41debdb7dfd06097d7aa7f2a679cd3ea8e4cb0e03f071814abbbe  sens_behav_prop__fig5_allinfections_gt_yaxis.png
+  9772aec70b2c5cd6078ea8c3e151cb2a8ac7ecfb3f84be0f5d9726fc2654af7d  sens_behav_prop__fig5_allinfections_gt_yaxis.tiff
+  1dd9cb27fb8747c13045938331e9f3ab7b0b381240c3f39e6cf7f6ac0c18aa05  sens_behav_prop__fig5_combined_gt_xaxis.png
+  6e39cdf832c2cd01fd8bd115b709f89ee9a426834f667595c579fd6f47be53e1  sens_behav_prop__fig5_combined_gt_xaxis.tiff
+  7e868122ddcb5320ca0de3aa514c68281ad6e7ab8af432a17aaf3ca00d82bb00  sens_behav_prop__fig5_combined_gt_yaxis.png
+  90b5abf93e40ed0d9716e11fc04b34c80bf37520e890d2aa2d2f23ed34a797d1  sens_behav_prop__fig5_combined_gt_yaxis.tiff
+  978471b0c09f529892dbfe5a6a9642eec09892dadc613b169dfdde40f52c3e81  sens_behav_prop__fig5_five_populations_faceted_gt_xaxis.png
+  53b559f4906a52a87694fcbd78aa33b73aded0181eb281e5f1f24e1415e160d2  sens_behav_prop__fig5_five_populations_faceted_gt_xaxis.tiff
+  b188ca66f284ade7be0762a2b1696d4e9940a8967f33a7bfc5b20f0d548788a7  sens_behav_prop__fig5_five_populations_faceted_gt_yaxis.png
+  030b6283198dcf600423baef6fde23bb3bb7a44b7b707cb8b320d5a2870489e5  sens_behav_prop__fig5_five_populations_faceted_gt_yaxis.tiff
+  52c4607c3e99733efad13ded4194f83614c262408221841931417a176a19da62  sens_behav_prop__fig5_five_populations_grid_gt_xaxis.png
+  66a57fa7792a5b7c9b2f7050cc03a77f199a6dadb042a77353f4a84f156de651  sens_behav_prop__fig5_five_populations_grid_gt_xaxis.tiff
+  ef82e8009542a1df177bcf834506a073059bcc8fe860c2607365355980608773  sens_behav_prop__fig5_five_populations_grid_gt_yaxis.png
+  cd23420b1d2a9dd600cb8ffad33065d288ebdf1ee040ba885dded4505dbe159a  sens_behav_prop__fig5_five_populations_grid_gt_yaxis.tiff
+  017650fe9333ccb70f84e5534cecc63547d16a3a1c713f5866c72144f006ec80  sens_behav_prop__fig5_five_populations_row_gt_xaxis.png
+  f0237ef5bafbe86a6057a50d34af9f83546555ec93adbd3e7e460666c2815845  sens_behav_prop__fig5_five_populations_row_gt_xaxis.tiff
+  8de9cf43c754eb72872795e975313c47c504bc7bdc86c1ded4a36ba44eba2838  sens_behav_prop__fig5_five_populations_row_gt_yaxis.png
+  0d1cacbb0b53d1226b0ed59a9d37d42743b3b9db79ea41eae6070b20a88b233c  sens_behav_prop__fig5_five_populations_row_gt_yaxis.tiff
+  cedf6e2f310a6fdbdbbf3c18b9e12fbb41b52cb2104b0a39c07f9975a4e054f8  sens_behav_prop__fig3_allseq_differences_summary.csv
+  dc85a6e8a5ba37f5dcf55b2c352214debc1649ebba51222c7cbd4197f437412c  sens_behav_prop__fig3_allseq_plot_data.csv
+  42ece85048023ab31734f53c8c7c5771af5fb10a705119e1a82aada47ba50dad  sens_behav_prop__fig3_allseq_raw_differences.csv
+  860a19341b0b6daa36723360e0040908dd750300afd498d47bd46002ebf7e0c8  sens_behav_prop__fig4_complete_pops_differences_summary.csv
+  31e6fc3d3dd0ddafc8ccedfda80e5e7525111ae8f7846b62e775ac0f0587c8e0  sens_behav_prop__fig4_complete_pops_raw_differences.csv
+  d87de552c1242ad604b903e0fbe08ef2dec922b8c8c9cf3dab9a6635c5f7b80f  sens_behav_prop__fig4_plot_data.csv
+  9e652496bee0102e01cc1537ebb68d553d8805c04e35eb37db037f5a99e45774  sens_behav_prop__fig5_regression_results_both_directions.csv
+  ca4f06052480375d6d6fecdd70a97e131404bd3e2370c3602df92f4f53e2f730  sens_behav_prop__fig5_regression_results_gt_xaxis.csv
+  f4c09b8d4405615bf71a0a34613d6248cc425cefb598ae3d3a133a128eed0407  sens_behav_prop__fig5_regression_results_gt_yaxis.csv
+============================================================

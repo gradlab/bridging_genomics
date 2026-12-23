@@ -42,6 +42,11 @@ TABLES_DIR <- file.path(ROOT, "output", "tables", "ground_truth_bridging")
 dir.create(FIGURES_DIR, recursive = TRUE, showWarnings = FALSE)
 dir.create(TABLES_DIR, recursive = TRUE, showWarnings = FALSE)
 
+# Stamped before anything is written, so the closing summary can report the
+# files THIS run produced rather than everything sitting in the directory.
+# These directories have held another script's output before.
+RUN_STARTED <- Sys.time()
+
 message("📂 Output directories created:")
 message("   Figures: ", FIGURES_DIR)
 message("   Tables:  ", TABLES_DIR)
@@ -239,16 +244,23 @@ message("Figures saved to:")
 message("  ", FIGURES_DIR)
 message("\nTables saved to:")
 message("  ", TABLES_DIR)
+# Listed from disk, not typed in. The hand-written list that stood here had
+# drifted: it named 01_gt_bridging_scatter_large.tiff and
+# 02_gt_bridging_summary_large.tiff, which nothing in this script writes, and
+# left out the three .png files it does.
+#
+# Filtered by RUN_STARTED rather than listing the directory outright. These
+# directories have held output from superseded/11_19_ground_truth_plots.R, and
+# a plain listing would claim its leftovers as this run's work -- the same
+# false report, by a different route.
+.written_here <- function(d) {
+  f <- list.files(d, full.names = TRUE)
+  if (!length(f)) return(character())
+  sort(basename(f[file.info(f)$mtime >= RUN_STARTED]))
+}
 message("\nFiles created:")
-message("  ✅ 01_gt_bridging_scatter.tiff")
-message("  ✅ 01_gt_bridging_scatter_large.tiff")
-message("  ✅ 02_gt_bridging_summary.tiff")
-message("  ✅ 02_gt_bridging_summary_large.tiff")
-message("  ✅ 03_gt_bridging_combined.tiff")
-message("  ✅ gt_param_sweep_rep_count.csv")
-message("  ✅ gt_param_sweep_summary_stats.csv")
-message("  ✅ gt_param_sweep_by_batch.csv")
-message("  ✅ gt_param_sweep_raw_values.csv")
+for (f in .written_here(FIGURES_DIR)) message("  ✅ ", f)
+for (f in .written_here(TABLES_DIR))  message("  ✅ ", f)
 
 message(strrep("=", 75))
 message("✅ Script complete! All outputs ready for analysis.")
