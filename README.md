@@ -29,12 +29,23 @@ code/
 environment/      the two software stacks, and how to recreate them
 output/
   main_analysis_rho/            MASTER result tables for the main analysis
+  sens_prop_hi/                 MASTER tables, high-activity-proportion sweep
+  sens_behav_prop/              MASTER tables, MSMW-share sweep
   baseline_parameter_sweeps/    ground truth sweeps across ρ
   treetime_mugration_example/   one representative TreeTime mugration run
-  tables/                       analysis tables
-figures/          manuscript and supplementary figures
+  tables/                       analysis tables, one directory per analysis
+figures/          manuscript and supplementary figures, one directory per analysis
 writeup/
 ```
+
+Everything under `figures/` and `output/tables/` is generated. Both trees were
+emptied and rebuilt from the current scripts on 2026-12-22, so no file in either
+survives from an earlier directory layout.
+
+Figures and tables are written to separate trees: `run_figures.R` with
+`configs/main_rho.R` writes figures to `figures/main_rho/` and tables to
+`output/tables/main_rho/`. The two shared-axis runs follow the same split, under
+`figures/shared_axes_all/` and `figures/shared_axes_sensitivities/`.
 
 ### Running the scripts
 
@@ -43,11 +54,35 @@ through it. Run a script from its own directory:
 
 ```
 cd code/scripts
-Rscript 11_19_ground_truth_plots.R
+Rscript main_ground_truth_plots.R
 Rscript run_figures.R configs/main_rho.R
 ```
 
 To run from the repository root instead, set `ROOT <- "."` in the script.
+
+### Regenerating every figure and table
+
+Eleven commands, all from `code/scripts/`, in any order — none reads another's
+output:
+
+```
+Rscript main_ground_truth_plots.R
+Rscript 11_19_downsampling_kw_dunn_analysis.R
+Rscript 11_19_phylo_vs_gt_master_table.R
+Rscript 11_19_rho_kw_tests.R
+Rscript 11_22_gt_vs_phylo_allseq.R
+Rscript 12_19_gt_vs_phylo_downsamples.R
+Rscript run_figures.R configs/main_rho.R
+Rscript run_figures.R configs/sens_prop_hi.R
+Rscript run_figures.R configs/sens_behav_prop.R
+Rscript run_figures_shared.R configs/meta_sensitivities.R
+Rscript run_figures_shared.R configs/meta_all_analyses.R
+```
+
+`run_figures.R` and `run_figures_shared.R` write a `RUN_INFO.txt` beside their
+tables, recording the sha256 of every script, config and input used, the
+parameters in force, and the sha256 of every file produced. The other six
+scripts do not yet write one — see Known gaps.
 
 Snakemake workflows are invoked from `code/snakefiles/`; their relative paths assume
 that working directory.
@@ -60,6 +95,11 @@ The manuscript speaks of **coverage level**. Most of the code calls the same qua
 and some figures agree while the column names do not.
 
 ρ is `p_MSMW_W` in parameter files and `p_msmw_w` in result columns.
+
+In `parameters_used.json` both spellings appear, nested under `partnerships`. Read
+the uppercase `p_MSMW_W`: the lowercase key is a leftover that reads 0.5 whatever
+the run's actual ρ. In the ρ = 0.5 runs the two agree, which makes the leftover
+easy to miss.
 
 ## Three script lineages
 
@@ -144,13 +184,16 @@ access. Point `RUN_DIR` at the pipeline output to regenerate it.
 
 Stated plainly so that a reader does not go looking for things that are not here.
 
-- **Not every analysis output is committed.** Several scripts write to directories
-  that were not uploaded, including the tables behind Supplementary Table 2 and the
-  Kruskal-Wallis and Dunn results.
+- **Six of the eleven figure scripts write no provenance record.** Only
+  `run_figures.R` and `run_figures_shared.R` produce a `RUN_INFO.txt`. For the
+  other six, what went into a given output is recoverable from the script and its
+  committed inputs, but is not recorded alongside the output itself.
+- **The per-simulation diagnostic and summary-figure pipeline is not here yet.**
+  Supplementary Figures S6–S12 come from `run_summary_figures.py` and the modules
+  it drives. Those scripts and the simulation inputs they read are not yet
+  committed.
 - **Schematics are not included.** Figures 1, 7 and Supplementary Figure 5 were
   drawn rather than generated.
-- **`figures/downsampling_pairwise/`** holds figures with no producing script in this
-  repository and no corresponding item in the manuscript.
 - **Seq-Gen and LSD2** are invoked through absolute paths to binaries compiled from
   source in lab storage. See [environment/README.md](environment/README.md).
 
