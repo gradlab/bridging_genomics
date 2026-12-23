@@ -1,0 +1,84 @@
+============================================================
+ANALYSIS RUN — PROVENANCE
+============================================================
+analysis tag   : prop_hi_ground_truth
+written        : 2026-12-23 15:43:07 EST
+working dir    : code/scripts
+
+CODE
+  script   : code/scripts/prop_hi_ground_truth_plots.R
+    sha256 : ae7fbe7eac27ed656310dce86a8331f6fcf9d863c680f1c9974222cf1a3b8dfa
+  helper   : code/scripts/bridging_plot_helpers.R
+    sha256 : 555d029ffba427dec2bc5a0a6b9515337e3cefb8d15227718beb842d7895dd75
+  manifest : code/scripts/run_manifest.R
+    sha256 : 4d289895132b99cfa305132e010855792c27a164a2b7f27eaa895e60ec46b1ad
+
+SETTINGS
+  prop_hi arms   : 0.075, 0.15, 0.3
+  rho fixed      : 0.50
+  rows read      : 1179
+  between-network rows: 131
+  fold-change (median, extreme arms): 7.39x
+  Kruskal-Wallis : chi-sq = 112.34, df = 2, p = 4.04e-25
+
+INPUTS (1)
+  output/sensitivity_parameter_sweeps/prop_hi/bridging_values.csv
+    bytes  : 92446
+    sha256 : a71092adac4df4849528d742189de27a45628858bb0dcbc56fb2ef044de4ad48
+
+OUTPUTS (8)
+  f0627cdddd6a7682ac0ab31eaa697c1fab04ff1e580202de048bc538f69941cd  figures/ground_truth_bridging/01_prop_hi_bridging_scatter_large.tiff
+  61b382d4dd28aabc6ed21845a0dd8e3d0e5294184a532ead385d2ebfb103bb81  figures/ground_truth_bridging/01_prop_hi_bridging_scatter.tiff
+  affee7cf03a152f1d7e99509b6c8ffbb932d34a05cbea1440bd3145dbecf5282  figures/ground_truth_bridging/02_prop_hi_bridging_summary_large.tiff
+  796ce5fd7fe3f2bf74727fc4470c0ed7f918d76f3ded9e7e9e5d106e8aa1f7f8  figures/ground_truth_bridging/02_prop_hi_bridging_summary.tiff
+  a73e7b51c91caf3cfc722ff6866b79a042ca4898b43e5b6914517a556105696d  figures/ground_truth_bridging/03_prop_hi_bridging_combined.tiff
+  6e77086bcb5e13ebf7b8f63cb76b471d300ec61768a6885eda18de72e6b6b844  output/tables/ground_truth_bridging/prop_hi_raw_values.csv
+  697270da81a51e00161023ad5215880866e1453dab6651b23351210f69804247  output/tables/ground_truth_bridging/prop_hi_rep_count.csv
+  58d34e0ca96eb8c93ac1c33aad498a249a0c2c4db316b9e24d4130ff3524265c  output/tables/ground_truth_bridging/prop_hi_summary_stats.csv
+
+ENVIRONMENT
+  R version 4.5.1 (2025-06-13)
+  platform : aarch64-apple-darwin20
+  packages:
+  bit 4.6.0
+  bit64 4.6.0-1
+  cli 3.6.5
+  cowplot 1.2.0
+  crayon 1.5.3
+  digest 0.6.38
+  dplyr 1.1.4
+  farver 2.1.2
+  forcats 1.0.1
+  generics 0.1.4
+  ggplot2 4.0.0
+  glue 1.8.0
+  gtable 0.3.6
+  hms 1.1.4
+  labeling 0.4.3
+  lifecycle 1.0.4
+  lubridate 1.9.4
+  magrittr 2.0.4
+  pillar 1.11.1
+  pkgconfig 2.0.3
+  purrr 1.2.0
+  R6 2.6.1
+  ragg 1.5.0
+  RColorBrewer 1.1-3
+  readr 2.1.5
+  rlang 1.1.6
+  S7 0.2.0
+  scales 1.4.0
+  stringi 1.8.7
+  stringr 1.6.0
+  systemfonts 1.3.1
+  textshaping 1.0.4
+  tibble 3.3.0
+  tidyr 1.3.1
+  tidyselect 1.2.1
+  tidyverse 2.0.0
+  timechange 0.3.0
+  tzdb 0.5.0
+  vctrs 0.6.5
+  vroom 1.6.6
+  withr 3.0.2
+============================================================

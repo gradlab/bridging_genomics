@@ -1,0 +1,301 @@
+prop_hi,replicate,seed,rho,outcome,sim_seconds,lineage_seconds,classify_seconds,bridging_seconds,total_seconds,n_msmw,n_msmw_hi,dominant_fraction,total_lineages,reason
+0.075,1,11122026,0.5,complete,470.7,41.0,122.5,495.9,1130.2,200,12,1.0,1,Single lineage dominates
+0.075,2,11122027,0.5,complete,463.0,44.9,96.2,398.3,1007.5,200,16,1.0,1,Single lineage dominates
+0.075,3,11122028,0.5,multi_lineage,468.2,44.7,,,513.0,200,20,0.7358727999319785,3,Multiple lineages competing - dominant lineage 9871 has only 0.736 of infections (threshold: 1.0)
+0.075,4,11122029,0.5,complete,476.1,35.7,129.1,516.7,1157.6,200,15,1.0,1,Single lineage dominates
+0.075,5,11122030,0.5,complete,473.5,39.3,131.6,589.7,1234.2,200,14,1.0,1,Single lineage dominates
+0.075,6,11122031,0.5,complete,475.9,35.7,109.1,444.7,1065.6,200,19,1.0,1,Single lineage dominates
+0.075,7,11122032,0.5,complete,430.9,23.2,121.2,478.2,1053.5,200,16,1.0,1,Single lineage dominates
+0.075,8,11122033,0.5,multi_lineage,432.0,23.1,,,455.1,200,20,0.9903746568844016,2,Multiple lineages competing - dominant lineage 872 has only 0.990 of infections (threshold: 1.0)
+0.075,9,11122034,0.5,complete,449.3,18.9,144.0,598.8,1211.0,200,32,1.0,1,Single lineage dominates
+0.075,10,11122035,0.5,multi_lineage,428.7,18.5,,,447.3,200,16,0.5621145183332008,2,Multiple lineages competing - dominant lineage 2986 has only 0.562 of infections (threshold: 1.0)
+0.075,11,11122036,0.5,multi_lineage,434.4,23.4,,,457.9,200,13,0.8225874682725327,2,Multiple lineages competing - dominant lineage 6339 has only 0.823 of infections (threshold: 1.0)
+0.075,12,11122037,0.5,multi_lineage,441.9,24.5,,,466.5,200,18,0.5771693530580702,2,Multiple lineages competing - dominant lineage 9678 has only 0.577 of infections (threshold: 1.0)
+0.075,13,11122038,0.5,complete,440.3,21.4,110.5,449.7,1022.0,200,16,1.0,1,Single lineage dominates
+0.075,14,11122039,0.5,multi_lineage,437.2,24.9,,,462.2,200,18,0.5461812103548774,2,Multiple lineages competing - dominant lineage 4313 has only 0.546 of infections (threshold: 1.0)
+0.075,15,11122040,0.5,multi_lineage,441.1,18.3,,,459.5,200,14,0.6109648775073337,2,Multiple lineages competing - dominant lineage 7050 has only 0.611 of infections (threshold: 1.0)
+0.075,16,11122041,0.5,multi_lineage,438.1,20.9,,,459.1,200,15,0.8521821005220739,2,Multiple lineages competing - dominant lineage 6590 has only 0.852 of infections (threshold: 1.0)
+0.075,17,11122042,0.5,complete,442.6,21.4,102.4,400.6,967.0,200,15,1.0,1,Single lineage dominates
+0.075,18,11122043,0.5,multi_lineage,428.0,17.1,,,445.1,200,15,0.789477147839821,2,Multiple lineages competing - dominant lineage 9864 has only 0.789 of infections (threshold: 1.0)
+0.075,19,11122044,0.5,multi_lineage,427.4,21.5,,,448.9,200,12,0.9427182398343236,2,Multiple lineages competing - dominant lineage 5722 has only 0.943 of infections (threshold: 1.0)
+0.075,20,11122045,0.5,complete,429.3,20.5,117.7,449.9,1017.5,200,19,1.0,1,Single lineage dominates
+0.075,21,11122046,0.5,complete,422.7,22.4,110.2,379.4,934.8,200,19,1.0,1,Single lineage dominates
+0.075,22,11122047,0.5,multi_lineage,416.8,14.6,,,431.4,200,19,0.7550961277276431,2,Multiple lineages competing - dominant lineage 8271 has only 0.755 of infections (threshold: 1.0)
+0.075,23,11122048,0.5,complete,424.8,20.8,120.6,488.7,1055.1,200,16,1.0,1,Single lineage dominates
+0.075,24,11122049,0.5,complete,416.9,17.7,115.2,509.8,1059.7,200,19,1.0,1,Single lineage dominates
+0.075,25,11122050,0.5,multi_lineage,412.6,18.2,,,430.8,200,8,0.5512374941833411,2,Multiple lineages competing - dominant lineage 5208 has only 0.551 of infections (threshold: 1.0)
+0.075,26,11122051,0.5,multi_lineage,409.4,21.1,,,430.6,200,17,0.440005303707012,3,Multiple lineages competing - dominant lineage 9870 has only 0.440 of infections (threshold: 1.0)
+0.075,27,11122052,0.5,complete,418.0,22.7,119.9,479.6,1040.2,200,14,1.0,1,Single lineage dominates
+0.075,28,11122053,0.5,complete,423.0,22.4,104.7,384.7,934.8,200,16,1.0,1,Single lineage dominates
+0.075,29,11122054,0.5,multi_lineage,424.3,21.9,,,446.2,200,17,0.8876067144828423,2,Multiple lineages competing - dominant lineage 9798 has only 0.888 of infections (threshold: 1.0)
+0.075,30,11122055,0.5,multi_lineage,415.2,23.8,,,439.1,200,17,0.7935886859163229,2,Multiple lineages competing - dominant lineage 3608 has only 0.794 of infections (threshold: 1.0)
+0.075,31,11122056,0.5,complete,506.6,16.8,112.5,471.2,1107.1,200,13,1.0,1,Single lineage dominates
+0.075,32,11122057,0.5,complete,507.8,16.9,121.9,486.1,1132.7,200,15,1.0,1,Single lineage dominates
+0.075,33,11122058,0.5,complete,508.7,15.3,105.5,442.6,1072.1,200,18,1.0,1,Single lineage dominates
+0.075,34,11122059,0.5,multi_lineage,505.9,17.7,,,523.6,200,11,0.6488391863591438,2,Multiple lineages competing - dominant lineage 3349 has only 0.649 of infections (threshold: 1.0)
+0.075,35,11122060,0.5,complete,507.1,21.7,129.5,563.0,1221.4,200,16,1.0,1,Single lineage dominates
+0.075,36,11122061,0.5,complete,511.4,15.7,119.3,475.7,1122.2,200,12,1.0,1,Single lineage dominates
+0.075,37,11122062,0.5,complete,512.0,20.7,140.2,615.0,1287.9,200,18,1.0,1,Single lineage dominates
+0.075,38,11122063,0.5,multi_lineage,511.2,18.3,,,529.5,200,19,0.5064844851190677,2,Multiple lineages competing - dominant lineage 9763 has only 0.506 of infections (threshold: 1.0)
+0.075,39,11122064,0.5,multi_lineage,508.3,19.3,,,527.7,200,14,0.546136982210367,2,Multiple lineages competing - dominant lineage 1657 has only 0.546 of infections (threshold: 1.0)
+0.075,40,11122065,0.5,multi_lineage,509.3,13.3,,,522.8,200,6,0.6666844862610927,2,Multiple lineages competing - dominant lineage 9580 has only 0.667 of infections (threshold: 1.0)
+0.075,41,11122066,0.5,multi_lineage,498.0,19.4,,,517.4,200,13,0.7811879174683624,2,Multiple lineages competing - dominant lineage 9829 has only 0.781 of infections (threshold: 1.0)
+0.075,42,11122067,0.5,complete,509.5,20.7,129.3,521.4,1181.0,200,17,1.0,1,Single lineage dominates
+0.075,43,11122068,0.5,complete,504.3,16.9,102.0,456.5,1079.8,200,13,1.0,1,Single lineage dominates
+0.075,44,11122069,0.5,complete,392.5,35.7,109.7,453.9,992.2,200,16,1.0,1,Single lineage dominates
+0.075,45,11122070,0.5,multi_lineage,507.8,15.6,,,523.5,200,13,0.9790219462715928,2,Multiple lineages competing - dominant lineage 9613 has only 0.979 of infections (threshold: 1.0)
+0.075,46,11122071,0.5,multi_lineage,506.5,19.2,,,525.8,200,14,0.48857108504555535,3,Multiple lineages competing - dominant lineage 9280 has only 0.489 of infections (threshold: 1.0)
+0.075,47,11122072,0.5,multi_lineage,497.0,22.1,,,519.2,200,17,0.541910191045284,2,Multiple lineages competing - dominant lineage 1820 has only 0.542 of infections (threshold: 1.0)
+0.075,48,11122073,0.5,multi_lineage,493.4,22.1,,,515.5,200,21,0.6507293640340065,2,Multiple lineages competing - dominant lineage 2049 has only 0.651 of infections (threshold: 1.0)
+0.075,49,11122074,0.5,multi_lineage,498.8,14.5,,,513.4,200,13,0.6164565529543485,2,Multiple lineages competing - dominant lineage 6870 has only 0.616 of infections (threshold: 1.0)
+0.075,50,11122075,0.5,complete,502.0,13.9,124.0,536.4,1176.4,200,12,1.0,1,Single lineage dominates
+0.075,51,11122076,0.5,multi_lineage,502.8,21.3,,,524.2,200,16,0.8280613684202913,2,Multiple lineages competing - dominant lineage 9835 has only 0.828 of infections (threshold: 1.0)
+0.075,52,11122077,0.5,multi_lineage,506.4,14.5,,,520.9,200,12,0.5641849829518175,2,Multiple lineages competing - dominant lineage 9662 has only 0.564 of infections (threshold: 1.0)
+0.075,53,11122078,0.5,multi_lineage,497.8,16.1,,,513.9,200,24,0.6327632028268971,2,Multiple lineages competing - dominant lineage 7506 has only 0.633 of infections (threshold: 1.0)
+0.075,54,11122079,0.5,multi_lineage,401.9,27.5,,,429.4,200,18,0.9028825475327682,2,Multiple lineages competing - dominant lineage 9727 has only 0.903 of infections (threshold: 1.0)
+0.075,55,11122080,0.5,multi_lineage,420.4,24.5,,,444.9,200,18,0.7668330910699614,2,Multiple lineages competing - dominant lineage 9628 has only 0.767 of infections (threshold: 1.0)
+0.075,56,11122081,0.5,complete,423.8,19.6,121.2,460.3,1024.9,200,14,1.0,1,Single lineage dominates
+0.075,57,11122082,0.5,complete,424.4,20.5,112.3,430.6,987.8,200,22,1.0,1,Single lineage dominates
+0.075,58,11122083,0.5,multi_lineage,412.5,17.4,,,429.9,200,7,0.5800135643580344,2,Multiple lineages competing - dominant lineage 3986 has only 0.580 of infections (threshold: 1.0)
+0.075,59,11122084,0.5,multi_lineage,416.6,23.6,,,440.3,200,15,0.9989738527283827,2,Multiple lineages competing - dominant lineage 1202 has only 0.999 of infections (threshold: 1.0)
+0.075,60,11122085,0.5,multi_lineage,426.5,22.2,,,448.8,200,15,0.33669838531417634,3,Multiple lineages competing - dominant lineage 2047 has only 0.337 of infections (threshold: 1.0)
+0.075,61,11122086,0.5,multi_lineage,423.2,25.5,,,448.8,200,16,0.46860986547085204,3,Multiple lineages competing - dominant lineage 9511 has only 0.469 of infections (threshold: 1.0)
+0.075,62,11122087,0.5,complete,421.0,23.0,139.3,501.1,1084.5,200,15,1.0,1,Single lineage dominates
+0.075,63,11122088,0.5,multi_lineage,427.7,28.2,,,455.9,200,15,0.7849970724171867,2,Multiple lineages competing - dominant lineage 9800 has only 0.785 of infections (threshold: 1.0)
+0.075,64,11122089,0.5,multi_lineage,426.1,25.7,,,451.9,200,15,0.692862002232482,2,Multiple lineages competing - dominant lineage 2580 has only 0.693 of infections (threshold: 1.0)
+0.075,65,11122090,0.5,multi_lineage,427.5,20.6,,,448.2,200,13,0.650519544779812,2,Multiple lineages competing - dominant lineage 2058 has only 0.651 of infections (threshold: 1.0)
+0.075,66,11122091,0.5,complete,432.8,19.2,129.7,472.7,1054.5,200,10,1.0,1,Single lineage dominates
+0.075,67,11122092,0.5,complete,439.4,21.6,124.4,489.0,1074.4,200,10,1.0,1,Single lineage dominates
+0.075,68,11122093,0.5,multi_lineage,442.5,20.8,,,463.4,200,17,0.9994269697053382,2,Multiple lineages competing - dominant lineage 9721 has only 0.999 of infections (threshold: 1.0)
+0.075,69,11122094,0.5,multi_lineage,434.2,21.9,,,456.2,200,8,0.5585906709728723,3,Multiple lineages competing - dominant lineage 6040 has only 0.559 of infections (threshold: 1.0)
+0.075,70,11122095,0.5,multi_lineage,453.5,22.5,,,476.0,200,16,0.5833887674617505,2,Multiple lineages competing - dominant lineage 5505 has only 0.583 of infections (threshold: 1.0)
+0.075,71,11122096,0.5,complete,461.8,22.8,103.7,414.9,1003.3,200,14,1.0,1,Single lineage dominates
+0.075,72,11122097,0.5,complete,459.4,20.8,115.0,446.8,1042.0,200,15,1.0,1,Single lineage dominates
+0.075,73,11122098,0.5,complete,461.5,24.5,117.0,494.3,1097.3,200,10,1.0,1,Single lineage dominates
+0.075,74,11122099,0.5,multi_lineage,463.3,21.4,,,484.8,200,12,0.6870859666488996,2,Multiple lineages competing - dominant lineage 9662 has only 0.687 of infections (threshold: 1.0)
+0.075,75,11122100,0.5,multi_lineage,447.3,22.8,,,470.2,200,10,0.8815366036310155,2,Multiple lineages competing - dominant lineage 2712 has only 0.882 of infections (threshold: 1.0)
+0.075,76,11122101,0.5,complete,443.6,18.0,108.7,417.2,987.4,200,20,1.0,1,Single lineage dominates
+0.075,77,11122102,0.5,multi_lineage,442.3,21.4,,,463.8,200,13,0.8987497761060361,2,Multiple lineages competing - dominant lineage 1303 has only 0.899 of infections (threshold: 1.0)
+0.075,78,11122103,0.5,complete,423.4,19.5,99.7,404.5,947.2,200,16,1.0,1,Single lineage dominates
+0.075,79,11122104,0.5,multi_lineage,417.7,20.5,,,438.3,200,13,0.7560912790398187,2,Multiple lineages competing - dominant lineage 6744 has only 0.756 of infections (threshold: 1.0)
+0.075,80,11122105,0.5,complete,395.9,19.7,114.9,532.3,1063.0,200,19,1.0,1,Single lineage dominates
+0.075,81,11122106,0.5,multi_lineage,410.1,22.4,,,432.6,200,16,0.8727516659786518,2,Multiple lineages competing - dominant lineage 9514 has only 0.873 of infections (threshold: 1.0)
+0.075,82,11122107,0.5,multi_lineage,403.7,24.0,,,427.7,200,14,0.9733983860889911,2,Multiple lineages competing - dominant lineage 5867 has only 0.973 of infections (threshold: 1.0)
+0.075,83,11122108,0.5,multi_lineage,406.4,29.6,,,436.0,200,17,0.8718978406469722,2,Multiple lineages competing - dominant lineage 9203 has only 0.872 of infections (threshold: 1.0)
+0.075,84,11122109,0.5,complete,399.9,21.6,115.4,456.5,993.4,200,16,1.0,1,Single lineage dominates
+0.075,85,11122110,0.5,multi_lineage,398.0,13.6,,,411.6,200,14,0.6223290208719242,3,Multiple lineages competing - dominant lineage 2369 has only 0.622 of infections (threshold: 1.0)
+0.075,86,11122111,0.5,multi_lineage,404.1,15.9,,,420.0,200,11,0.8227856685378443,2,Multiple lineages competing - dominant lineage 1825 has only 0.823 of infections (threshold: 1.0)
+0.075,87,11122112,0.5,multi_lineage,398.5,22.0,,,420.5,200,12,0.5010067236053062,3,Multiple lineages competing - dominant lineage 6713 has only 0.501 of infections (threshold: 1.0)
+0.075,88,11122113,0.5,complete,408.1,14.0,109.9,465.6,997.7,200,17,1.0,1,Single lineage dominates
+0.075,89,11122114,0.5,complete,411.9,20.5,145.7,577.0,1155.1,200,12,1.0,1,Single lineage dominates
+0.075,90,11122115,0.5,multi_lineage,427.7,20.4,,,448.2,200,11,0.7716727251965058,2,Multiple lineages competing - dominant lineage 1624 has only 0.772 of infections (threshold: 1.0)
+0.075,91,11122116,0.5,multi_lineage,410.1,21.0,,,431.1,200,12,0.5553897799328608,3,Multiple lineages competing - dominant lineage 1771 has only 0.555 of infections (threshold: 1.0)
+0.075,92,11122117,0.5,multi_lineage,412.4,23.0,,,435.4,200,12,0.7864687688447098,2,Multiple lineages competing - dominant lineage 1598 has only 0.786 of infections (threshold: 1.0)
+0.075,93,11122118,0.5,multi_lineage,411.7,16.9,,,428.7,200,16,0.5125621438997102,2,Multiple lineages competing - dominant lineage 1289 has only 0.513 of infections (threshold: 1.0)
+0.075,94,11122119,0.5,complete,530.1,15.2,115.1,496.5,1156.9,200,15,1.0,1,Single lineage dominates
+0.075,95,11122120,0.5,multi_lineage,410.9,18.4,,,429.3,200,21,0.8319378771650252,2,Multiple lineages competing - dominant lineage 9725 has only 0.832 of infections (threshold: 1.0)
+0.075,96,11122121,0.5,multi_lineage,420.1,19.6,,,439.7,200,13,0.9844416754262005,2,Multiple lineages competing - dominant lineage 9450 has only 0.984 of infections (threshold: 1.0)
+0.075,97,11122122,0.5,complete,418.9,22.2,119.0,452.0,1012.2,200,10,1.0,1,Single lineage dominates
+0.075,98,11122123,0.5,complete,483.2,15.1,108.6,498.1,1105.1,200,13,1.0,1,Single lineage dominates
+0.075,99,11122124,0.5,complete,424.5,20.3,113.5,419.4,977.8,200,16,1.0,1,Single lineage dominates
+0.075,100,11122125,0.5,multi_lineage,420.4,23.7,,,444.1,200,17,0.7740340826131393,2,Multiple lineages competing - dominant lineage 1358 has only 0.774 of infections (threshold: 1.0)
+0.15,1,11122026,0.5,complete,408.9,23.5,124.8,490.3,1047.6,200,31,1.0,1,Single lineage dominates
+0.15,2,11122027,0.5,complete,411.8,13.9,109.8,481.7,1017.3,200,35,1.0,1,Single lineage dominates
+0.15,3,11122028,0.5,complete,405.5,19.4,103.6,438.6,967.2,200,38,1.0,1,Single lineage dominates
+0.15,4,11122029,0.5,complete,412.7,23.1,130.4,536.1,1102.3,200,32,1.0,1,Single lineage dominates
+0.15,5,11122030,0.5,complete,427.8,25.2,148.3,517.6,1118.9,200,25,1.0,1,Single lineage dominates
+0.15,6,11122031,0.5,multi_lineage,432.4,20.9,,,453.4,200,28,0.7587523870146404,2,Multiple lineages competing - dominant lineage 9705 has only 0.759 of infections (threshold: 1.0)
+0.15,7,11122032,0.5,complete,419.7,23.0,116.4,461.7,1020.9,200,31,1.0,1,Single lineage dominates
+0.15,8,11122033,0.5,multi_lineage,415.9,21.1,,,437.0,200,34,0.7965658911266914,2,Multiple lineages competing - dominant lineage 6214 has only 0.797 of infections (threshold: 1.0)
+0.15,9,11122034,0.5,multi_lineage,420.7,20.6,,,441.4,200,45,0.926214627657981,2,Multiple lineages competing - dominant lineage 149 has only 0.926 of infections (threshold: 1.0)
+0.15,10,11122035,0.5,complete,421.1,20.5,114.2,483.4,1039.3,200,31,1.0,1,Single lineage dominates
+0.15,11,11122036,0.5,multi_lineage,406.0,26.6,,,432.7,200,30,0.4485294551635807,4,Multiple lineages competing - dominant lineage 9567 has only 0.449 of infections (threshold: 1.0)
+0.15,12,11122037,0.5,multi_lineage,396.6,19.3,,,416.0,200,35,0.7528609970974466,2,Multiple lineages competing - dominant lineage 8250 has only 0.753 of infections (threshold: 1.0)
+0.15,13,11122038,0.5,multi_lineage,396.9,18.5,,,415.4,200,36,0.6134537699806073,2,Multiple lineages competing - dominant lineage 9798 has only 0.613 of infections (threshold: 1.0)
+0.15,14,11122039,0.5,multi_lineage,397.6,23.2,,,420.9,200,28,0.5483438731815217,2,Multiple lineages competing - dominant lineage 9679 has only 0.548 of infections (threshold: 1.0)
+0.15,15,11122040,0.5,multi_lineage,407.1,22.2,,,429.4,200,25,0.6214272542872948,2,Multiple lineages competing - dominant lineage 7477 has only 0.621 of infections (threshold: 1.0)
+0.15,16,11122041,0.5,multi_lineage,398.8,24.6,,,423.5,200,32,0.7857864665094729,2,Multiple lineages competing - dominant lineage 3432 has only 0.786 of infections (threshold: 1.0)
+0.15,17,11122042,0.5,multi_lineage,404.6,19.4,,,424.0,200,28,0.5532747128954533,2,Multiple lineages competing - dominant lineage 9631 has only 0.553 of infections (threshold: 1.0)
+0.15,18,11122043,0.5,complete,403.4,20.3,117.7,418.4,959.8,200,27,1.0,1,Single lineage dominates
+0.15,19,11122044,0.5,complete,408.4,17.4,98.1,413.0,937.1,200,30,1.0,1,Single lineage dominates
+0.15,20,11122045,0.5,multi_lineage,409.2,22.3,,,431.5,200,38,0.872012303820476,2,Multiple lineages competing - dominant lineage 6906 has only 0.872 of infections (threshold: 1.0)
+0.15,21,11122046,0.5,multi_lineage,408.2,20.0,,,428.2,200,34,0.9871063077680876,2,Multiple lineages competing - dominant lineage 9679 has only 0.987 of infections (threshold: 1.0)
+0.15,22,11122047,0.5,multi_lineage,406.7,21.8,,,428.6,200,33,0.9712388815049586,2,Multiple lineages competing - dominant lineage 19 has only 0.971 of infections (threshold: 1.0)
+0.15,23,11122048,0.5,multi_lineage,399.5,21.3,,,420.8,200,33,0.9298111567063412,3,Multiple lineages competing - dominant lineage 9674 has only 0.930 of infections (threshold: 1.0)
+0.15,24,11122049,0.5,complete,405.5,23.1,116.0,482.9,1027.5,200,30,1.0,1,Single lineage dominates
+0.15,25,11122050,0.5,complete,406.4,20.8,113.4,436.8,977.5,200,23,1.0,1,Single lineage dominates
+0.15,26,11122051,0.5,complete,402.1,19.8,128.3,511.0,1061.1,200,26,1.0,1,Single lineage dominates
+0.15,27,11122052,0.5,complete,401.6,18.4,114.3,445.6,979.9,200,26,1.0,1,Single lineage dominates
+0.15,28,11122053,0.5,complete,394.9,22.6,117.4,437.3,972.2,200,35,1.0,1,Single lineage dominates
+0.15,29,11122054,0.5,multi_lineage,394.7,19.8,,,414.6,200,31,0.932776617954071,2,Multiple lineages competing - dominant lineage 8355 has only 0.933 of infections (threshold: 1.0)
+0.15,30,11122055,0.5,complete,395.1,20.8,111.1,428.7,955.7,200,32,1.0,1,Single lineage dominates
+0.15,31,11122056,0.5,complete,419.8,14.5,105.0,433.5,972.8,200,30,1.0,1,Single lineage dominates
+0.15,32,11122057,0.5,multi_lineage,419.2,17.2,,,436.5,200,26,0.694390091518884,2,Multiple lineages competing - dominant lineage 9734 has only 0.694 of infections (threshold: 1.0)
+0.15,33,11122058,0.5,complete,417.2,15.8,102.5,417.7,953.3,200,30,1.0,1,Single lineage dominates
+0.15,34,11122059,0.5,multi_lineage,411.3,17.9,,,429.3,200,27,0.8644339639516095,2,Multiple lineages competing - dominant lineage 5825 has only 0.864 of infections (threshold: 1.0)
+0.15,35,11122060,0.5,multi_lineage,421.8,23.5,,,445.3,200,34,0.7143558776674453,2,Multiple lineages competing - dominant lineage 9407 has only 0.714 of infections (threshold: 1.0)
+0.15,36,11122061,0.5,complete,416.2,14.6,113.3,502.1,1046.2,200,27,1.0,1,Single lineage dominates
+0.15,37,11122062,0.5,complete,412.7,14.9,116.4,528.4,1072.4,200,30,1.0,1,Single lineage dominates
+0.15,38,11122063,0.5,complete,412.4,15.1,128.6,546.2,1102.4,200,37,1.0,1,Single lineage dominates
+0.15,39,11122064,0.5,complete,407.2,22.1,118.4,493.6,1041.4,200,29,1.0,1,Single lineage dominates
+0.15,40,11122065,0.5,multi_lineage,411.0,17.3,,,428.4,200,24,0.7071153172099545,2,Multiple lineages competing - dominant lineage 9634 has only 0.707 of infections (threshold: 1.0)
+0.15,41,11122066,0.5,complete,404.0,19.6,108.0,573.8,1105.4,200,27,1.0,1,Single lineage dominates
+0.15,42,11122067,0.5,multi_lineage,406.4,18.9,,,425.4,200,35,0.3654104532212364,3,Multiple lineages competing - dominant lineage 9869 has only 0.365 of infections (threshold: 1.0)
+0.15,43,11122068,0.5,multi_lineage,401.9,26.6,,,428.5,200,30,0.9847512803748503,2,Multiple lineages competing - dominant lineage 3757 has only 0.985 of infections (threshold: 1.0)
+0.15,44,11122069,0.5,complete,403.2,21.8,151.6,579.6,1156.1,200,34,1.0,1,Single lineage dominates
+0.15,45,11122070,0.5,complete,456.7,25.0,138.2,533.4,1153.4,200,29,1.0,1,Single lineage dominates
+0.15,46,11122071,0.5,multi_lineage,439.2,19.0,,,458.2,200,27,0.7415445377152254,2,Multiple lineages competing - dominant lineage 4722 has only 0.742 of infections (threshold: 1.0)
+0.15,47,11122072,0.5,multi_lineage,444.8,20.6,,,465.4,200,30,0.8700504211070297,2,Multiple lineages competing - dominant lineage 9695 has only 0.870 of infections (threshold: 1.0)
+0.15,48,11122073,0.5,multi_lineage,462.5,23.9,,,486.4,200,35,0.9875818114264483,2,Multiple lineages competing - dominant lineage 755 has only 0.988 of infections (threshold: 1.0)
+0.15,49,11122074,0.5,multi_lineage,477.7,22.6,,,500.3,200,29,0.656422867862812,2,Multiple lineages competing - dominant lineage 2212 has only 0.656 of infections (threshold: 1.0)
+0.15,50,11122075,0.5,multi_lineage,473.3,15.6,,,489.0,200,28,0.7901726792784866,2,Multiple lineages competing - dominant lineage 9657 has only 0.790 of infections (threshold: 1.0)
+0.15,51,11122076,0.5,complete,467.2,16.8,127.2,512.3,1123.5,200,30,1.0,1,Single lineage dominates
+0.15,52,11122077,0.5,multi_lineage,469.0,22.1,,,491.1,200,24,0.5550931049415386,2,Multiple lineages competing - dominant lineage 8558 has only 0.555 of infections (threshold: 1.0)
+0.15,53,11122078,0.5,multi_lineage,498.4,22.1,,,520.5,200,41,0.7765127944631406,2,Multiple lineages competing - dominant lineage 2849 has only 0.777 of infections (threshold: 1.0)
+0.15,54,11122079,0.5,complete,490.1,20.5,150.8,678.1,1339.5,200,31,1.0,1,Single lineage dominates
+0.15,55,11122080,0.5,complete,472.2,22.5,141.4,613.6,1249.8,200,31,1.0,1,Single lineage dominates
+0.15,56,11122081,0.5,complete,464.8,19.1,127.5,533.1,1144.6,200,31,1.0,1,Single lineage dominates
+0.15,57,11122082,0.5,complete,465.6,21.2,122.1,525.2,1134.1,200,39,1.0,1,Single lineage dominates
+0.15,58,11122083,0.5,multi_lineage,463.8,20.1,,,483.9,200,25,0.9330171369222781,2,Multiple lineages competing - dominant lineage 2172 has only 0.933 of infections (threshold: 1.0)
+0.15,59,11122084,0.5,multi_lineage,458.1,17.5,,,475.7,200,23,0.8013738451232921,2,Multiple lineages competing - dominant lineage 9779 has only 0.801 of infections (threshold: 1.0)
+0.15,60,11122085,0.5,multi_lineage,455.4,22.4,,,477.8,200,30,0.5400276075460626,3,Multiple lineages competing - dominant lineage 7123 has only 0.540 of infections (threshold: 1.0)
+0.15,61,11122086,0.5,multi_lineage,454.2,21.4,,,475.7,200,33,0.40526269050270175,3,Multiple lineages competing - dominant lineage 3126 has only 0.405 of infections (threshold: 1.0)
+0.15,62,11122087,0.5,multi_lineage,451.4,24.2,,,475.6,200,32,0.7949779644050389,2,Multiple lineages competing - dominant lineage 8005 has only 0.795 of infections (threshold: 1.0)
+0.15,63,11122088,0.5,multi_lineage,451.0,23.0,,,474.0,200,32,0.5480024686802105,2,Multiple lineages competing - dominant lineage 2347 has only 0.548 of infections (threshold: 1.0)
+0.15,64,11122089,0.5,multi_lineage,458.5,20.8,,,479.3,200,35,0.9766354549704942,2,Multiple lineages competing - dominant lineage 3392 has only 0.977 of infections (threshold: 1.0)
+0.15,65,11122090,0.5,complete,451.3,23.4,149.9,487.0,1111.6,200,21,1.0,1,Single lineage dominates
+0.15,66,11122091,0.5,multi_lineage,452.9,16.7,,,469.6,200,33,0.9461978380688995,2,Multiple lineages competing - dominant lineage 9515 has only 0.946 of infections (threshold: 1.0)
+0.15,67,11122092,0.5,multi_lineage,463.0,24.6,,,487.7,200,26,0.5009354168810961,2,Multiple lineages competing - dominant lineage 9713 has only 0.501 of infections (threshold: 1.0)
+0.15,68,11122093,0.5,multi_lineage,464.1,18.8,,,483.0,200,35,0.7181793568183868,2,Multiple lineages competing - dominant lineage 9775 has only 0.718 of infections (threshold: 1.0)
+0.15,69,11122094,0.5,multi_lineage,458.3,27.0,,,485.3,200,22,0.9458107686252155,2,Multiple lineages competing - dominant lineage 9555 has only 0.946 of infections (threshold: 1.0)
+0.15,70,11122095,0.5,complete,459.0,21.5,107.5,482.0,1070.1,200,34,1.0,1,Single lineage dominates
+0.15,71,11122096,0.5,multi_lineage,457.1,21.3,,,478.5,200,23,0.7626592272870829,2,Multiple lineages competing - dominant lineage 9616 has only 0.763 of infections (threshold: 1.0)
+0.15,72,11122097,0.5,complete,495.4,32.6,124.8,531.1,1184.0,200,25,1.0,1,Single lineage dominates
+0.15,73,11122098,0.5,multi_lineage,461.0,23.3,,,484.3,200,25,0.8178152635474697,3,Multiple lineages competing - dominant lineage 7666 has only 0.818 of infections (threshold: 1.0)
+0.15,74,11122099,0.5,multi_lineage,461.7,20.0,,,481.8,200,33,0.7075820375405898,2,Multiple lineages competing - dominant lineage 3645 has only 0.708 of infections (threshold: 1.0)
+0.15,75,11122100,0.5,multi_lineage,459.2,27.9,,,487.2,200,26,0.9660319671357069,2,Multiple lineages competing - dominant lineage 9527 has only 0.966 of infections (threshold: 1.0)
+0.15,76,11122101,0.5,multi_lineage,462.4,16.1,,,478.6,200,32,0.9988224784797791,2,Multiple lineages competing - dominant lineage 2307 has only 0.999 of infections (threshold: 1.0)
+0.15,77,11122102,0.5,multi_lineage,455.5,20.7,,,476.2,200,22,0.7010760610074878,2,Multiple lineages competing - dominant lineage 4186 has only 0.701 of infections (threshold: 1.0)
+0.15,78,11122103,0.5,complete,459.6,20.0,114.9,471.5,1066.0,200,31,1.0,1,Single lineage dominates
+0.15,79,11122104,0.5,complete,456.3,22.0,129.6,517.3,1125.3,200,24,1.0,1,Single lineage dominates
+0.15,80,11122105,0.5,complete,482.8,20.0,140.5,630.0,1273.3,200,39,1.0,1,Single lineage dominates
+0.15,81,11122106,0.5,multi_lineage,466.0,33.8,,,499.8,200,31,0.4150894187779433,4,Multiple lineages competing - dominant lineage 5185 has only 0.415 of infections (threshold: 1.0)
+0.15,82,11122107,0.5,complete,467.5,19.0,130.2,553.9,1170.6,200,28,1.0,1,Single lineage dominates
+0.15,83,11122108,0.5,multi_lineage,462.0,34.0,,,496.0,200,27,0.7231015877909666,2,Multiple lineages competing - dominant lineage 257 has only 0.723 of infections (threshold: 1.0)
+0.15,84,11122109,0.5,multi_lineage,461.8,21.1,,,483.0,200,32,0.740412622175583,3,Multiple lineages competing - dominant lineage 3206 has only 0.740 of infections (threshold: 1.0)
+0.15,85,11122110,0.5,multi_lineage,468.1,19.0,,,487.2,200,29,0.9640056098690123,2,Multiple lineages competing - dominant lineage 9706 has only 0.964 of infections (threshold: 1.0)
+0.15,86,11122111,0.5,multi_lineage,465.8,20.8,,,486.6,200,23,0.8407772203958139,2,Multiple lineages competing - dominant lineage 8931 has only 0.841 of infections (threshold: 1.0)
+0.15,87,11122112,0.5,complete,466.6,16.4,143.1,559.4,1185.6,200,25,1.0,1,Single lineage dominates
+0.15,88,11122113,0.5,complete,469.3,17.0,135.9,559.1,1181.3,200,29,1.0,1,Single lineage dominates
+0.15,89,11122114,0.5,complete,508.9,20.8,156.6,648.9,1335.2,200,26,1.0,1,Single lineage dominates
+0.15,90,11122115,0.5,multi_lineage,466.3,21.2,,,487.6,200,30,0.9954998568966672,2,Multiple lineages competing - dominant lineage 829 has only 0.995 of infections (threshold: 1.0)
+0.15,91,11122116,0.5,multi_lineage,473.2,20.3,,,493.6,200,32,0.9302495880881186,2,Multiple lineages competing - dominant lineage 2482 has only 0.930 of infections (threshold: 1.0)
+0.15,92,11122117,0.5,complete,479.5,23.4,146.3,528.6,1177.8,200,27,1.0,1,Single lineage dominates
+0.15,93,11122118,0.5,multi_lineage,474.4,19.0,,,493.5,200,28,0.7207891558180111,2,Multiple lineages competing - dominant lineage 6051 has only 0.721 of infections (threshold: 1.0)
+0.15,94,11122119,0.5,complete,473.0,16.8,150.1,639.7,1279.6,200,29,1.0,1,Single lineage dominates
+0.15,95,11122120,0.5,complete,473.2,21.6,139.7,582.4,1216.9,200,39,1.0,1,Single lineage dominates
+0.15,96,11122121,0.5,multi_lineage,468.1,21.1,,,489.3,200,32,0.527640841498793,2,Multiple lineages competing - dominant lineage 6019 has only 0.528 of infections (threshold: 1.0)
+0.15,97,11122122,0.5,complete,470.4,19.6,122.6,532.3,1144.8,200,27,1.0,1,Single lineage dominates
+0.15,98,11122123,0.5,multi_lineage,471.5,20.1,,,491.7,200,24,0.9733159652810917,2,Multiple lineages competing - dominant lineage 9590 has only 0.973 of infections (threshold: 1.0)
+0.15,99,11122124,0.5,multi_lineage,469.4,23.9,,,493.4,200,36,0.5553162928575424,2,Multiple lineages competing - dominant lineage 1422 has only 0.555 of infections (threshold: 1.0)
+0.15,100,11122125,0.5,multi_lineage,469.3,19.4,,,488.8,200,31,0.9608910857931293,2,Multiple lineages competing - dominant lineage 5782 has only 0.961 of infections (threshold: 1.0)
+0.3,1,11122026,0.5,complete,408.8,21.2,141.2,646.6,1217.7,200,60,1.0,1,Single lineage dominates
+0.3,2,11122027,0.5,multi_lineage,395.4,21.3,,,416.7,200,61,0.9759428734495598,2,Multiple lineages competing - dominant lineage 9655 has only 0.976 of infections (threshold: 1.0)
+0.3,3,11122028,0.5,complete,408.8,22.6,116.1,536.6,1084.1,200,56,1.0,1,Single lineage dominates
+0.3,4,11122029,0.5,complete,397.2,22.3,147.7,718.2,1285.5,200,64,1.0,1,Single lineage dominates
+0.3,5,11122030,0.5,multi_lineage,403.3,25.8,,,429.1,200,53,0.7331422843473074,2,Multiple lineages competing - dominant lineage 9691 has only 0.733 of infections (threshold: 1.0)
+0.3,6,11122031,0.5,complete,398.0,22.0,134.8,517.0,1071.9,200,57,1.0,1,Single lineage dominates
+0.3,7,11122032,0.5,multi_lineage,460.7,24.4,,,485.2,200,75,0.5924180806231647,2,Multiple lineages competing - dominant lineage 9877 has only 0.592 of infections (threshold: 1.0)
+0.3,8,11122033,0.5,multi_lineage,474.3,20.6,,,495.0,200,58,0.8683338853925141,2,Multiple lineages competing - dominant lineage 4126 has only 0.868 of infections (threshold: 1.0)
+0.3,9,11122034,0.5,complete,520.6,25.9,205.3,709.1,1461.0,200,71,1.0,1,Single lineage dominates
+0.3,10,11122035,0.5,multi_lineage,516.8,21.2,,,538.1,200,62,0.6868738060894312,2,Multiple lineages competing - dominant lineage 9914 has only 0.687 of infections (threshold: 1.0)
+0.3,11,11122036,0.5,complete,517.7,20.6,208.8,688.0,1435.0,200,56,1.0,1,Single lineage dominates
+0.3,12,11122037,0.5,multi_lineage,515.8,22.0,,,537.9,200,65,0.832252237958957,3,Multiple lineages competing - dominant lineage 891 has only 0.832 of infections (threshold: 1.0)
+0.3,13,11122038,0.5,multi_lineage,510.2,23.2,,,533.4,200,64,0.7091864639060546,2,Multiple lineages competing - dominant lineage 8791 has only 0.709 of infections (threshold: 1.0)
+0.3,14,11122039,0.5,complete,513.9,19.6,139.5,554.5,1227.5,200,56,1.0,1,Single lineage dominates
+0.3,15,11122040,0.5,multi_lineage,480.1,25.2,,,505.4,200,55,0.5918135734281607,2,Multiple lineages competing - dominant lineage 8009 has only 0.592 of infections (threshold: 1.0)
+0.3,16,11122041,0.5,multi_lineage,468.9,22.4,,,491.3,200,67,0.6761083316964955,2,Multiple lineages competing - dominant lineage 2587 has only 0.676 of infections (threshold: 1.0)
+0.3,17,11122042,0.5,complete,437.9,24.0,132.5,591.2,1185.6,200,58,1.0,1,Single lineage dominates
+0.3,18,11122043,0.5,complete,424.4,19.1,139.8,559.9,1143.3,200,65,1.0,1,Single lineage dominates
+0.3,19,11122044,0.5,multi_lineage,424.1,21.2,,,445.3,200,60,0.606561234384804,2,Multiple lineages competing - dominant lineage 9811 has only 0.607 of infections (threshold: 1.0)
+0.3,20,11122045,0.5,multi_lineage,424.4,24.4,,,448.8,200,66,0.5813297326904827,2,Multiple lineages competing - dominant lineage 9921 has only 0.581 of infections (threshold: 1.0)
+0.3,21,11122046,0.5,complete,427.4,26.6,142.3,580.0,1176.3,200,65,1.0,1,Single lineage dominates
+0.3,22,11122047,0.5,multi_lineage,422.8,26.4,,,449.2,200,62,0.6940774527795316,2,Multiple lineages competing - dominant lineage 9691 has only 0.694 of infections (threshold: 1.0)
+0.3,23,11122048,0.5,complete,418.9,16.0,144.7,606.3,1186.0,200,72,1.0,1,Single lineage dominates
+0.3,24,11122049,0.5,multi_lineage,423.6,23.1,,,446.8,200,62,0.648350586522543,2,Multiple lineages competing - dominant lineage 9575 has only 0.648 of infections (threshold: 1.0)
+0.3,25,11122050,0.5,multi_lineage,413.7,20.1,,,433.8,200,55,0.7883539577485787,2,Multiple lineages competing - dominant lineage 9914 has only 0.788 of infections (threshold: 1.0)
+0.3,26,11122051,0.5,complete,421.8,21.8,151.5,575.0,1170.1,200,61,1.0,1,Single lineage dominates
+0.3,27,11122052,0.5,multi_lineage,417.3,20.3,,,437.7,200,50,0.8013444977277863,2,Multiple lineages competing - dominant lineage 8250 has only 0.801 of infections (threshold: 1.0)
+0.3,28,11122053,0.5,complete,419.1,23.8,132.8,516.7,1092.5,200,61,1.0,1,Single lineage dominates
+0.3,29,11122054,0.5,multi_lineage,411.7,20.0,,,431.7,200,60,0.984245659235335,2,Multiple lineages competing - dominant lineage 9648 has only 0.984 of infections (threshold: 1.0)
+0.3,30,11122055,0.5,complete,401.5,22.2,122.6,501.4,1047.8,200,68,1.0,1,Single lineage dominates
+0.3,31,11122056,0.5,complete,469.6,22.5,131.5,581.6,1205.2,200,57,1.0,1,Single lineage dominates
+0.3,32,11122057,0.5,complete,459.1,19.5,140.5,599.1,1218.2,200,51,1.0,1,Single lineage dominates
+0.3,33,11122058,0.5,complete,461.1,19.7,131.8,500.5,1113.2,200,52,1.0,1,Single lineage dominates
+0.3,34,11122059,0.5,multi_lineage,460.5,23.7,,,484.3,200,65,0.7451551479067771,2,Multiple lineages competing - dominant lineage 9880 has only 0.745 of infections (threshold: 1.0)
+0.3,35,11122060,0.5,multi_lineage,465.4,23.6,,,489.1,200,62,0.5476120210515961,2,Multiple lineages competing - dominant lineage 7207 has only 0.548 of infections (threshold: 1.0)
+0.3,36,11122061,0.5,complete,465.6,20.8,146.9,654.4,1287.7,200,58,1.0,1,Single lineage dominates
+0.3,37,11122062,0.5,complete,463.7,19.4,155.5,713.6,1352.3,200,61,1.0,1,Single lineage dominates
+0.3,38,11122063,0.5,multi_lineage,461.5,22.2,,,483.7,200,64,0.8749992516359238,2,Multiple lineages competing - dominant lineage 9841 has only 0.875 of infections (threshold: 1.0)
+0.3,39,11122064,0.5,complete,464.6,19.4,149.7,592.3,1226.1,200,57,1.0,1,Single lineage dominates
+0.3,40,11122065,0.5,multi_lineage,460.0,23.5,,,483.5,200,63,0.6717348902357607,2,Multiple lineages competing - dominant lineage 9923 has only 0.672 of infections (threshold: 1.0)
+0.3,41,11122066,0.5,complete,459.0,18.7,133.1,576.0,1186.7,200,60,1.0,1,Single lineage dominates
+0.3,42,11122067,0.5,multi_lineage,455.6,20.1,,,475.7,200,62,0.5821924335313363,2,Multiple lineages competing - dominant lineage 2276 has only 0.582 of infections (threshold: 1.0)
+0.3,43,11122068,0.5,complete,456.3,18.1,129.7,612.3,1216.5,200,63,1.0,1,Single lineage dominates
+0.3,44,11122069,0.5,multi_lineage,462.5,22.9,,,485.5,200,62,0.7275540287016056,2,Multiple lineages competing - dominant lineage 9636 has only 0.728 of infections (threshold: 1.0)
+0.3,45,11122070,0.5,complete,446.8,21.6,132.1,517.0,1117.5,200,53,1.0,1,Single lineage dominates
+0.3,46,11122071,0.5,multi_lineage,464.2,21.4,,,485.6,200,56,0.825105442349713,2,Multiple lineages competing - dominant lineage 1341 has only 0.825 of infections (threshold: 1.0)
+0.3,47,11122072,0.5,multi_lineage,469.0,21.2,,,490.3,200,61,0.7538736553133081,2,Multiple lineages competing - dominant lineage 9694 has only 0.754 of infections (threshold: 1.0)
+0.3,48,11122073,0.5,multi_lineage,466.3,19.7,,,486.0,200,58,0.9781862235038796,2,Multiple lineages competing - dominant lineage 8643 has only 0.978 of infections (threshold: 1.0)
+0.3,49,11122074,0.5,complete,462.5,18.8,166.5,756.9,1404.6,200,57,1.0,1,Single lineage dominates
+0.3,50,11122075,0.5,complete,469.8,20.6,152.3,656.8,1299.5,200,58,1.0,1,Single lineage dominates
+0.3,51,11122076,0.5,complete,467.7,26.2,149.6,666.6,1310.1,200,61,1.0,1,Single lineage dominates
+0.3,52,11122077,0.5,multi_lineage,464.2,22.3,,,486.5,200,57,0.8814214907716743,2,Multiple lineages competing - dominant lineage 1920 has only 0.881 of infections (threshold: 1.0)
+0.3,53,11122078,0.5,multi_lineage,466.1,21.2,,,487.3,200,80,0.7842547417650624,2,Multiple lineages competing - dominant lineage 8065 has only 0.784 of infections (threshold: 1.0)
+0.3,54,11122079,0.5,multi_lineage,469.3,24.7,,,494.1,200,62,0.7264432265641191,2,Multiple lineages competing - dominant lineage 8360 has only 0.726 of infections (threshold: 1.0)
+0.3,55,11122080,0.5,multi_lineage,466.6,23.0,,,489.7,200,64,0.6062911084043849,2,Multiple lineages competing - dominant lineage 9615 has only 0.606 of infections (threshold: 1.0)
+0.3,56,11122081,0.5,complete,467.5,19.4,153.3,611.6,1251.8,200,70,1.0,1,Single lineage dominates
+0.3,57,11122082,0.5,complete,472.8,20.0,157.9,709.5,1360.3,200,65,1.0,1,Single lineage dominates
+0.3,58,11122083,0.5,multi_lineage,473.4,20.6,,,494.1,200,55,0.8531133539130852,2,Multiple lineages competing - dominant lineage 4097 has only 0.853 of infections (threshold: 1.0)
+0.3,59,11122084,0.5,multi_lineage,479.7,25.2,,,504.9,200,56,0.8700049796609951,2,Multiple lineages competing - dominant lineage 9837 has only 0.870 of infections (threshold: 1.0)
+0.3,60,11122085,0.5,complete,470.8,20.7,162.1,699.9,1353.5,200,63,1.0,1,Single lineage dominates
+0.3,61,11122086,0.5,complete,476.9,19.3,147.8,584.6,1228.6,200,54,1.0,1,Single lineage dominates
+0.3,62,11122087,0.5,complete,480.9,22.7,174.9,728.0,1406.5,200,63,1.0,1,Single lineage dominates
+0.3,63,11122088,0.5,multi_lineage,477.0,25.9,,,502.9,200,77,0.4074594206211829,3,Multiple lineages competing - dominant lineage 779 has only 0.407 of infections (threshold: 1.0)
+0.3,64,11122089,0.5,multi_lineage,477.4,50.8,,,528.2,200,68,0.6711527978797391,2,Multiple lineages competing - dominant lineage 8646 has only 0.671 of infections (threshold: 1.0)
+0.3,65,11122090,0.5,multi_lineage,486.4,22.0,,,508.4,200,54,0.5926805322489678,2,Multiple lineages competing - dominant lineage 4009 has only 0.593 of infections (threshold: 1.0)
+0.3,66,11122091,0.5,complete,485.2,21.1,163.8,665.2,1335.4,200,58,1.0,1,Single lineage dominates
+0.3,67,11122092,0.5,multi_lineage,484.5,20.2,,,504.9,200,52,0.9995382585751978,2,Multiple lineages competing - dominant lineage 9959 has only 1.000 of infections (threshold: 1.0)
+0.3,68,11122093,0.5,multi_lineage,494.8,21.5,,,516.3,200,54,0.7317948963470101,2,Multiple lineages competing - dominant lineage 7591 has only 0.732 of infections (threshold: 1.0)
+0.3,69,11122094,0.5,complete,478.2,22.7,156.6,708.9,1366.5,200,60,1.0,1,Single lineage dominates
+0.3,70,11122095,0.5,complete,485.3,27.4,143.8,539.0,1195.5,200,74,1.0,1,Single lineage dominates
+0.3,71,11122096,0.5,multi_lineage,518.4,20.6,,,539.0,200,44,0.6678103125308095,2,Multiple lineages competing - dominant lineage 3600 has only 0.668 of infections (threshold: 1.0)
+0.3,72,11122097,0.5,complete,508.1,20.0,153.4,633.7,1315.2,200,47,1.0,1,Single lineage dominates
+0.3,73,11122098,0.5,multi_lineage,484.5,27.5,,,512.0,200,52,0.8596095679867926,2,Multiple lineages competing - dominant lineage 6029 has only 0.860 of infections (threshold: 1.0)
+0.3,74,11122099,0.5,complete,485.3,19.9,165.1,675.4,1345.8,200,60,1.0,1,Single lineage dominates
+0.3,75,11122100,0.5,multi_lineage,491.5,22.2,,,513.7,200,56,0.6385569687206982,2,Multiple lineages competing - dominant lineage 9876 has only 0.639 of infections (threshold: 1.0)
+0.3,76,11122101,0.5,multi_lineage,490.0,22.8,,,512.9,200,58,0.5847950451515295,2,Multiple lineages competing - dominant lineage 7599 has only 0.585 of infections (threshold: 1.0)
+0.3,77,11122102,0.5,complete,481.8,19.6,155.4,644.0,1301.0,200,56,1.0,1,Single lineage dominates
+0.3,78,11122103,0.5,complete,489.3,18.4,150.0,581.1,1239.0,200,59,1.0,1,Single lineage dominates
+0.3,79,11122104,0.5,multi_lineage,484.9,22.2,,,507.1,200,56,0.436171097674121,3,Multiple lineages competing - dominant lineage 9883 has only 0.436 of infections (threshold: 1.0)
+0.3,80,11122105,0.5,multi_lineage,484.1,24.1,,,508.2,200,68,0.5402650489481358,2,Multiple lineages competing - dominant lineage 6402 has only 0.540 of infections (threshold: 1.0)
+0.3,81,11122106,0.5,multi_lineage,490.0,23.2,,,513.3,200,64,0.8593568814792698,2,Multiple lineages competing - dominant lineage 3160 has only 0.859 of infections (threshold: 1.0)
+0.3,82,11122107,0.5,multi_lineage,484.4,20.5,,,505.0,200,51,0.6063790293656837,2,Multiple lineages competing - dominant lineage 9708 has only 0.606 of infections (threshold: 1.0)
+0.3,83,11122108,0.5,multi_lineage,487.2,19.8,,,506.9,200,64,0.5001972061481225,3,Multiple lineages competing - dominant lineage 9689 has only 0.500 of infections (threshold: 1.0)
+0.3,84,11122109,0.5,complete,489.5,20.4,159.7,650.0,1319.7,200,64,1.0,1,Single lineage dominates
+0.3,85,11122110,0.5,complete,483.2,21.0,149.1,581.7,1235.1,200,61,1.0,1,Single lineage dominates
+0.3,86,11122111,0.5,multi_lineage,480.8,23.7,,,504.5,200,56,0.7494556567135672,2,Multiple lineages competing - dominant lineage 9274 has only 0.749 of infections (threshold: 1.0)
+0.3,87,11122112,0.5,multi_lineage,476.5,24.3,,,500.8,200,66,0.7323780153835163,2,Multiple lineages competing - dominant lineage 9517 has only 0.732 of infections (threshold: 1.0)
+0.3,88,11122113,0.5,complete,475.7,17.2,150.9,532.2,1176.0,200,57,1.0,1,Single lineage dominates
+0.3,89,11122114,0.5,complete,482.0,22.0,196.1,642.7,1342.8,200,55,1.0,1,Single lineage dominates
+0.3,90,11122115,0.5,complete,479.0,20.5,167.4,638.0,1305.0,200,66,1.0,1,Single lineage dominates
+0.3,91,11122116,0.5,multi_lineage,467.4,18.8,,,486.2,200,57,0.9868151711684391,2,Multiple lineages competing - dominant lineage 9940 has only 0.987 of infections (threshold: 1.0)
+0.3,92,11122117,0.5,multi_lineage,467.1,23.5,,,490.6,200,56,0.7970681145694235,2,Multiple lineages competing - dominant lineage 3424 has only 0.797 of infections (threshold: 1.0)
+0.3,93,11122118,0.5,multi_lineage,468.5,22.3,,,490.9,200,53,0.5332455522924201,2,Multiple lineages competing - dominant lineage 5810 has only 0.533 of infections (threshold: 1.0)
+0.3,94,11122119,0.5,multi_lineage,479.4,25.5,,,504.9,200,53,0.5503338784850385,2,Multiple lineages competing - dominant lineage 2101 has only 0.550 of infections (threshold: 1.0)
+0.3,95,11122120,0.5,multi_lineage,467.5,18.8,,,486.4,200,68,0.7838921235750527,2,Multiple lineages competing - dominant lineage 9061 has only 0.784 of infections (threshold: 1.0)
+0.3,96,11122121,0.5,multi_lineage,452.4,26.0,,,478.4,200,62,0.5755546049013017,2,Multiple lineages competing - dominant lineage 7887 has only 0.576 of infections (threshold: 1.0)
+0.3,97,11122122,0.5,complete,446.4,20.7,137.3,542.7,1147.3,200,53,1.0,1,Single lineage dominates
+0.3,98,11122123,0.5,multi_lineage,446.4,17.1,,,463.5,200,57,0.9564574071270284,2,Multiple lineages competing - dominant lineage 5392 has only 0.956 of infections (threshold: 1.0)
+0.3,99,11122124,0.5,complete,429.3,20.2,145.9,602.1,1197.4,200,66,1.0,1,Single lineage dominates
+0.3,100,11122125,0.5,multi_lineage,427.1,20.5,,,447.6,200,65,0.6841710001514616,3,Multiple lineages competing - dominant lineage 9714 has only 0.684 of infections (threshold: 1.0)

@@ -176,14 +176,21 @@ metric_by_arm <- btn_ntwk %>%
             .groups = "drop")
 print(as.data.frame(metric_by_arm))
 
+# fold_change and kw are declared before their if blocks, not inside them, so
+# the manifest below can record them. The names match
+# behav_prop_ground_truth_plots.R, so the two analyses' manifests report the
+# same quantities under the same labels.
+fold_change <- NA_real_
 if (nrow(metric_by_arm) >= 2) {
-  spread <- max(metric_by_arm$median) / min(metric_by_arm$median)
-  message(sprintf("\nFold-change between extreme arms (median): %.2fx", spread))
+  fold_change <- max(metric_by_arm$median) / min(metric_by_arm$median)
+  message(sprintf("\nFold-change between extreme arms (median): %.2fx",
+                  fold_change))
   message("For reference, the published rho sweep spanned ~12.7x ",
           "(2.16e-4 to 2.74e-3), which is what gave Figure 5's regression ",
           "its leverage.")
 }
 
+kw <- NULL
 if (n_distinct(btn_ntwk$prop_hi) >= 2) {
   kw <- kruskal.test(product ~ factor(prop_hi), data = btn_ntwk)
   message(sprintf("\nKruskal-Wallis across arms: chi-sq = %.2f, df = %d, p = %.3g",
@@ -201,7 +208,13 @@ write_run_manifest(
     sprintf("prop_hi arms   : %s", paste(PROP_HI_LEVELS, collapse = ", ")),
     sprintf("rho fixed      : %.2f", RHO_FIXED),
     sprintf("rows read      : %d", nrow(screen)),
-    sprintf("between-network rows: %d", nrow(btn_ntwk)))
+    sprintf("between-network rows: %d", nrow(btn_ntwk)),
+    sprintf("fold-change (median, extreme arms): %s",
+            ifelse(is.na(fold_change), "n/a", sprintf("%.2fx", fold_change))),
+    if (!is.null(kw))
+      sprintf("Kruskal-Wallis : chi-sq = %.2f, df = %d, p = %.3g",
+              kw$statistic, kw$parameter, kw$p.value)
+    else "Kruskal-Wallis : not run (fewer than 2 arms)")
 )
 
 message("\nFigures: ", FIGURES_DIR)

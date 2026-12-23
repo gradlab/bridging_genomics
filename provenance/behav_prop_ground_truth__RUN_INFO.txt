@@ -1,0 +1,85 @@
+============================================================
+ANALYSIS RUN — PROVENANCE
+============================================================
+analysis tag   : behav_prop_ground_truth
+written        : 2026-12-23 15:31:18 EST
+working dir    : code/scripts
+
+CODE
+  script   : code/scripts/behav_prop_ground_truth_plots.R
+    sha256 : f060f738e1c74cd408744e85c60ae20fe537a11ad6069e68b2a43b25f4953665
+  helper   : code/scripts/bridging_plot_helpers.R
+    sha256 : 555d029ffba427dec2bc5a0a6b9515337e3cefb8d15227718beb842d7895dd75
+  manifest : code/scripts/run_manifest.R
+    sha256 : 4d289895132b99cfa305132e010855792c27a164a2b7f27eaa895e60ec46b1ad
+
+SETTINGS
+  MSMW share arms: 0.01, 0.02, 0.04
+  rho fixed      : 0.50
+  prop_hi fixed  : 0.15
+  rows read      : 1314
+  between-network rows: 146
+  fold-change (median, extreme arms): 8.90x
+  Kruskal-Wallis : chi-sq = 122.86, df = 2, p = 2.1e-27
+
+INPUTS (1)
+  output/sensitivity_parameter_sweeps/behav_prop/bridging_values.csv
+    bytes  : 153161
+    sha256 : 332ed1809f1cdab2b94763a7bda8a80e7534c631a5c533bcfd127595f29df4e8
+
+OUTPUTS (8)
+  d205c1c11b3359ca84bb102a1f9700274ade4618e48418ae57da3e878c51ce84  figures/ground_truth_bridging/01_behav_prop_bridging_scatter_large.tiff
+  b7e67dd0d767539758b151c204b41ccb66c2041c4e3b4fe1ece9dc3ff9b45e57  figures/ground_truth_bridging/01_behav_prop_bridging_scatter.tiff
+  1fef157181be6db88a4d80e416f74fe9799891100bb25f4fec5fa3eb95fd8604  figures/ground_truth_bridging/02_behav_prop_bridging_summary_large.tiff
+  d5563c1473914f65bcf546764baf60b1edef7980a99ab8a54751ea079e7cab73  figures/ground_truth_bridging/02_behav_prop_bridging_summary.tiff
+  88253749dacacff07e96386c90fa28cba3b7c37089d932a1b71d7fef68e87e3c  figures/ground_truth_bridging/03_behav_prop_bridging_combined.tiff
+  975442a350743f19206e427e2eeafbb37ed792c2d9d48e7b16881d7296f5c7d5  output/tables/ground_truth_bridging/behav_prop_raw_values.csv
+  eddfcf0764ef159d5041d86de0411028445e654ef877530c46bf6df9e2b16748  output/tables/ground_truth_bridging/behav_prop_rep_count.csv
+  87e10cd8f030e2978ebd67bd4f62cd495899225053295224e5693ada94c843c9  output/tables/ground_truth_bridging/behav_prop_summary_stats.csv
+
+ENVIRONMENT
+  R version 4.5.1 (2025-06-13)
+  platform : aarch64-apple-darwin20
+  packages:
+  bit 4.6.0
+  bit64 4.6.0-1
+  cli 3.6.5
+  cowplot 1.2.0
+  crayon 1.5.3
+  digest 0.6.38
+  dplyr 1.1.4
+  farver 2.1.2
+  forcats 1.0.1
+  generics 0.1.4
+  ggplot2 4.0.0
+  glue 1.8.0
+  gtable 0.3.6
+  hms 1.1.4
+  labeling 0.4.3
+  lifecycle 1.0.4
+  lubridate 1.9.4
+  magrittr 2.0.4
+  pillar 1.11.1
+  pkgconfig 2.0.3
+  purrr 1.2.0
+  R6 2.6.1
+  ragg 1.5.0
+  RColorBrewer 1.1-3
+  readr 2.1.5
+  rlang 1.1.6
+  S7 0.2.0
+  scales 1.4.0
+  stringi 1.8.7
+  stringr 1.6.0
+  systemfonts 1.3.1
+  textshaping 1.0.4
+  tibble 3.3.0
+  tidyr 1.3.1
+  tidyselect 1.2.1
+  tidyverse 2.0.0
+  timechange 0.3.0
+  tzdb 0.5.0
+  vctrs 0.6.5
+  vroom 1.6.6
+  withr 3.0.2
+============================================================
