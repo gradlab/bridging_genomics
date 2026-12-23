@@ -18,6 +18,11 @@
 
 META <- list(
 
+  # Names this run and its manifest, provenance/shared_axes_all__RUN_INFO.txt.
+  # Every meta config needs one, and no two may share it: the manifests all
+  # land in the same directory now.
+  tag = "shared_axes_all",
+
   configs = c(
     "configs/main_rho.R",
     "configs/sens_prop_hi.R",
@@ -28,6 +33,7 @@ META <- list(
   # shared y scale, so they must not land on the independent-axis ones.
   fig_base = "../../figures/shared_axes_all",
   tab_base = "../../output/tables/shared_axes_all",
+  info_dir = "../../provenance",
 
   pad_frac   = 0.05,
   clamp_zero = TRUE

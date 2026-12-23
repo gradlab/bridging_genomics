@@ -97,8 +97,8 @@ load_meta <- function(path) {
   }
   m <- get("META", envir = env)
 
-  known <- c("configs", "output_base", "fig_base", "tab_base",
-             "pad_frac", "clamp_zero")
+  known <- c("tag", "configs", "output_base", "fig_base", "tab_base",
+             "info_dir", "pad_frac", "clamp_zero")
   unknown <- setdiff(names(m), known)
   if (length(unknown)) {
     stop("Meta config has unrecognised field(s): ",
@@ -132,8 +132,25 @@ load_meta <- function(path) {
     }
     hit[1]
   }, character(1), USE.NAMES = FALSE)
-  # Either the split form (fig_base + tab_base) or the legacy single root.
   .str1 <- function(x) is.character(x) && length(x) == 1 && nzchar(x)
+
+  # The tag names this meta run, and names its manifest. Required, because all
+  # manifests now land in one directory: before this key the file was always
+  # called SHARED_AXES_RUN_INFO.txt and two meta runs were kept apart only by
+  # writing into different directories. Pointing both at one provenance folder
+  # would have let the second silently overwrite the first, leaving a manifest
+  # that describes a run it did not come from.
+  if (!.str1(m$tag)) {
+    stop("META$tag is required: a single non-empty string naming this ",
+         "shared-axes run. It names the manifest, so two meta configs must ",
+         "not share one.", call. = FALSE)
+  }
+  if (grepl("[^A-Za-z0-9._-]", m$tag)) {
+    stop("META$tag must contain only letters, digits, dot, underscore or ",
+         "hyphen. Got: '", m$tag, "'", call. = FALSE)
+  }
+
+  # Either the split form (fig_base + tab_base) or the legacy single root.
   has_split <- !is.null(m$fig_base) || !is.null(m$tab_base)
   if (has_split) {
     if (!.str1(m$fig_base) || !.str1(m$tab_base)) {
@@ -174,8 +191,13 @@ meta <- load_meta(META_PATH)
   if (is.null(meta$tab_base)) file.path(meta$output_base, tag, "tables")
   else                        file.path(meta$tab_base, tag)
 }
-# The manifest sits with the tables: it is a record, not a figure.
+# Where the manifest goes. A run writes to two trees, figures/ and
+# output/tables/, so a manifest kept in either one is filed under half of what
+# it describes. META$info_dir sends it to the repo's provenance/ directory
+# instead; without that key the old behaviour stands, so a config written
+# before this change still works.
 .meta_info_dir <- function(meta) {
+  if (!is.null(meta$info_dir)) return(meta$info_dir)
   if (is.null(meta$tab_base)) meta$output_base else meta$tab_base
 }
 
@@ -327,7 +349,8 @@ for (tag in names(analyses)) {
 # PROVENANCE
 # ============================================================================
 
-manifest_path <- file.path(.meta_info_dir(meta), "SHARED_AXES_RUN_INFO.txt")
+manifest_path <- file.path(.meta_info_dir(meta),
+                           paste0(meta$tag, "__RUN_INFO.txt"))
 dir.create(dirname(manifest_path), recursive = TRUE, showWarnings = FALSE)
 
 pkg_line <- function(p) paste0("  ", p, " ",
@@ -338,6 +361,7 @@ writeLines(c(
   "============================================================",
   "SHARED-AXES FIGURE RUN — PROVENANCE",
   "============================================================",
+  paste0("meta tag     : ", meta$tag),
   paste0("written      : ", format(Sys.time(), "%Y-%m-%d %H:%M:%S %Z")),
   # Every path below is written relative to the repository root by .repo_rel().
   # This file is committed, so an absolute path here would publish the home

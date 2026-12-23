@@ -26,10 +26,10 @@ CONFIG <- list(
   gt_csv    = "MASTER_ground_truth_bridging.csv",
 
   # The repository's own two trees, not figure_output/<tag>/ — see the same
-  # block in configs/main_rho.R. Manifest goes with the tables.
+  # block in configs/main_rho.R. Manifest goes to provenance/, with the rest.
   fig_dir   = "../../figures/sens_prop_hi",
   tab_dir   = "../../output/tables/sens_prop_hi",
-  info_dir  = "../../output/tables/sens_prop_hi",
+  info_dir  = "../../provenance",
 
   group_col = "prop_hi",
 

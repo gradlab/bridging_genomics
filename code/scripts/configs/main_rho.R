@@ -48,11 +48,12 @@ CONFIG <- list(
   # so these directories stay unambiguous even though the directory name drops
   # the "analysis".
   #
-  # The manifest goes with the tables: it is a text record, not an image, and
-  # putting it in figures/ would leave a stray .txt among the PNGs.
+  # This run writes into two trees, figures/ and output/tables/, so its
+  # manifest belongs to neither: it goes to the repo's provenance/ directory,
+  # where every manifest in the repo can be found together.
   fig_dir   = "../../figures/main_rho",
   tab_dir   = "../../output/tables/main_rho",
-  info_dir  = "../../output/tables/main_rho",
+  info_dir  = "../../provenance",
 
   group_col = "p_msmw_w",
 

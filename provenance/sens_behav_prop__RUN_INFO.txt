@@ -2,7 +2,7 @@
 FIGURE RUN — PROVENANCE
 ============================================================
 analysis tag   : sens_behav_prop
-written        : 2026-12-23 13:16:48 EST
+written        : 2026-12-23 13:34:52 EST
 working dir    : code/scripts
 
 CODE
@@ -11,7 +11,7 @@ CODE
   helpers  : code/scripts/figure_plot_helpers.R
     sha256 : a9b53acabb27c49b89b0d56968977146f33d2f4b1e6a88ef7b6df540b205fca0
   config   : code/scripts/configs/sens_behav_prop.R
-    sha256 : 2a874bbea73d5b625ce005c5cc369db2a56ff893343aa61f24e253a691d85624
+    sha256 : 9cd85fadb3c2271c074ff35477c01b9d761be0c130a61513519a7f8cd26af844
 
 CONFIGURATION (as resolved, including defaults)
   group_col       : arm
@@ -50,7 +50,7 @@ ENVIRONMENT
   broom 1.0.10
   cowplot 1.2.0
 
-OUTPUTS (39 files)
+OUTPUTS (38 files)
   16476435fce1ab8bf61b76cb5188c9e45b7c5e9b5fd85ab8f9eac6514815bce2  sens_behav_prop__fig3_allseq_3panel.png
   228bfb52cde99665d86f11c6cc5b2e23d598346931a9f95968c0d47f01ea2172  sens_behav_prop__fig3_allseq_3panel.rds
   528ec0a766ffd17150353ebd0b5da8b3b3a154adbe46a9c857d4a9b6ddf947bb  sens_behav_prop__fig3_allseq_3panel.tiff
@@ -89,5 +89,4 @@ OUTPUTS (39 files)
   9e652496bee0102e01cc1537ebb68d553d8805c04e35eb37db037f5a99e45774  sens_behav_prop__fig5_regression_results_both_directions.csv
   ca4f06052480375d6d6fecdd70a97e131404bd3e2370c3602df92f4f53e2f730  sens_behav_prop__fig5_regression_results_gt_xaxis.csv
   f4c09b8d4405615bf71a0a34613d6248cc425cefb598ae3d3a133a128eed0407  sens_behav_prop__fig5_regression_results_gt_yaxis.csv
-  66d00187e1b17b2268a7823ce39cd5bbc74da8744b01915ca9fd8a2128d60ce1  sens_behav_prop__RUN_INFO.txt
 ============================================================

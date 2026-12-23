@@ -2,7 +2,7 @@
 FIGURE RUN — PROVENANCE
 ============================================================
 analysis tag   : main_rho
-written        : 2026-12-23 13:16:26 EST
+written        : 2026-12-23 13:34:32 EST
 working dir    : code/scripts
 
 CODE
@@ -11,7 +11,7 @@ CODE
   helpers  : code/scripts/figure_plot_helpers.R
     sha256 : a9b53acabb27c49b89b0d56968977146f33d2f4b1e6a88ef7b6df540b205fca0
   config   : code/scripts/configs/main_rho.R
-    sha256 : 31d4665b5b8f109f72d4ec8a4b97005878ab277ce10b86520a97f72013567af9
+    sha256 : e5959d6c0296281124f26506e2ff875fa12727e34a60eebc1a70424ce12cb0b4
 
 CONFIGURATION (as resolved, including defaults)
   group_col       : p_msmw_w
@@ -52,7 +52,7 @@ ENVIRONMENT
   broom 1.0.10
   cowplot 1.2.0
 
-OUTPUTS (39 files)
+OUTPUTS (38 files)
   0ead32216dcef528367f5dfc0f2df4dc56d56bc612d9e76f31f168bc9781ac8f  main_rho__fig3_allseq_3panel.png
   c962b9e38dba2738a7988ac68e26f04036471d23f8eecca1e7ae5f07b24f4ecc  main_rho__fig3_allseq_3panel.rds
   91867349fa804dd8b31f6e39b45757b0fd68a42652b9601988040ad17ce348a5  main_rho__fig3_allseq_3panel.tiff
@@ -91,5 +91,4 @@ OUTPUTS (39 files)
   159c028912833d747c91427dd90586497a40d520e22b14a2b0f3d0d81b8af74f  main_rho__fig5_regression_results_both_directions.csv
   3efdfb00a145d34684b638ba7f739af60be8dd29cacf83b8fef5d4f9ca9ace44  main_rho__fig5_regression_results_gt_xaxis.csv
   93d58f99ff594efd1a5c31da9283a8e9fda04cd233bc415da0e8f9ec6c580006  main_rho__fig5_regression_results_gt_yaxis.csv
-  316505e476ddf909a512b693001fd8415382431b243ff5d4a27760fd93c50423  main_rho__RUN_INFO.txt
 ============================================================

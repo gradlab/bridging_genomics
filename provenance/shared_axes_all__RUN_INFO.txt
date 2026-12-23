@@ -1,23 +1,24 @@
 ============================================================
 SHARED-AXES FIGURE RUN — PROVENANCE
 ============================================================
-written      : 2026-12-23 13:16:54 EST
+meta tag     : shared_axes_all
+written      : 2026-12-23 13:34:59 EST
 working dir  : code/scripts
 
 CODE
   driver   : code/scripts/run_figures_shared.R
-    sha256 : 6ddce5742ffe913c4dccddcb87ca9cde44347994252a53d4892883413573131b
+    sha256 : 034894d4e13db647fbcf4025108a1564ad6d3dbb3115ce1d509e6ca9266346d9
   config lib: code/scripts/figure_config.R
     sha256 : b9ad1baf95bc2837f72fb071945b0e37581629969b9a4f9bd2eaef5a115b4a04
   helpers  : code/scripts/figure_plot_helpers.R
     sha256 : a9b53acabb27c49b89b0d56968977146f33d2f4b1e6a88ef7b6df540b205fca0
   meta cfg : code/scripts/configs/meta_all_analyses.R
-    sha256 : 06fc84397f9de81b97c1b4f370ebe32cd8dc199e4595206ebc4c8d7114e54b40
+    sha256 : 983986f949df9bf78642474e74097979ae62a782a40485f311bd5bf30e2150e0
 
 ANALYSES
   main_rho
     config : code/scripts/configs/main_rho.R
-      sha256 : 31d4665b5b8f109f72d4ec8a4b97005878ab277ce10b86520a97f72013567af9
+      sha256 : e5959d6c0296281124f26506e2ff875fa12727e34a60eebc1a70424ce12cb0b4
     phylo  : output/main_analysis_rho/MASTER_phylogenetic_bridging_30_results.csv
       sha256 : 571a25231dc007691d3eca6be2aa56f90cbaa397d7334a9149eca13b4a5015d0
     gt     : output/main_analysis_rho/MASTER_ground_truth_bridging_results.csv
@@ -26,7 +27,7 @@ ANALYSES
     rows   : 350
   sens_prop_hi
     config : code/scripts/configs/sens_prop_hi.R
-      sha256 : 3e0d4d4b189bb88292533a6825e09f58dfa88a79f63bd8a439cfc28ab6924beb
+      sha256 : 8cb0e1008cb8916fb87daf90696f3eed15ccb841dc8c54dd449958edf1a39278
     phylo  : output/sens_prop_hi/MASTER_phylogenetic_bridging.csv
       sha256 : 6a3dffe154cc555b02531e6651bcbf1a9ccfc33dd3adf982dc65d5cf23e33cd0
     gt     : output/sens_prop_hi/MASTER_ground_truth_bridging.csv
@@ -35,7 +36,7 @@ ANALYSES
     rows   : 210
   sens_behav_prop
     config : code/scripts/configs/sens_behav_prop.R
-      sha256 : 2a874bbea73d5b625ce005c5cc369db2a56ff893343aa61f24e253a691d85624
+      sha256 : 9cd85fadb3c2271c074ff35477c01b9d761be0c130a61513519a7f8cd26af844
     phylo  : output/sens_behav_prop/MASTER_phylogenetic_bridging.csv
       sha256 : a6b338617b4220e67f98aeaa3618febbe81b9eb757e7f1df864ef313cc6e0e15
     gt     : output/sens_behav_prop/MASTER_ground_truth_bridging.csv
