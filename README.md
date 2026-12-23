@@ -4,6 +4,8 @@ Code and output accompanying Kline, Helekal, Oliveira Roster and Grad.
 
 Preprint: [medRxiv 2026.05.24.26353967](https://doi.org/10.64898/2026.05.24.26353967)
 
+GitHub prepared in collaboration with Claude Opus 5 via Harvard Edu.
+
 ## What this repository contains
 
 A simulated sexual network, a transmission model run over it, sequence evolution
