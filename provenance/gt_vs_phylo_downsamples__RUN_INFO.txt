@@ -1,0 +1,117 @@
+============================================================
+ANALYSIS RUN — PROVENANCE
+============================================================
+analysis tag   : gt_vs_phylo_downsamples
+written        : 2026-12-23 15:08:45 EST
+working dir    : code/scripts
+
+CODE
+  script   : code/scripts/12_19_gt_vs_phylo_downsamples.R
+    sha256 : c080959150a9266ee4469d0fc6b3d7026f66984a9d56462c4a0f6a533c5b2fa4
+  manifest : code/scripts/run_manifest.R
+    sha256 : 4d289895132b99cfa305132e010855792c27a164a2b7f27eaa895e60ec46b1ad
+
+INPUTS (3)
+  output/main_analysis_rho/MASTER_ground_truth_bridging_results.csv
+    bytes  : 66977
+    sha256 : 3a7b96e2fe5d22330b0a895cfda2cbd9649447d853edb96708968186af9d6a78
+  output/main_analysis_rho/MASTER_phylogenetic_bridging_30_results.csv
+    bytes  : 20438194
+    sha256 : 571a25231dc007691d3eca6be2aa56f90cbaa397d7334a9149eca13b4a5015d0
+  output/main_analysis_rho/MASTER_filtering_aggregated.csv
+    bytes  : 2689
+    sha256 : 14e5add9f7246f66a751eaa65a891e42c1e62ca65deeedde3f0f3caf83d23d35
+
+OUTPUTS (30)
+  0dbeb73cf5ec87613b5c8c28f1c69c5ebaf3253468bf365eb8f1c986cc49f5b4  figures/gt_vs_phylo_downsamples/01_downsamples_unified.pdf
+  076642719c6732f56853ce29cb70257ae7252c0c41d640ec955a6c5d9ac21d57  figures/gt_vs_phylo_downsamples/01_downsamples_unified.png
+  4807b82c8ed9816a6a376b343bf9ca8f2e81d2cc62f0b9e5870528908a14c20a  figures/gt_vs_phylo_downsamples/01_downsamples_unified.tiff
+  5ce8d9106b8d25b1c5e6722ef8c0f1c585ea475d0c8a307d38cac33e9ac059fd  figures/gt_vs_phylo_downsamples/01b_downsamples_unified_trendlines.pdf
+  fd7542c1f90c9562fd6fc8e247a8947d14cbcf1b75c5cf45b660a643f7fef3be  figures/gt_vs_phylo_downsamples/01b_downsamples_unified_trendlines.png
+  fdff5afe7ec59f557722792c2608659aa03125c44ddb4951414bec414e33e150  figures/gt_vs_phylo_downsamples/01b_downsamples_unified_trendlines.tiff
+  cd52ba1348a56b7cb0d38f51e0f1ccd6b2c46afdcef0ab15bd865b63b8e6d942  figures/gt_vs_phylo_downsamples/02_downsamples_sidebyside.pdf
+  c58de1469d660504598461e8573ea18cf76c7b561d34d25bf36ba843c0244eef  figures/gt_vs_phylo_downsamples/02_downsamples_sidebyside.png
+  af12848c298042de72de86adc2788a07c34fa7e9b952b6586154db82bb559ebc  figures/gt_vs_phylo_downsamples/02_downsamples_sidebyside.tiff
+  d345c65f2cf1388992530d1c4d8493b7878f86d05a8f7e0e53d0af244a53e427  figures/gt_vs_phylo_downsamples/03_downsamples_by_proportion.png
+  707d6dff4cfeb39b7121156150e8831b66ab6bd32f950bc8b59b80bacdf3815b  figures/gt_vs_phylo_downsamples/03_downsamples_by_proportion.tiff
+  94a90c23d82369f66bd5049385d42d2ea3d311b567b7f9458d1e324031c597ea  figures/gt_vs_phylo_downsamples/04_downsamples_by_proportion_rho05.pdf
+  d5d21d60e4d1b9c4df29e4c21b33d917688942cd3a69e4d4f37ede36083b1077  figures/gt_vs_phylo_downsamples/04_downsamples_by_proportion_rho05.png
+  5a12f351207fd82842007ad6c56666ea809e0e0989d2fb5bbc56429745198e15  figures/gt_vs_phylo_downsamples/04_downsamples_by_proportion_rho05.tiff
+  0814b0f4535db746f11a1e3008bacb8daa50a9d5e759378bdbf58e2b0585b26a  figures/gt_vs_phylo_downsamples/04b_downsamples_by_proportion_rho05.pdf
+  783f7bb97ccc751d50a0b5ae39938ef520d6b0a3e5539bc56aadde7730ad3e2a  figures/gt_vs_phylo_downsamples/04b_downsamples_by_proportion_rho05.png
+  c14181150a51c89195086a427646fe0ace014cf59486f8520ed5261935abcd7d  figures/gt_vs_phylo_downsamples/05_dunn_heatmap_colored_labels.pdf
+  aa4a2d570cef72b06dc6a1167943a89a0d7616b97c7c0f20e4adf77ed9c0eff1  figures/gt_vs_phylo_downsamples/05_dunn_heatmap_colored_labels.png
+  316b47de3f8970d7ef45f43d5b3c44550f8308b1c2fde0491c3f63b57778964b  figures/gt_vs_phylo_downsamples/05_dunn_heatmap_colored_labels.tiff
+  2a406ebcfca7c47d7014aebfadd4e7593d944dce0ffbc506aacfcb93de2b3ac4  figures/gt_vs_phylo_downsamples/06_combined_rho05_downsampling_dunn.pdf
+  b1a06e32ee023f82e7a2221eac078f2a4254547304881ece2142f391cb5d6b25  figures/gt_vs_phylo_downsamples/06_combined_rho05_downsampling_dunn.png
+  ccb43bcb1673c6b0403d976165bdc290f509f26a0656b4c6e73096d9b3ef8c7a  figures/gt_vs_phylo_downsamples/06_combined_rho05_downsampling_dunn.tiff
+  8e03167f485d7856f2034cb55c806f8eddccb4643bac094e31b02d7c292c940e  figures/gt_vs_phylo_downsamples/06b_combined_rho05_downsampling_dunn_trendlines.pdf
+  8de106507a8ea9965734b8357ac59fa23e8ca8cc7c2946002eed8edec027439a  figures/gt_vs_phylo_downsamples/06b_combined_rho05_downsampling_dunn_trendlines.png
+  b22a3736fe18d2fa6426fea94247b651f80c531144a55cc3b4dbf17db8804ea9  figures/gt_vs_phylo_downsamples/06b_combined_rho05_downsampling_dunn_trendlines.tiff
+  03d5788aa18072a07db6d88515f9fdd5edb8e521d46709f4195b2017f94073dd  output/tables/gt_vs_phylo_downsamples/downsamples_gt_data.csv
+  469fbe58c2ca6812de74f40c20be800efd02ca62ba879e49e018de424b6a7fde  output/tables/gt_vs_phylo_downsamples/downsamples_plot_data.csv
+  503c98f46ad3d84684dc85d21cdb39617f90d0443961f108249c8b8ac5e88aa8  output/tables/gt_vs_phylo_downsamples/downsamples_proportion_plot_data.csv
+  937548b686c757dc7b6f926d746a92df134a614605208569a00b744690cad120  output/tables/gt_vs_phylo_downsamples/downsampling_dunn_results.csv
+  f0f0ab85e22516d214f08d830bcb68da5c119f858d376d763f12ffcacc776783  output/tables/gt_vs_phylo_downsamples/downsampling_kw_results.csv
+
+ENVIRONMENT
+  R version 4.5.1 (2025-06-13)
+  platform : aarch64-apple-darwin20
+  packages:
+  bit 4.6.0
+  bit64 4.6.0-1
+  cli 3.6.5
+  commonmark 2.0.0
+  cowplot 1.2.0
+  crayon 1.5.3
+  digest 0.6.38
+  dplyr 1.1.4
+  dunn.test 1.3.6
+  farver 2.1.2
+  forcats 1.0.1
+  FSA 0.10.0
+  generics 0.1.4
+  ggnewscale 0.5.2
+  ggplot2 4.0.0
+  ggtext 0.1.2
+  glue 1.8.0
+  gridtext 0.1.5
+  gtable 0.3.6
+  hms 1.1.4
+  labeling 0.4.3
+  lattice 0.22-7
+  lifecycle 1.0.4
+  litedown 0.8
+  lubridate 1.9.4
+  magrittr 2.0.4
+  markdown 2.0
+  Matrix 1.7-3
+  mgcv 1.9-3
+  nlme 3.1-168
+  pillar 1.11.1
+  pkgconfig 2.0.3
+  purrr 1.2.0
+  R6 2.6.1
+  ragg 1.5.0
+  RColorBrewer 1.1-3
+  Rcpp 1.1.0
+  readr 2.1.5
+  rlang 1.1.6
+  S7 0.2.0
+  scales 1.4.0
+  stringi 1.8.7
+  stringr 1.6.0
+  systemfonts 1.3.1
+  textshaping 1.0.4
+  tibble 3.3.0
+  tidyr 1.3.1
+  tidyselect 1.2.1
+  tidyverse 2.0.0
+  timechange 0.3.0
+  tzdb 0.5.0
+  vctrs 0.6.5
+  vroom 1.6.6
+  withr 3.0.2
+  xfun 0.54
+  xml2 1.4.1
+============================================================

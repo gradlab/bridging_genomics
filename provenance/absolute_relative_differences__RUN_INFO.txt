@@ -1,0 +1,68 @@
+============================================================
+ANALYSIS RUN — PROVENANCE
+============================================================
+analysis tag   : absolute_relative_differences
+written        : 2026-12-23 15:00:09 EST
+working dir    : code/scripts
+
+CODE
+  script   : code/scripts/11_19_phylo_vs_gt_master_table.R
+    sha256 : 848e163b988e849590f6dd09c16a73395ba100f8fd0c8e754bdbd69f3430c4aa
+  helper   : code/scripts/11_19_helper_functions.R
+    sha256 : 110df14aeaeee87c70d14561cfba0b7d9b29513bb14ecbde66c64ab0d1d004c4
+  manifest : code/scripts/run_manifest.R
+    sha256 : 4d289895132b99cfa305132e010855792c27a164a2b7f27eaa895e60ec46b1ad
+
+INPUTS (2)
+  output/main_analysis_rho/MASTER_ground_truth_bridging_results.csv
+    bytes  : 66977
+    sha256 : 3a7b96e2fe5d22330b0a895cfda2cbd9649447d853edb96708968186af9d6a78
+  output/main_analysis_rho/MASTER_phylogenetic_bridging_30_results.csv
+    bytes  : 20438194
+    sha256 : 571a25231dc007691d3eca6be2aa56f90cbaa397d7334a9149eca13b4a5015d0
+
+OUTPUTS (1)
+  3d3835f3bedde57c382d3dcf84ca43f755217fbde0cb954a3ee8f3760cdfff68  output/tables/absolute_relative_differences/phylo_vs_gt_master_table.csv
+
+ENVIRONMENT
+  R version 4.5.1 (2025-06-13)
+  platform : aarch64-apple-darwin20
+  packages:
+  bit 4.6.0
+  bit64 4.6.0-1
+  cli 3.6.5
+  crayon 1.5.3
+  digest 0.6.38
+  dplyr 1.1.4
+  farver 2.1.2
+  forcats 1.0.1
+  generics 0.1.4
+  ggplot2 4.0.0
+  glue 1.8.0
+  gtable 0.3.6
+  hms 1.1.4
+  lifecycle 1.0.4
+  lubridate 1.9.4
+  magrittr 2.0.4
+  pillar 1.11.1
+  pkgconfig 2.0.3
+  purrr 1.2.0
+  R6 2.6.1
+  RColorBrewer 1.1-3
+  readr 2.1.5
+  rlang 1.1.6
+  S7 0.2.0
+  scales 1.4.0
+  stringi 1.8.7
+  stringr 1.6.0
+  tibble 3.3.0
+  tidyr 1.3.1
+  tidyselect 1.2.1
+  tidyverse 2.0.0
+  timechange 0.3.0
+  tzdb 0.5.0
+  utf8 1.2.6
+  vctrs 0.6.5
+  vroom 1.6.6
+  withr 3.0.2
+============================================================

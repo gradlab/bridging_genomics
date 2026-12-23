@@ -27,6 +27,11 @@ dir.create(OUTPUT_DIR, recursive = TRUE, showWarnings = FALSE)
 
 message("📂 Output directory: ", OUTPUT_DIR)
 
+# Provenance. RUN_STARTED is read at the end to tell what this run wrote from
+# what was already sitting in the output directory.
+source("run_manifest.R")
+RUN_STARTED <- Sys.time()
+
 # ============================================================================
 # 3. LOAD DATA
 # ============================================================================
@@ -111,5 +116,18 @@ message("\n📋 PREVIEW (first 15 rows):")
 print(head(master_table, 15))
 
 message("\n📁 Saved to: ", file.path(OUTPUT_DIR, "phylo_vs_gt_master_table.csv"))
+
+write_run_manifest(
+  tag     = "absolute_relative_differences",
+  script  = "11_19_phylo_vs_gt_master_table.R",
+  helpers = "11_19_helper_functions.R",
+  inputs  = c(
+    file.path(ROOT, "output", "main_analysis_rho",
+              "MASTER_ground_truth_bridging_results.csv"),
+    file.path(ROOT, "output", "main_analysis_rho",
+              "MASTER_phylogenetic_bridging_30_results.csv")),
+  outputs = files_written_since(OUTPUT_DIR, RUN_STARTED)
+)
+
 message(strrep("=", 85))
 message("✅ Script complete!")

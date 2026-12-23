@@ -30,6 +30,11 @@ TABLES_DIR <- file.path(ROOT, "output", "tables", "downsampling_kw_dunn")
 dir.create(FIGURES_DIR, recursive = TRUE, showWarnings = FALSE)
 dir.create(TABLES_DIR, recursive = TRUE, showWarnings = FALSE)
 
+# Provenance. RUN_STARTED is read at the end to tell what this run wrote
+# from what was already sitting in the output directories.
+source("run_manifest.R")
+RUN_STARTED <- Sys.time()
+
 message("📂 Output directories:")
 message("   Figures: ", FIGURES_DIR)
 message("   Tables:  ", TABLES_DIR)
@@ -289,3 +294,13 @@ if (nrow(dunn_results) > 0) {
 
 message(strrep("=", 80))
 message("✅ Script complete!")
+
+write_run_manifest(
+  tag     = "downsampling_kw_dunn",
+  script  = "11_19_downsampling_kw_dunn_analysis.R",
+  helpers = character(),
+  inputs  = file.path(ROOT, "output", "main_analysis_rho",
+              "MASTER_phylogenetic_bridging_30_results.csv"),
+  outputs = c(files_written_since(FIGURES_DIR, RUN_STARTED),
+              files_written_since(TABLES_DIR, RUN_STARTED))
+)

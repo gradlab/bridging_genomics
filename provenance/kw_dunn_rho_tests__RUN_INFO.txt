@@ -1,0 +1,79 @@
+============================================================
+ANALYSIS RUN — PROVENANCE
+============================================================
+analysis tag   : kw_dunn_rho_tests
+written        : 2026-12-23 15:00:26 EST
+working dir    : code/scripts
+
+CODE
+  script   : code/scripts/11_19_rho_kw_tests.R
+    sha256 : a1dfb92ec774f506343e0857066b7d9f7d60746311d6f23b589b84568257b9ab
+  helper   : code/scripts/11_19_helper_functions.R
+    sha256 : 110df14aeaeee87c70d14561cfba0b7d9b29513bb14ecbde66c64ab0d1d004c4
+  manifest : code/scripts/run_manifest.R
+    sha256 : 4d289895132b99cfa305132e010855792c27a164a2b7f27eaa895e60ec46b1ad
+
+INPUTS (5)
+  output/baseline_parameter_sweeps/full/batch1/bridging_values.csv
+    bytes  : 346122
+    sha256 : 5b1d2744235000585a510a3964c6fc9be1483525fbad160796b09191c78278d0
+  output/baseline_parameter_sweeps/full/batch2/bridging_values.csv
+    bytes  : 386603
+    sha256 : 4ecbdebd6f4c200c019bf2a7154b443a1608d3fbe124d0c2ebe4b4d467fbfc13
+  output/baseline_parameter_sweeps/full/batch3/bridging_values.csv
+    bytes  : 344044
+    sha256 : 7f38040719e0ff5d70fbaf5b718b4b68f4d3088d56b1833e77ab5a99180e25c6
+  output/baseline_parameter_sweeps/full/batch4/bridging_values.csv
+    bytes  : 366813
+    sha256 : 6f1c8568541cf559f830a1738ca70c47aa807f497404bc567e90172035cd52c7
+  output/main_analysis_rho/MASTER_phylogenetic_bridging_30_results.csv
+    bytes  : 20438194
+    sha256 : 571a25231dc007691d3eca6be2aa56f90cbaa397d7334a9149eca13b4a5015d0
+
+OUTPUTS (4)
+  50d4b7cbcd3184fb17d00dd19676fdd642a2d3637f95e915bfc71955839487e9  output/tables/kw_dunn_rho_tests/gt_param_sweep_kw_dunn_dunn_summary.csv
+  20e051ad9d076c101493925e4859fb1065f1d8074532c441e58e03dad308f111  output/tables/kw_dunn_rho_tests/gt_param_sweep_kw_dunn_kw_summary.csv
+  8fe9848231c8de7cd6937567352de8c053a9254f6869db8cc895d2a8f8d12b3c  output/tables/kw_dunn_rho_tests/phylo_kw_dunn_Dunn_summary.csv
+  91eb2bbf40c000c778572cd714ccdf347d01cf06eeeba2f119e4073c574fccdf  output/tables/kw_dunn_rho_tests/phylo_kw_dunn_KW_summary.csv
+
+ENVIRONMENT
+  R version 4.5.1 (2025-06-13)
+  platform : aarch64-apple-darwin20
+  packages:
+  backports 1.5.0
+  broom 1.0.10
+  cli 3.6.5
+  digest 0.6.38
+  dplyr 1.1.4
+  dunn.test 1.3.6
+  farver 2.1.2
+  forcats 1.0.1
+  FSA 0.10.0
+  generics 0.1.4
+  ggplot2 4.0.0
+  glue 1.8.0
+  gtable 0.3.6
+  hms 1.1.4
+  lifecycle 1.0.4
+  lubridate 1.9.4
+  magrittr 2.0.4
+  pillar 1.11.1
+  pkgconfig 2.0.3
+  purrr 1.2.0
+  R6 2.6.1
+  RColorBrewer 1.1-3
+  readr 2.1.5
+  rlang 1.1.6
+  S7 0.2.0
+  scales 1.4.0
+  stringi 1.8.7
+  stringr 1.6.0
+  tibble 3.3.0
+  tidyr 1.3.1
+  tidyselect 1.2.1
+  tidyverse 2.0.0
+  timechange 0.3.0
+  tzdb 0.5.0
+  vctrs 0.6.5
+  withr 3.0.2
+============================================================

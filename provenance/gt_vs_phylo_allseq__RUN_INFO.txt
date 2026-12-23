@@ -1,0 +1,76 @@
+============================================================
+ANALYSIS RUN — PROVENANCE
+============================================================
+analysis tag   : gt_vs_phylo_allseq
+written        : 2026-12-23 15:00:33 EST
+working dir    : code/scripts
+
+CODE
+  script   : code/scripts/11_22_gt_vs_phylo_allseq.R
+    sha256 : c38dd0594fdcaf754e1203b9402b436f3b810cefded348013a584ac4760e038a
+  manifest : code/scripts/run_manifest.R
+    sha256 : 4d289895132b99cfa305132e010855792c27a164a2b7f27eaa895e60ec46b1ad
+
+INPUTS (2)
+  output/main_analysis_rho/MASTER_ground_truth_bridging_results.csv
+    bytes  : 66977
+    sha256 : 3a7b96e2fe5d22330b0a895cfda2cbd9649447d853edb96708968186af9d6a78
+  output/main_analysis_rho/MASTER_phylogenetic_bridging_30_results.csv
+    bytes  : 20438194
+    sha256 : 571a25231dc007691d3eca6be2aa56f90cbaa397d7334a9149eca13b4a5015d0
+
+OUTPUTS (6)
+  769ee87629a3ec7605a5d89bb8ec8fd081d6cc1358694cc8b9c40b75dd4b5920  figures/gt_vs_phylo_allseq/00_allseq_3panel_comparison.png
+  e3295fe985d14f8d6d381fbd189959a133516b664779ebb70338575c8c1e8c31  figures/gt_vs_phylo_allseq/00_allseq_3panel_comparison.tiff
+  31198e6e2c45317c6e9b60ee08f386f0abab0ce89e596446ac2811450513a3dc  figures/gt_vs_phylo_allseq/plot_3panel_allseq.rds
+  527d809df4eb77812ec35b04b2697c9e7b97a056b57eb9bb991985f7a8577261  output/tables/gt_vs_phylo_allseq/allseq_comparison_differences_summary.csv
+  26bad8d7c5375d932fd9de5e3d1c6a66565b5a4d1269dc5de5a089744c77c4b7  output/tables/gt_vs_phylo_allseq/allseq_comparison_plot_data.csv
+  8577f0ee93ff3f30dbdad50d1203f5919869074f7c12462488e00c27e17acd71  output/tables/gt_vs_phylo_allseq/allseq_comparison_raw_differences.csv
+
+ENVIRONMENT
+  R version 4.5.1 (2025-06-13)
+  platform : aarch64-apple-darwin20
+  packages:
+  bit 4.6.0
+  bit64 4.6.0-1
+  cli 3.6.5
+  cowplot 1.2.0
+  crayon 1.5.3
+  digest 0.6.38
+  dplyr 1.1.4
+  farver 2.1.2
+  forcats 1.0.1
+  generics 0.1.4
+  ggplot2 4.0.0
+  glue 1.8.0
+  gtable 0.3.6
+  hms 1.1.4
+  labeling 0.4.3
+  lifecycle 1.0.4
+  lubridate 1.9.4
+  magrittr 2.0.4
+  pillar 1.11.1
+  pkgconfig 2.0.3
+  purrr 1.2.0
+  R6 2.6.1
+  ragg 1.5.0
+  RColorBrewer 1.1-3
+  readr 2.1.5
+  rlang 1.1.6
+  S7 0.2.0
+  scales 1.4.0
+  stringi 1.8.7
+  stringr 1.6.0
+  systemfonts 1.3.1
+  textshaping 1.0.4
+  tibble 3.3.0
+  tidyr 1.3.1
+  tidyselect 1.2.1
+  tidyverse 2.0.0
+  timechange 0.3.0
+  tzdb 0.5.0
+  utf8 1.2.6
+  vctrs 0.6.5
+  vroom 1.6.6
+  withr 3.0.2
+============================================================

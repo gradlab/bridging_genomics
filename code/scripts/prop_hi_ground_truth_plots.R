@@ -1,13 +1,16 @@
 # ============================================================================
 # prop_hi_ground_truth_plots.R
 # ============================================================================
-# Figure 2 analogue for the MSMW prop_hi screen.
+# Supplementary Figure 13. The Figure 2 analogue for the MSMW prop_hi
+# sensitivity analysis: the swept parameter is risk_distribution.MSMW.prop_hi
+# instead of p_MSMW_W (rho), which is held fixed at 0.5.
 #
-# Same structure as 11_19_ground_truth_plots.R, but the swept parameter is
-# MSMW prop_hi instead of p_msmw_w (rho), which is held fixed at 0.5.
+# Run from this directory:  Rscript prop_hi_ground_truth_plots.R
 #
-# Input : bridging_values.csv from the screen's aggregated/ directory
-# Output: figures and tables under OUTPUT_ROOT
+# Input : output/sensitivity_parameter_sweeps/prop_hi/bridging_values.csv
+# Output: figures/ground_truth_bridging/      (prop_hi_ prefix)
+#         output/tables/ground_truth_bridging/ (prop_hi_ prefix)
+#         provenance/prop_hi_ground_truth__RUN_INFO.txt
 # ============================================================================
 
 suppressPackageStartupMessages({
@@ -15,15 +18,18 @@ suppressPackageStartupMessages({
   library(cowplot)
 })
 
-source("current_scratch_scripts/bridging_plot_helpers.R")   # was prop_hi_plot_helpers.R; renamed
+source("bridging_plot_helpers.R")   # was prop_hi_plot_helpers.R; renamed
                                     # 2026-11-18, executable code identical
+source("run_manifest.R")
 
 # ----------------------------------------------------------------------------
-# EDIT THESE
+# Paths. Run this script from its own directory; ROOT is the repository root.
 # ----------------------------------------------------------------------------
 
-BRIDGING_VALUES <- "prop_hi_sensitivity_analysis/11_13_param_sweep_100/bridging_values.csv"    
-OUTPUT_ROOT     <- "prop_hi_sensitivity_analysis/11_13_param_sweep_100/prop_hi_output"
+ROOT <- "../.."
+
+BRIDGING_VALUES <- file.path(ROOT, "output", "sensitivity_parameter_sweeps",
+                             "prop_hi", "bridging_values.csv")
 
 PROP_HI_LEVELS  <- c(0.075, 0.15, 0.3)
 PROP_HI_LABELS  <- c("0.075", "0.15 (baseline)", "0.30")   # legend
@@ -34,10 +40,26 @@ RHO_FIXED       <- 0.5
 
 # ----------------------------------------------------------------------------
 
-FIGURES_DIR <- file.path(OUTPUT_ROOT, "figures", "ground_truth_bridging")
-TABLES_DIR  <- file.path(OUTPUT_ROOT, "tables",  "ground_truth_bridging")
+# Alongside the main ground-truth figures and tables. Every filename this
+# script writes carries a prop_hi_ prefix, so nothing collides with the
+# gt_ files that main_ground_truth_plots.R writes into the same two
+# directories.
+FIGURES_DIR <- file.path(ROOT, "figures", "ground_truth_bridging")
+TABLES_DIR  <- file.path(ROOT, "output", "tables", "ground_truth_bridging")
 dir.create(FIGURES_DIR, recursive = TRUE, showWarnings = FALSE)
 dir.create(TABLES_DIR,  recursive = TRUE, showWarnings = FALSE)
+
+# Read at the end to tell what this run wrote from what was already there.
+RUN_STARTED <- Sys.time()
+
+if (!file.exists(BRIDGING_VALUES)) {
+  stop(sprintf(paste0(
+    "Not found: %s\n",
+    "This is the aggregated ground-truth sweep for the MSMW prop_hi\n",
+    "sensitivity analysis. On the cluster it is written to\n",
+    "  prop_hi_sens/sim_output/aggregated/bridging_values.csv"),
+    BRIDGING_VALUES), call. = FALSE)
+}
 
 # ----------------------------------------------------------------------------
 # Load
@@ -167,6 +189,20 @@ if (n_distinct(btn_ntwk$prop_hi) >= 2) {
   message(sprintf("\nKruskal-Wallis across arms: chi-sq = %.2f, df = %d, p = %.3g",
                   kw$statistic, kw$parameter, kw$p.value))
 }
+
+write_run_manifest(
+  tag     = "prop_hi_ground_truth",
+  script  = "prop_hi_ground_truth_plots.R",
+  helpers = "bridging_plot_helpers.R",
+  inputs  = BRIDGING_VALUES,
+  outputs = c(files_written_since(FIGURES_DIR, RUN_STARTED),
+              files_written_since(TABLES_DIR,  RUN_STARTED)),
+  extra   = c(
+    sprintf("prop_hi arms   : %s", paste(PROP_HI_LEVELS, collapse = ", ")),
+    sprintf("rho fixed      : %.2f", RHO_FIXED),
+    sprintf("rows read      : %d", nrow(screen)),
+    sprintf("between-network rows: %d", nrow(btn_ntwk)))
+)
 
 message("\nFigures: ", FIGURES_DIR)
 message("Tables : ", TABLES_DIR)

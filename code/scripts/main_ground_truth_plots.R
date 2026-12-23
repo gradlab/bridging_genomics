@@ -42,6 +42,10 @@ TABLES_DIR <- file.path(ROOT, "output", "tables", "ground_truth_bridging")
 dir.create(FIGURES_DIR, recursive = TRUE, showWarnings = FALSE)
 dir.create(TABLES_DIR, recursive = TRUE, showWarnings = FALSE)
 
+# Provenance. RUN_STARTED is read at the end to tell what this run wrote
+# from what was already sitting in the output directories.
+source("run_manifest.R")
+
 # Stamped before anything is written, so the closing summary can report the
 # files THIS run produced rather than everything sitting in the directory.
 # These directories have held another script's output before.
@@ -264,3 +268,20 @@ for (f in .written_here(TABLES_DIR))  message("  ✅ ", f)
 
 message(strrep("=", 75))
 message("✅ Script complete! All outputs ready for analysis.")
+
+write_run_manifest(
+  tag     = "ground_truth_bridging",
+  script  = "main_ground_truth_plots.R",
+  helpers = "11_19_helper_functions.R",
+  inputs  = c(
+    file.path(ROOT, "output", "baseline_parameter_sweeps", "full",
+              "batch1", "bridging_values.csv"),
+    file.path(ROOT, "output", "baseline_parameter_sweeps", "full",
+              "batch2", "bridging_values.csv"),
+    file.path(ROOT, "output", "baseline_parameter_sweeps", "full",
+              "batch3", "bridging_values.csv"),
+    file.path(ROOT, "output", "baseline_parameter_sweeps", "full",
+              "batch4", "bridging_values.csv")),
+  outputs = c(files_written_since(FIGURES_DIR, RUN_STARTED),
+              files_written_since(TABLES_DIR, RUN_STARTED))
+)

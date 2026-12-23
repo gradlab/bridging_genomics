@@ -26,6 +26,11 @@ TABLES_DIR <- file.path(ROOT, "output", "tables", "gt_vs_phylo_downsamples")
 dir.create(FIGURES_DIR, recursive = TRUE, showWarnings = FALSE)
 dir.create(TABLES_DIR, recursive = TRUE, showWarnings = FALSE)
 
+# Provenance. RUN_STARTED is read at the end to tell what this run wrote
+# from what was already sitting in the output directories.
+source("run_manifest.R")
+RUN_STARTED <- Sys.time()
+
 message("📂 Output directories:")
 message("   Figures: ", FIGURES_DIR)
 message("   Tables:  ", TABLES_DIR)
@@ -1428,3 +1433,18 @@ message("Tables: ", TABLES_DIR)
 
 message(strrep("=", 80))
 message("✅ Script complete!")
+
+write_run_manifest(
+  tag     = "gt_vs_phylo_downsamples",
+  script  = "12_19_gt_vs_phylo_downsamples.R",
+  helpers = character(),
+  inputs  = c(
+    file.path(ROOT, "output", "main_analysis_rho",
+              "MASTER_ground_truth_bridging_results.csv"),
+    file.path(ROOT, "output", "main_analysis_rho",
+              "MASTER_phylogenetic_bridging_30_results.csv"),
+    file.path(ROOT, "output", "main_analysis_rho",
+              "MASTER_filtering_aggregated.csv")),
+  outputs = c(files_written_since(FIGURES_DIR, RUN_STARTED),
+              files_written_since(TABLES_DIR, RUN_STARTED))
+)

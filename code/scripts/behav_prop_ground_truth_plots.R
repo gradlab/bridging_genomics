@@ -1,7 +1,8 @@
 # ============================================================================
 # behav_prop_ground_truth_plots.R
 # ============================================================================
-# Figure 2 analogue for the MSMW population-share screen (behav_prop_sens).
+# Supplementary Figure 17. The Figure 2 analogue for the MSMW
+# population-share sensitivity analysis.
 #
 # Same structure as prop_hi_ground_truth_plots.R, and it reuses the SAME
 # helper, unmodified. What changes is only the swept parameter:
@@ -13,8 +14,12 @@
 # MSMW are traded against MSW only, so WSM stays at 0.475 and the men's total
 # stays at 0.525 in every arm -- the arms differ in one thing.
 #
-# Input : bridging_values.csv from behav_prop_sens/sim_output/aggregated/
-# Output: figures and tables under OUTPUT_ROOT, plus a provenance manifest
+# Run from this directory:  Rscript behav_prop_ground_truth_plots.R
+#
+# Input : output/sensitivity_parameter_sweeps/behav_prop/bridging_values.csv
+# Output: figures/ground_truth_bridging/      (behav_prop_ prefix)
+#         output/tables/ground_truth_bridging/ (behav_prop_ prefix)
+#         provenance/behav_prop_ground_truth__RUN_INFO.txt
 # ============================================================================
 
 suppressPackageStartupMessages({
@@ -22,14 +27,17 @@ suppressPackageStartupMessages({
   library(cowplot)
 })
 
-source("current_scratch_scripts/bridging_plot_helpers.R")  # agnostic to the swept parameter
+source("bridging_plot_helpers.R")  # agnostic to the swept parameter
+source("run_manifest.R")
 
 # ----------------------------------------------------------------------------
-# EDIT THESE
+# Paths. Run this script from its own directory; ROOT is the repository root.
 # ----------------------------------------------------------------------------
 
-BRIDGING_VALUES <- "behav_prop_sensitivity_analysis/param_sweep/bridging_values.csv"  
-OUTPUT_ROOT     <- "behav_prop_sensitivity_analysis/param_sweep/behav_prop_output"
+ROOT <- "../.."
+
+BRIDGING_VALUES <- file.path(ROOT, "output", "sensitivity_parameter_sweeps",
+                             "behav_prop", "bridging_values.csv")
 
 # NUMERIC on purpose. The helper calls scale_x_continuous(breaks = ...) and
 # diff(range(...)) for the error-bar width, both of which need numbers. The
@@ -44,10 +52,17 @@ PROP_HI_FIXED <- 0.15    # risk_distribution.MSMW.prop_hi
 
 # ----------------------------------------------------------------------------
 
-FIGURES_DIR <- file.path(OUTPUT_ROOT, "figures", "ground_truth_bridging")
-TABLES_DIR  <- file.path(OUTPUT_ROOT, "tables",  "ground_truth_bridging")
+# Alongside the main ground-truth figures and tables. Every filename this
+# script writes carries a behav_prop_ prefix, so nothing collides with the
+# gt_ files that main_ground_truth_plots.R writes into the same two
+# directories, or with the prop_hi_ files from the other sensitivity script.
+FIGURES_DIR <- file.path(ROOT, "figures", "ground_truth_bridging")
+TABLES_DIR  <- file.path(ROOT, "output", "tables", "ground_truth_bridging")
 dir.create(FIGURES_DIR, recursive = TRUE, showWarnings = FALSE)
 dir.create(TABLES_DIR,  recursive = TRUE, showWarnings = FALSE)
+
+# Read at the end to tell what this run wrote from what was already there.
+RUN_STARTED <- Sys.time()
 
 # ----------------------------------------------------------------------------
 # Load
@@ -57,9 +72,12 @@ dir.create(TABLES_DIR,  recursive = TRUE, showWarnings = FALSE)
 # the + in place and silently break every reference.
 
 if (!file.exists(BRIDGING_VALUES)) {
-  stop(sprintf("Not found: %s\nDownload it from the cluster first:\n  %s",
-               BRIDGING_VALUES,
-               "behav_prop_sens/sim_output/aggregated/bridging_values.csv"))
+  stop(sprintf(paste0(
+    "Not found: %s\n",
+    "This is the aggregated ground-truth sweep for the MSMW\n",
+    "population-share sensitivity analysis. On the cluster it is written to\n",
+    "  behav_prop_sens/sim_output/aggregated/bridging_values.csv"),
+    BRIDGING_VALUES), call. = FALSE)
 }
 
 screen <- read.csv(BRIDGING_VALUES)
@@ -200,7 +218,7 @@ if (nrow(metric_by_arm) >= 2) {
   message(sprintf("\nFold-change between extreme arms (median): %.2fx", fold_change))
   message("For reference, the published rho sweep spanned ~12.7x ",
           "(2.16e-4 to 2.74e-3), and the prop_hi screen is in ",
-          "prop_hi_output/tables/ for comparison.")
+          "output/tables/ground_truth_bridging/ for comparison.")
 }
 
 kw <- NULL
@@ -213,66 +231,29 @@ if (n_distinct(btn_ntwk$arm) >= 2) {
 # ----------------------------------------------------------------------------
 # PROVENANCE MANIFEST
 # ----------------------------------------------------------------------------
-# Every stage that produces analysis output records what produced it. This is
-# the R end of that: input file and its hash, the script and its hash, the
-# arms and fixed parameters, counts, and the session's package versions.
+# Written by the shared helper in run_manifest.R, so this script's manifest
+# has the same shape and lives in the same place as every other one.
 
-manifest_path <- file.path(OUTPUT_ROOT, "behav_prop__RUN_INFO.txt")
+write_run_manifest(
+  tag     = "behav_prop_ground_truth",
+  script  = "behav_prop_ground_truth_plots.R",
+  helpers = "bridging_plot_helpers.R",
+  inputs  = BRIDGING_VALUES,
+  outputs = c(files_written_since(FIGURES_DIR, RUN_STARTED),
+              files_written_since(TABLES_DIR,  RUN_STARTED)),
+  extra   = c(
+    sprintf("MSMW share arms: %s", paste(ARM_LEVELS, collapse = ", ")),
+    sprintf("rho fixed      : %.2f", RHO_FIXED),
+    sprintf("prop_hi fixed  : %.2f", PROP_HI_FIXED),
+    sprintf("rows read      : %d", nrow(screen)),
+    sprintf("between-network rows: %d", nrow(btn_ntwk)),
+    sprintf("fold-change (median, extreme arms): %s",
+            ifelse(is.na(fold_change), "n/a", sprintf("%.2fx", fold_change))),
+    if (!is.null(kw))
+      sprintf("Kruskal-Wallis : chi-sq = %.2f, df = %d, p = %.3g",
+              kw$statistic, kw$parameter, kw$p.value)
+    else "Kruskal-Wallis : not run (fewer than 2 arms)")
+)
 
-sha_or_na <- function(p) {
-  if (requireNamespace("digest", quietly = TRUE) && file.exists(p)) {
-    digest::digest(p, algo = "sha256", file = TRUE)
-  } else if (!file.exists(p)) {
-    "FILE NOT FOUND"
-  } else {
-    "NA (install the 'digest' package to record hashes)"
-  }
-}
-
-this_script <- "behav_prop_ground_truth_plots.R"
-
-con <- file(manifest_path, "w")
-writeLines(c(
-  "BEHAV_PROP GROUND TRUTH PLOTS — RUN INFO",
-  strrep("=", 70),
-  sprintf("written      : %s", format(Sys.time(), "%Y-%m-%dT%H:%M:%S")),
-  sprintf("user@host    : %s@%s", Sys.info()[["user"]], Sys.info()[["nodename"]]),
-  sprintf("working dir  : %s", getwd()),
-  "",
-  "INPUT",
-  sprintf("  file       : %s", normalizePath(BRIDGING_VALUES, mustWork = FALSE)),
-  sprintf("  sha256     : %s", sha_or_na(BRIDGING_VALUES)),
-  sprintf("  rows       : %d", nrow(screen)),
-  sprintf("  between-network rows: %d", nrow(btn_ntwk)),
-  "",
-  "SCRIPTS",
-  sprintf("  %s", this_script),
-  sprintf("    sha256   : %s", sha_or_na(this_script)),
-  "  bridging_plot_helpers.R",
-  sprintf("    sha256   : %s", sha_or_na("bridging_plot_helpers.R")),
-  "",
-  "PARAMETERS",
-  sprintf("  arms         : %s", paste(ARM_LEVELS, collapse = ", ")),
-  sprintf("  rho fixed    : %.2f", RHO_FIXED),
-  sprintf("  prop_hi fixed: %.2f", PROP_HI_FIXED),
-  "",
-  "COUNTS PER ARM",
-  paste0("  ", capture.output(print(as.data.frame(rep_count)))),
-  "",
-  "BRIDGING METRIC BY ARM",
-  paste0("  ", capture.output(print(as.data.frame(metric_by_arm)))),
-  sprintf("  fold-change (median, extreme arms): %s",
-          ifelse(is.na(fold_change), "n/a", sprintf("%.2fx", fold_change))),
-  if (!is.null(kw))
-    sprintf("  Kruskal-Wallis: chi-sq = %.2f, df = %d, p = %.3g",
-            kw$statistic, kw$parameter, kw$p.value)
-  else "  Kruskal-Wallis: not run (fewer than 2 arms)",
-  "",
-  "SESSION",
-  capture.output(sessionInfo())
-), con)
-close(con)
-
-message("\nManifest: ", manifest_path)
 message("Figures : ", FIGURES_DIR)
 message("Tables  : ", TABLES_DIR)

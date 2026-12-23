@@ -31,6 +31,11 @@ ROOT <- "../.."
 OUTPUT_DIR <- file.path(ROOT, "output", "tables", "kw_dunn_rho_tests")
 dir.create(OUTPUT_DIR, recursive = TRUE, showWarnings = FALSE)
 
+# Provenance. RUN_STARTED is read at the end to tell what this run wrote
+# from what was already sitting in the output directories.
+source("run_manifest.R")
+RUN_STARTED <- Sys.time()
+
 message("📂 Output directory: ", OUTPUT_DIR)
 
 # ============================================================================
@@ -133,3 +138,21 @@ message("   • phylo_kw_dunn_Dunn_summary.csv")
 message("\n📁 Location: ", OUTPUT_DIR)
 message(strrep("=", 70))
 message("\n✅ Script complete!")
+
+write_run_manifest(
+  tag     = "kw_dunn_rho_tests",
+  script  = "11_19_rho_kw_tests.R",
+  helpers = "11_19_helper_functions.R",
+  inputs  = c(
+    file.path(ROOT, "output", "baseline_parameter_sweeps", "full",
+              "batch1", "bridging_values.csv"),
+    file.path(ROOT, "output", "baseline_parameter_sweeps", "full",
+              "batch2", "bridging_values.csv"),
+    file.path(ROOT, "output", "baseline_parameter_sweeps", "full",
+              "batch3", "bridging_values.csv"),
+    file.path(ROOT, "output", "baseline_parameter_sweeps", "full",
+              "batch4", "bridging_values.csv"),
+    file.path(ROOT, "output", "main_analysis_rho",
+              "MASTER_phylogenetic_bridging_30_results.csv")),
+  outputs = c(files_written_since(OUTPUT_DIR, RUN_STARTED))
+)
