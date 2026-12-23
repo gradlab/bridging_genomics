@@ -18,9 +18,17 @@ CONFIG <- list(
 
   tag       = "sens_behav_prop",
 
-  input_dir = "master_behav_prop",
+  # Relative to code/scripts/: run this from there with
+  #   Rscript run_figures.R configs/sens_behav_prop.R
+  input_dir = "../../output/sens_behav_prop",
   phylo_csv = "MASTER_phylogenetic_bridging.csv",
   gt_csv    = "MASTER_ground_truth_bridging.csv",
+
+  # The repository's own two trees, not figure_output/<tag>/ — see the same
+  # block in configs/main_rho.R. Manifest goes with the tables.
+  fig_dir   = "../../figures/sens_behav_prop",
+  tab_dir   = "../../output/tables/sens_behav_prop",
+  info_dir  = "../../output/tables/sens_behav_prop",
 
   group_col = "arm",
 

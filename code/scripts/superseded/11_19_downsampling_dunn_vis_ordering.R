@@ -10,8 +10,8 @@ library(tidyverse)
 ROOT <- "../../.."
 # ---------------------------------------------------------------------------
 
-FIGURES_DIR <- file.path(ROOT, "figures", "downsampling_dunn_viz")
-TABLES_DIR <- file.path(ROOT, "output", "tables")
+FIGURES_DIR <- file.path(ROOT, "figures", "superseded", "downsampling_dunn_viz")
+TABLES_DIR <- file.path(ROOT, "output", "tables", "superseded")
 
 dir.create(FIGURES_DIR, recursive = TRUE, showWarnings = FALSE)
 

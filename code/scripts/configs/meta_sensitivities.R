@@ -22,7 +22,7 @@ META <- list(
   # MUST differ from the per-analysis output_base ("figure_output"), or the
   # shared-axis figures would overwrite the independent-axis ones. The driver
   # checks this and refuses.
-  output_base = "figure_output_sharedaxes",
+  output_base = "../../output/shared_axes_sensitivities",
 
   pad_frac   = 0.05,   # 5% of the span, matching allseq_axis_limits()
   clamp_zero = TRUE    # a floor at zero: an IQR of a proportion cannot be < 0

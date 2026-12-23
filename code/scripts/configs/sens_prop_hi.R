@@ -15,12 +15,21 @@ CONFIG <- list(
 
   tag       = "sens_prop_hi",
 
-  # The prop_hi MASTERs live in the working directory itself. If a second set
-  # of MASTER files ever lands beside them, give this sweep its own directory
-  # as sens_behav_prop does — the filenames are not unique across sweeps.
-  input_dir = ".",
+  # That warning has now been acted on: the sweep has its own directory.
+  # Relative to code/scripts/: run this from there with
+  #   Rscript run_figures.R configs/sens_prop_hi.R
+  # Its own directory, not ".": this analysis and sens_behav_prop use the SAME
+  # two basenames, so a shared input directory would silently read the wrong
+  # sweep.
+  input_dir = "../../output/sens_prop_hi",
   phylo_csv = "MASTER_phylogenetic_bridging.csv",
   gt_csv    = "MASTER_ground_truth_bridging.csv",
+
+  # The repository's own two trees, not figure_output/<tag>/ — see the same
+  # block in configs/main_rho.R. Manifest goes with the tables.
+  fig_dir   = "../../figures/sens_prop_hi",
+  tab_dir   = "../../output/tables/sens_prop_hi",
+  info_dir  = "../../output/tables/sens_prop_hi",
 
   group_col = "prop_hi",
 

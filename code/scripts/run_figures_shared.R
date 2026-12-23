@@ -167,10 +167,24 @@ for (p in meta$configs) {
   message("\n  loading ", p)
   cfg <- load_config(p)
 
-  if (identical(normalizePath(cfg$output_base, mustWork = FALSE),
-                normalizePath(meta$output_base, mustWork = FALSE))) {
-    stop("META$output_base is the same as the per-analysis output_base for ",
-         cfg$tag, " (", cfg$output_base, ").\n",
+  # Compare against the directories the analysis ACTUALLY writes, not against
+  # output_base alone. A config that sets fig_dir/tab_dir leaves output_base at
+  # its default, so comparing output_base would let a real collision through.
+  .norm <- function(p) normalizePath(p, mustWork = FALSE)
+  meta_fig <- .norm(file.path(meta$output_base, cfg$tag, "figures"))
+  meta_tab <- .norm(file.path(meta$output_base, cfg$tag, "tables"))
+  cfg_fig <- .norm(if (is.null(cfg$fig_dir))
+                     file.path(cfg$output_base, cfg$tag, "figures") else cfg$fig_dir)
+  cfg_tab <- .norm(if (is.null(cfg$tab_dir))
+                     file.path(cfg$output_base, cfg$tag, "tables") else cfg$tab_dir)
+
+  if (identical(meta_fig, cfg_fig) || identical(meta_tab, cfg_tab)) {
+    stop("The shared-axis run would write where ", cfg$tag,
+         " already writes:\n",
+         "    shared figures : ", meta_fig, "\n",
+         "    ", cfg$tag, " figures : ", cfg_fig, "\n",
+         "    shared tables  : ", meta_tab, "\n",
+         "    ", cfg$tag, " tables  : ", cfg_tab, "\n",
          "  Shared-axis figures would overwrite the independent-axis ones. ",
          "Give the meta run its own directory.", call. = FALSE)
   }

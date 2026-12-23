@@ -19,8 +19,8 @@ suppressPackageStartupMessages({
 ROOT <- "../../.."
 # ---------------------------------------------------------------------------
 
-FIGURES_DIR <- file.path(ROOT, "figures", "gt_vs_phylo_complete_pops")
-TABLES_DIR <- file.path(ROOT, "output", "tables", "gt_vs_phylo_complete_pops")
+FIGURES_DIR <- file.path(ROOT, "figures", "superseded", "gt_vs_phylo_complete_pops")
+TABLES_DIR <- file.path(ROOT, "output", "tables", "superseded", "gt_vs_phylo_complete_pops")
 
 dir.create(FIGURES_DIR, recursive = TRUE, showWarnings = FALSE)
 dir.create(TABLES_DIR, recursive = TRUE, showWarnings = FALSE)

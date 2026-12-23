@@ -24,7 +24,9 @@ META <- list(
     "configs/sens_behav_prop.R"
   ),
 
-  output_base = "figure_output_sharedaxes_all",
+  # Relative to code/scripts/. Its own tree: these are the same figures on a
+  # shared y scale, so they must not land on the independent-axis ones.
+  output_base = "../../output/shared_axes_all",
 
   pad_frac   = 0.05,
   clamp_zero = TRUE

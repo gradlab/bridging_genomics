@@ -14,7 +14,10 @@ suppressPackageStartupMessages({
 # 1. SOURCE HELPER FUNCTIONS
 # ============================================================================
 
-source("11_19_helper_functions.R")
+# A plain relative path, not file.path(ROOT, ...): this runs before the repo
+# layout block below sets ROOT. From code/scripts/superseded/, the helper is
+# one level up, in code/scripts/, where it stays because current scripts use it.
+source("../11_19_helper_functions.R")
 
 # ============================================================================
 # 2. SETUP DIRECTORIES
@@ -23,11 +26,17 @@ source("11_19_helper_functions.R")
 # --- repo layout -----------------------------------------------------------
 # Paths are relative to the repository root. Run this script from its own
 # directory; set ROOT to "." to run from the repository root instead.
-ROOT <- "../.."
+ROOT <- "../../.."
+#
+# Output goes under figures/superseded/ and output/tables/superseded/. The
+# current script, main_ground_truth_plots.R, writes the SAME filenames to
+# figures/ground_truth_bridging/ with the manuscript's current wording, and
+# running this one must not overwrite published Figure 2 with the older
+# labels.
 # ---------------------------------------------------------------------------
 
-FIGURES_DIR <- file.path(ROOT, "figures", "ground_truth_bridging")
-TABLES_DIR <- file.path(ROOT, "output", "tables", "ground_truth_bridging")
+FIGURES_DIR <- file.path(ROOT, "figures", "superseded", "ground_truth_bridging")
+TABLES_DIR <- file.path(ROOT, "output", "tables", "superseded", "ground_truth_bridging")
 
 dir.create(FIGURES_DIR, recursive = TRUE, showWarnings = FALSE)
 dir.create(TABLES_DIR, recursive = TRUE, showWarnings = FALSE)

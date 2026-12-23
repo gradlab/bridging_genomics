@@ -24,8 +24,8 @@ suppressPackageStartupMessages({
 ROOT <- "../../.."
 # ---------------------------------------------------------------------------
 
-FIGURES_DIR <- file.path(ROOT, "figures", "regression_analysis")
-TABLES_DIR <- file.path(ROOT, "output", "tables", "regression_tables")
+FIGURES_DIR <- file.path(ROOT, "figures", "superseded", "regression_analysis")
+TABLES_DIR <- file.path(ROOT, "output", "tables", "superseded", "regression_tables")
 
 dir.create(FIGURES_DIR, recursive = TRUE, showWarnings = FALSE)
 dir.create(TABLES_DIR, recursive = TRUE, showWarnings = FALSE)

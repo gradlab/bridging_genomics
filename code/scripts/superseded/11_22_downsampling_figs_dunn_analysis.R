@@ -21,8 +21,8 @@ suppressPackageStartupMessages({
 ROOT <- "../../.."
 # ---------------------------------------------------------------------------
 
-FIGURES_DIR <- file.path(ROOT, "figures", "downsampling_dunn_combined")
-TABLES_DIR <- file.path(ROOT, "output", "tables", "downsampling_dunn_combined")
+FIGURES_DIR <- file.path(ROOT, "figures", "superseded", "downsampling_dunn_combined")
+TABLES_DIR <- file.path(ROOT, "output", "tables", "superseded", "downsampling_dunn_combined")
 
 dir.create(FIGURES_DIR, recursive = TRUE, showWarnings = FALSE)
 dir.create(TABLES_DIR, recursive = TRUE, showWarnings = FALSE)

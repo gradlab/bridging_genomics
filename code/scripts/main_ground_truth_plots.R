@@ -2,7 +2,13 @@
 # 11.19 — GROUND TRUTH BRIDGING ANALYSIS & PLOTS
 # ============================================================================
 # Purpose: Load parameter sweep, create ground truth plots, save summary tables
-# Output: Figures & tables to ../11_19_output/
+# Output: Figures to figures/ground_truth_bridging/, tables to
+#         output/tables/ground_truth_bridging/
+#
+# Produces Figure 2. The superseded ancestor of this script,
+# superseded/11_19_ground_truth_plots.R, writes the same filenames with the
+# earlier vocabulary ("Product (Bridge Index)", "MSW partner"); this one
+# carries the manuscript's current wording.
 # ============================================================================
 
 suppressPackageStartupMessages({
@@ -20,8 +26,18 @@ source("11_19_helper_functions.R")
 # 2. SETUP DIRECTORIES
 # ============================================================================
 
-FIGURES_DIR <- "../revisions_working/gt_figures/ground_truth_bridging"
-TABLES_DIR <- "../revisions_working/gt_tables/ground_truth_bridging"
+# --- repo layout -----------------------------------------------------------
+# Paths are relative to the repository root. Run this script from its own
+# directory:
+#   cd code/scripts && Rscript main_ground_truth_plots.R
+#
+# These previously pointed at ../revisions_working/, a working folder outside
+# the repository, so a clone could not run this at all.
+
+ROOT <- "../.."
+
+FIGURES_DIR <- file.path(ROOT, "figures", "ground_truth_bridging")
+TABLES_DIR <- file.path(ROOT, "output", "tables", "ground_truth_bridging")
 
 dir.create(FIGURES_DIR, recursive = TRUE, showWarnings = FALSE)
 dir.create(TABLES_DIR, recursive = TRUE, showWarnings = FALSE)
@@ -37,10 +53,10 @@ message("   Tables:  ", TABLES_DIR)
 message("\n📂 Loading parameter sweep data...")
 
 param_sweep <- bind_rows(
-  read.csv("../output/11_4_param_sweep/batch_1/bridging_values.csv") %>% mutate(batch = 1),
-  read.csv("../output/11_4_param_sweep/batch_2/bridging_values.csv") %>% mutate(batch = 2),
-  read.csv("../output/11_4_param_sweep/batch_3/bridging_values.csv") %>% mutate(batch = 3),
-  read.csv("../output/11_4_param_sweep/batch_4/bridging_values.csv") %>% mutate(batch = 4)
+  read.csv(file.path(ROOT, "output", "baseline_parameter_sweeps", "full", "batch1", "bridging_values.csv")) %>% mutate(batch = 1),
+  read.csv(file.path(ROOT, "output", "baseline_parameter_sweeps", "full", "batch2", "bridging_values.csv")) %>% mutate(batch = 2),
+  read.csv(file.path(ROOT, "output", "baseline_parameter_sweeps", "full", "batch3", "bridging_values.csv")) %>% mutate(batch = 3),
+  read.csv(file.path(ROOT, "output", "baseline_parameter_sweeps", "full", "batch4", "bridging_values.csv")) %>% mutate(batch = 4)
 )
 
 message("✅ Parameter sweep loaded: ", nrow(param_sweep), " rows")
