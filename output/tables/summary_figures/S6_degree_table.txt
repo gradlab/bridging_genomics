@@ -1,0 +1,42 @@
+
+MEDIAN ACROSS DAYS of the observation period, % of nodes
+========================================================
+   median within each simulation across all 3,650 days, then median across the 10 simulations
+
+            window           0           1           2           3   4 or more       sum
+   -------------------------------------------------------------------------------------
+               1 d       73.49       24.49        1.79        0.17        0.03     99.97
+               7 d       73.03       24.61        1.99        0.28        0.08     99.98
+              28 d       71.77       24.80        2.47        0.59        0.41    100.05
+              90 d       69.14       25.27        3.03        0.78        1.82    100.03
+       365 d (1 y)       60.56       28.41        6.24        1.10        3.62     99.93
+     1,825 d (5 y)       33.27       30.46       17.60        8.52        9.93     99.79
+    3,650 d (10 y)       18.14       23.86       19.48       13.62       24.66     99.75
+
+AT DAY 15,649 — the last day, % of nodes
+========================================
+   for the 3,650-day window this is EXACTLY the ten-year count: the
+   trailing window on the last day covers days 12,000-15,649 and
+   nothing else
+
+            window           0           1           2           3   4 or more       sum
+   -------------------------------------------------------------------------------------
+               1 d       73.28       24.76        1.81        0.15        0.03    100.04
+               7 d       72.81       24.92        1.97        0.26        0.08    100.03
+              28 d       71.52       25.04        2.46        0.57        0.39     99.97
+              90 d       68.79       25.63        3.04        0.85        1.78    100.09
+       365 d (1 y)       60.11       29.06        6.23        1.17        3.61    100.19
+     1,825 d (5 y)       33.10       30.57       17.52        8.39       10.14     99.71
+    3,650 d (10 y)       18.11       23.99       19.68       13.59       24.68    100.04
+
+THE TWO "UNPARTNERED" NUMBERS, SO THEY ARE NOT CONFUSED
+=======================================================
+   held no partnership in the 10-year observation period   :  18.11%
+     (degree 0, W = 3,650, evaluated at day 15,649)
+
+   held no partnership anywhere in the full 37.4-year run  :   2.00%
+     (the figure measured on 2026-11-24; the run is 37.4 years)
+
+   The second is smaller because it is a longer period: a node idle for ten
+   years may still partner somewhere in the other twenty-seven.
+

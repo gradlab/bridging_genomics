@@ -1,0 +1,191 @@
+======================================================================
+SUMMARY FIGURES S1-S6 — PROVENANCE
+======================================================================
+written      : 2026-12-23 16:54:00 EST
+simulations  : ../../output/summary_figure_simulations/0.5_009, ../../output/summary_figure_simulations/0.5_017, ../../output/summary_figure_simulations/0.5_026, ../../output/summary_figure_simulations/0.5_037, ../../output/summary_figure_simulations/0.5_046, ../../output/summary_figure_simulations/0.5_060, ../../output/summary_figure_simulations/0.5_061, ../../output/summary_figure_simulations/0.5_066, ../../output/summary_figure_simulations/0.5_067, ../../output/summary_figure_simulations/0.5_090  (n = 10)
+elapsed      : 81.7s
+
+CODE
+  epidemiology_tables.py               9aac98d7efa8b4aef273d9535e9257eb897d8bd56760f3c97fb97e2c606d067f
+  partnership_tables.py                702286e8fd3d0e9c6537bf32501a3cfe4b4d266ef2ef549e74d90a75b37664ab
+  concurrency_tables.py                5c7f99cc212824087ac1b5c95788a40b0f4378d20c9effbd12f20c5332d091ae
+  rolling_concurrency_tables.py        b1289a1da10b35aa09d1d27d42132af55b7db5136bf6f4092f97d836f81b0557
+  aggregate_across_simulations.py      822136d8288539f4c3b2e7b4b0c9f5ce296c44c60dcc3f474bbf317031449a62
+  figure_style.py                      99961af586451ed51f0b12ddc8cd474550e01ed94e5a8bf0d53599959ec75c9e
+  matching_figures.py                  a1a2c8ee31d2679c751b8a55f7010790156a29ad6516b4313ebbd32eab449272
+  s6_degree_table.py                   686863c90bd485039c6c37f9b65ed790e095f2efe90cf1fada2e02a935322a80
+  summary_figures.py                   2a4061aff64b90e63333ce4052154b4f0c3037fbc314b215eabbb61bd61c880b
+  run_summary_figures.py               3a84949503fa09af07cd3f694d3554762e94772c26a2b4eb363a4627568d070f
+
+WINDOW
+  days 2000-15649 (13650 days, 37.3973 years)
+  full run, burn-in shaded: the x-axis shows the window.
+
+PARAMETERS
+  font             : Helvetica
+                     /System/Library/Fonts/Helvetica.ttc
+  type scale       : 1.0
+  S6 counts        : PARTNERSHIPS (a repeat with the same person counts twice)
+  smoothing (S1-S3): 91-day centered moving average
+                     (13 weeks; odd, so it has a true center)
+  smoothing order  : WITHIN simulation, then median across
+  S4 casual bins   : 1 day
+  S4 steady bins   : 250 days
+  S6 windows (table) : [1, 7, 28, 90, 180, 365, 1825]
+  S6 windows (figure): [1, 7, 28, 90, 365, 1825]
+  S6 day stride    : 30
+  S6 TABLE period  : days 12,000-15,649 (3,650 days = 10.0000 years)
+  S6 TABLE windows : [1, 7, 28, 90, 365, 1825, 3650]
+  the S6 FIGURE spans the full run; the S6 TABLE is the
+  observation period only. They answer different questions
+  and are not expected to agree.
+
+INPUTS
+  ../../output/summary_figure_simulations/0.5_009/edge_df
+    sha256 : 1f607b634279dbeb4b14d369441c7797b4b3b213a58bf6834b6ba78579f18792
+  ../../output/summary_figure_simulations/0.5_009/transmission_df
+    sha256 : b94556a73b7e6276dd771272e7bf653dd534388a63fd3aad1b4ddc98e82235b9
+  ../../output/summary_figure_simulations/0.5_009/nodes_df
+    sha256 : 11a7398510ec5877986ec5f1274743392791bb0441fd527e1db3d79115cab231
+  ../../output/summary_figure_simulations/0.5_017/edge_df
+    sha256 : 80b5e6c5eb920430947b365991ccf8124ad8c2cfe19f195e1b97808f4b05a040
+  ../../output/summary_figure_simulations/0.5_017/transmission_df
+    sha256 : 676decb581f63f283403b068ae6ddcbdd329ff9c69d4c780664b857f075cb5de
+  ../../output/summary_figure_simulations/0.5_017/nodes_df
+    sha256 : eb4c5ca36a3934d567d585762829fe48a98da16cae17cd50fb5964973a262b74
+  ../../output/summary_figure_simulations/0.5_026/edge_df
+    sha256 : 33b22f71706edbcfaf2867d841c777b2a470b147ad17c3a0a120c87b162766c7
+  ../../output/summary_figure_simulations/0.5_026/transmission_df
+    sha256 : 4d78ed3cd43e8f29d0aa2473156ee74a5bb6554dd5b1e34781ae5cd1a026e12d
+  ../../output/summary_figure_simulations/0.5_026/nodes_df
+    sha256 : fd0ae7e5dbfe6c9035695063b154ae251366999a4b969b42a50c91700e106192
+  ../../output/summary_figure_simulations/0.5_037/edge_df
+    sha256 : 7f026cefa2a7337419b7e1f2065b6d0c9aa89bcc1e00ad5f9f454614db87783c
+  ../../output/summary_figure_simulations/0.5_037/transmission_df
+    sha256 : 5793782650ad2ddc362ea785a3dcd958438ad4dfe8db0d13a5f1b18c04219833
+  ../../output/summary_figure_simulations/0.5_037/nodes_df
+    sha256 : 4c4a58b231dd428d9db32b71b6bd16f22639b60978a9e5821f7a3322558a295b
+  ../../output/summary_figure_simulations/0.5_046/edge_df
+    sha256 : 613b073ef519897b1fec5e01e045791d591fedbf0fef0c09cbde324c84a6a280
+  ../../output/summary_figure_simulations/0.5_046/transmission_df
+    sha256 : da5b7b26af7ce161850eea91941737372cd3fe40169759127a34bf028dad6406
+  ../../output/summary_figure_simulations/0.5_046/nodes_df
+    sha256 : 7260476a4d9172ab578678fdbe1a9097d5c0587b2c89ed89677c2eab80bb7c02
+  ../../output/summary_figure_simulations/0.5_060/edge_df
+    sha256 : f05752520a534c482dea95be791bb0db6e9c5d2a7f0ec88b866142bd74412437
+  ../../output/summary_figure_simulations/0.5_060/transmission_df
+    sha256 : 680204c25126583b30ae0ba6585749ed12fa10cc0b271f20d0c0dc5708621ccb
+  ../../output/summary_figure_simulations/0.5_060/nodes_df
+    sha256 : e8b68b59128a096224945af1851bfec286ce8316abaf7bd8d6b9c25ef26b69b7
+  ../../output/summary_figure_simulations/0.5_061/edge_df
+    sha256 : a7263b40597c1e35c390d7e34c64f7a4d5c328b85295904c50952842b7e3c5f3
+  ../../output/summary_figure_simulations/0.5_061/transmission_df
+    sha256 : e7d19c150d56ca838b829e966f66844fc9e1c7e0a1b14ae7d73d378c1186034e
+  ../../output/summary_figure_simulations/0.5_061/nodes_df
+    sha256 : 460f83723f7c8dcba154c7a0cf4f0b0d0cc225734561f5ab55bd2ecbb03feae5
+  ../../output/summary_figure_simulations/0.5_066/edge_df
+    sha256 : 35cf2a12791fa02430f35ceb957f5a83ddf2994b18042c4ecf9529df5482a859
+  ../../output/summary_figure_simulations/0.5_066/transmission_df
+    sha256 : a1f1414c1ebbd7ad8558760426e788cb225363de1d75aac6814579f822807721
+  ../../output/summary_figure_simulations/0.5_066/nodes_df
+    sha256 : ad6df2ca48ad2f24f332e8fdbfd3802c88fc009cb0947150ee4b1d1f99f8d65b
+  ../../output/summary_figure_simulations/0.5_067/edge_df
+    sha256 : 1fc7893d6f5d59f385a0d25bc40287af62117ce30ecaf131aef59b357321f891
+  ../../output/summary_figure_simulations/0.5_067/transmission_df
+    sha256 : e2d74994e72b64052703124a523c9ad9950db36571815ed54615b9f5e5b3850b
+  ../../output/summary_figure_simulations/0.5_067/nodes_df
+    sha256 : 5513408c7f66857680dab6e0a757ba8b7afbe5e39e6dc99d4379f03b70a51b62
+  ../../output/summary_figure_simulations/0.5_090/edge_df
+    sha256 : 240a17dd638dff78873c5cbdf45e3ea14d32e51e8744757ea76d49fa13a0c4bc
+  ../../output/summary_figure_simulations/0.5_090/transmission_df
+    sha256 : f59cc17382daeb59adae765f29849d3693da599723bc87126748d07720c4983c
+  ../../output/summary_figure_simulations/0.5_090/nodes_df
+    sha256 : d44a73829e6f21044094292fa5f4555db7d11331780e44cd9d81b84036e5bd6e
+  ../../output/summary_figure_simulations/0.5_009/seeker_df
+    sha256 : a057e1b96c5caf48526b7398ce2c7713937c07a89d14dbd71ba9cf1e6d05afae
+  ../../output/summary_figure_simulations/0.5_009/unmatched_df
+    sha256 : 55262ccfa4498a788224aa64e8ffaafd9c5ad9162007f2bb7f6efb9baf86e126
+  ../../output/summary_figure_simulations/0.5_017/seeker_df
+    sha256 : 437d50716debae399334b3a850e221a41c60685e21c5903c11e07d010abfa854
+  ../../output/summary_figure_simulations/0.5_017/unmatched_df
+    sha256 : 210b99c04d8a9184b0163040c7393beff3c56fd55b6ce0e41ab5879b9b97e513
+  ../../output/summary_figure_simulations/0.5_026/seeker_df
+    sha256 : 3ed93b7efc9872b74253e3315c3075bfa89e1714d8daddb79c3e1f0441f79e78
+  ../../output/summary_figure_simulations/0.5_026/unmatched_df
+    sha256 : 4e80ebac1f93db8c21faa13128cb0bc5337127d75445cd2584cfeedc7a37ae99
+  ../../output/summary_figure_simulations/0.5_037/seeker_df
+    sha256 : 12e657726c4d19209fedf2fd7d12b142e645a0b11178de6ee77e74cf3deb83d7
+  ../../output/summary_figure_simulations/0.5_037/unmatched_df
+    sha256 : be559d8ab7228e937f07eeef2bca855581f5daaa10238897a6fae487dd5a018b
+  ../../output/summary_figure_simulations/0.5_046/seeker_df
+    sha256 : 082493f425519babc1c7f41c6d05b491792f44cec2c6d62227133acbd0c8ef97
+  ../../output/summary_figure_simulations/0.5_046/unmatched_df
+    sha256 : 7d58b404133f8f9f473ac2f81190ff3beaf1e20428040b2345f3fd70cfcd53ea
+  ../../output/summary_figure_simulations/0.5_060/seeker_df
+    sha256 : f3ce2ef062560a513c561875721f2fa7a4d2916b019252cc2cf332b7b6a33ee3
+  ../../output/summary_figure_simulations/0.5_060/unmatched_df
+    sha256 : 09d03c0098627615130b5b1722d2d0c7f1431413e135fbbec14bec010024f273
+  ../../output/summary_figure_simulations/0.5_061/seeker_df
+    sha256 : 5dd0b4d2d0cf96ecde6e0155193f6a87dbe94f4d5eb6ff9fdada10b79c84278e
+  ../../output/summary_figure_simulations/0.5_061/unmatched_df
+    sha256 : 595f21a96aa16b3a462c64e6d35b3604f2bf6a67639d5bd054f0e66035e5005f
+  ../../output/summary_figure_simulations/0.5_066/seeker_df
+    sha256 : ac895addd247440c4b7a04ca1da9ec54f5d1bfcbf2001deb3295b0f47151e557
+  ../../output/summary_figure_simulations/0.5_066/unmatched_df
+    sha256 : cf0271774635e9a387a3250d87dcf242b151bf1d40f0e138612c58c76b170106
+  ../../output/summary_figure_simulations/0.5_067/seeker_df
+    sha256 : 008e24ce05c8d1a0c9f27f72356a975ab1afb7cb18bf5dffd645621ff7f5961a
+  ../../output/summary_figure_simulations/0.5_067/unmatched_df
+    sha256 : 87aa3752cc6ba81b99929f91ce94b39fe0fb1736e1f52ef3d7202809a2f9459f
+  ../../output/summary_figure_simulations/0.5_090/seeker_df
+    sha256 : ab6b281849d2029d3dad9b81493b3c36da024eae1ebcec6e8f57863c329422d1
+  ../../output/summary_figure_simulations/0.5_090/unmatched_df
+    sha256 : b0a1527d1a6ee7ee496b8dbe8f2a60b973872be14c2c7edfe5e04ca1bf4d60c1
+
+CHECKS
+  S1 band contains median : True
+  S2 band contains median : True
+  S3 band contains median : True
+  S4 casual shares sum : 1.0001
+  S4 steady shares sum : 1.0016
+  S5 band contains median : True
+  S6 band contains median : True
+  n_sims (interior) : 10
+  M2 matching: drawn : True
+  S6 table: degree 0 over the 10-year period : 18.11%
+  S6 table: degree 0 over the full 37.4-year run : 2.00%
+
+OUTPUTS
+  S1_incidence.png  9d027e0f00a21403a7ac9328acba508723c085380110162e4846eaf574019150
+  S2_prevalence.png  396bb01c5c5a2ccd9ff09c2bda5174906d248915c67e52da9fd57f883aba2ee0
+  S3_partnerships.png  b609e99a855ad91e7882d9104319da3ccb18c2c6c578df04525e21551033bdea
+  S4_durations.png  8f223a28dd3ef6160da1a73f8c759498b04e4759b0fb510d26c58db913c42773
+  S5_partner_counts.png  d734d414a4b4c34dfa926282fcfae4bb14af431ee7f5a6f9c397069be6505eef
+  S6_degree.png  ea80cd4ef7f81b00ae070ecb7b841464e66c0a8671f8af6d8a3ae877c2649e4a
+  S1_incidence_overall.csv  92163ff27d8239e03778c35472cb4dcc82dace5cb5ed146e1919af91760f3db5
+  S1_incidence_by_group.csv  bc32d723d3540a7e686dd0942c07c1040ebfcb06b71c665c34aa28f0ddd7c112
+  S2_prevalence_overall.csv  9f08426162e054b01e286eef2c520b97d050d1a4ed97b7c119a3ea9517dc3949
+  S2_prevalence_by_symptom.csv  2a6dfec1706787ecdcf65885c37ea17a8b8d8d2e45f5469b4074d9fd03637e0d
+  S3_active_partnerships.csv  fa4380c832fb366eaabb37b845d68ade386879d511e9675a9e76a4f5786f9474
+  S4_durations_casual.csv  bd3c381f8efaba1e287d4e81d042792f5d33a1e363c7d606881b0c48f3bc3f1e
+  S4_durations_steady.csv  eeee35070f4a04d97677eeae7c52eb341a71567861372e6a2aac4a335a449ca9
+  S5_partner_count_ecdf.csv  e7e7f4c3234e2333549f788280295b6c696a86b6f6e4b532f1e8c87f65c0e1b4
+  S6_degree_distribution.csv  423e187c074c3222e8023bad87016bf3dcebbd1ce9200ebe7f5d742d8dc46e1a
+  S6_degree_table_median_across_days.csv  e7d0e17838b640810b90c379cb274196e15bfb982019a9a30ea73203f31d2acc
+  S6_degree_table_final_day.csv  773a34c705fd68b419b82ef344a79a9e2ee9f0fb11fd8fe1fb8d3c68c27b412a
+  S6_degree_table_per_simulation.csv  56b5ade669da29c61f7067f4c5e532d3fddef9dd2c4f507d9c81ebbfd8088d9f
+  S6_degree_table.txt  192c6c20b12655a3e9fed0049238022878fbd3cf6a4b319c37521714abe202bc
+  S6_DEGREE_TABLE_MANIFEST.txt  f8a250d21c18acfeb7f4d49dafdf6e0e86e94305a8e05fa804edf30b59b80284
+  M2_matching_summary.png  b1a8aeed95bbb3b234712ac0ac31f26ae184bc9dd6ba114ef881c19640634ef8
+  M_matching_by_group_all_simulations.csv  d2525e73624d3a657bf1a21fda1dd0aa5923c34b3f7d1c434ef355f6d104dc0f
+  M_matching_series_per_simulation.csv  c1595997ba9c9d617aafb2c29b0b8d1f5edc12d3c94b73a0ed4d9c26eaf4ef4c
+  M_matching_by_group_summary.csv  977b85ff6deb4821f8c61a600c4fc540eef4793ad706714b017224d8d34e6c22
+  M_matching_by_group.txt  4ded4966c88aa9573ab400cb5968fa91174ae436773b52a20072f0784b64e2e3
+
+ENVIRONMENT
+  python 3.13.5  pandas 2.2.3  numpy 2.1.3
+  platform Darwin arm64
+
+LIMIT
+  Hashes record what was read at read time. Nothing
+  here detects a correct input replaced after it was read.

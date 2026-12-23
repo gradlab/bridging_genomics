@@ -69,6 +69,7 @@ import pandas as pd
 import concurrency_tables as ct
 import rolling_concurrency_tables as rc
 import partnership_tables as pt
+from sim_io import sim_input, sha256
 
 # The observation period. Taken from concurrency_tables rather than retyped,
 # so it cannot drift from the rest of the pipeline.
@@ -81,12 +82,9 @@ DEGREES = [0, 1, 2, 3, 4]             # 4 means "4 or more"
 DEG_LABEL = {0: "0", 1: "1", 2: "2", 3: "3", 4: "4 or more"}
 
 
-def sha256(path):
-    h = hashlib.sha256()
-    with open(path, "rb") as fh:
-        for c in iter(lambda: fh.read(1 << 20), b""):
-            h.update(c)
-    return h.hexdigest()
+# Hashes CONTENT, decompressing .gz, so an input's recorded hash is the
+# same whether it sits on disk as .csv or .csv.gz. One definition, in
+# sim_io, shared with the rest of the pipeline.
 
 
 def per_simulation_table(E, nodes, W):
@@ -138,11 +136,14 @@ def compute(sims, progress=True):
     inputs = {}
 
     for s in sims:
-        E = pd.read_csv(f"{s}/edge_df.csv")
-        N = pd.read_csv(f"{s}/nodes_df.csv")
+        E = pd.read_csv(sim_input(s, "edge_df"))
+        N = pd.read_csv(sim_input(s, "nodes_df"))
         nodes = sorted(N[N.columns[0]].astype(int).tolist())
-        inputs[f"{s}/edge_df.csv"] = f"{s}/edge_df.csv"
-        inputs[f"{s}/nodes_df.csv"] = f"{s}/nodes_df.csv"
+        # Label without the extension: the file may be .csv or .csv.gz and
+        # the hash is of the content either way, so naming one of them in
+        # the label would be misleading half the time.
+        inputs[f"{s}/edge_df"] = sim_input(s, "edge_df")
+        inputs[f"{s}/nodes_df"] = sim_input(s, "nodes_df")
 
         # the full-span never-partnered count, for the comparison note
         iv_full = rc.build_rolling_interval_table(E, W=1)
@@ -232,7 +233,7 @@ THE TWO "UNPARTNERED" NUMBERS, SO THEY ARE NOT CONFUSED
     return "\n".join(txt)
 
 
-def compute_and_write(sims, out_dir, progress=True):
+def compute_and_write(sims, out_dir, progress=True, manifest_dir=None):
     """Compute the table and write every file. The one entry point.
 
     `run_summary_figures.py` calls this with its own tables directory, and the
@@ -244,7 +245,12 @@ def compute_and_write(sims, out_dir, progress=True):
     headline numbers for the caller's manifest.
     """
     t0 = time.time()
+    # manifest_dir left unset keeps the manifest beside the tables, which is
+    # what a standalone --out run wants. The pipeline passes provenance/, so
+    # every manifest in the repository sits in one place.
+    man_dir = manifest_dir or out_dir
     os.makedirs(out_dir, exist_ok=True)
+    os.makedirs(man_dir, exist_ok=True)
     A_MED, A_LAST, never_full, inputs, MED = compute(sims, progress=progress)
     report = render_report(A_MED, A_LAST, never_full, len(sims))
     if progress:
@@ -268,7 +274,7 @@ def compute_and_write(sims, out_dir, progress=True):
                           & (A_LAST.degree == 0)]["median"].iloc[0])
     full_pc = float(np.median(list(never_full.values())))
 
-    man = os.path.join(out_dir, "S6_DEGREE_TABLE_MANIFEST.txt")
+    man = os.path.join(man_dir, "S6_DEGREE_TABLE_MANIFEST.txt")
     with open(man, "w") as fh:
         fh.write("=" * 70 + "\nS6 DEGREE TABLE — PROVENANCE\n" + "=" * 70 + "\n")
         fh.write(f"written      : {datetime.now().astimezone():%Y-%m-%d %H:%M:%S %Z}\n")
@@ -297,7 +303,8 @@ def compute_and_write(sims, out_dir, progress=True):
                      f"(medians need not sum to exactly 100)\n")
         fh.write("\nENVIRONMENT\n")
         fh.write(f"  python {sys.version.split()[0]}  pandas {pd.__version__}  "
-                 f"numpy {np.__version__}\n  host {platform.node()}\n")
+                 f"numpy {np.__version__}\n"
+                 f"  platform {platform.system()} {platform.machine()}\n")
 
     written["manifest"] = man
     if progress:

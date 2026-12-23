@@ -10,6 +10,7 @@ script only orchestrates and renders.
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import os
 import platform
@@ -61,12 +62,10 @@ S4_STEADY_WIDTH = 250
 S6_STRIDE = 30          # evaluate the degree time series every Nth day
 
 
-def sha256(path):
-    h = hashlib.sha256()
-    with open(path, "rb") as fh:
-        for c in iter(lambda: fh.read(1 << 20), b""):
-            h.update(c)
-    return h.hexdigest()
+# sha256 hashes CONTENT, so an input's recorded hash is the same whether it
+# sits on disk as .csv or .csv.gz, and stays comparable with the manifest of
+# the run that produced the published figures.
+from sim_io import sim_input, sha256  # noqa: E402
 
 
 def tag(df, sim):
@@ -79,13 +78,24 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sims", nargs="+", required=True)
     ap.add_argument("--out", default="summary_output")
+    # Optional overrides. Left unset, everything lands under --out exactly as
+    # before, which is what an ad-hoc run wants. Set, they let a run write
+    # into a tree that keeps figures, tables and manifests in separate places
+    # -- the repository's layout, where a tables/ directory inside figures/
+    # would be a mislabel.
+    ap.add_argument("--fig-dir", default=None,
+                    help="where the figures go (default: <out>/figures)")
+    ap.add_argument("--tab-dir", default=None,
+                    help="where the tables go (default: <out>/tables)")
+    ap.add_argument("--manifest-dir", default=None,
+                    help="where the manifest goes (default: <out>)")
     args = ap.parse_args()
 
-    os.makedirs(args.out, exist_ok=True)
-    figs_dir = os.path.join(args.out, "figures")
-    tabs_dir = os.path.join(args.out, "tables")
-    os.makedirs(figs_dir, exist_ok=True)
-    os.makedirs(tabs_dir, exist_ok=True)
+    figs_dir = args.fig_dir or os.path.join(args.out, "figures")
+    tabs_dir = args.tab_dir or os.path.join(args.out, "tables")
+    man_dir = args.manifest_dir or args.out
+    for d in (figs_dir, tabs_dir, man_dir):
+        os.makedirs(d, exist_ok=True)
 
     t_start = time.time()
     print(f"Simulations: {', '.join(args.sims)}\n")
@@ -96,13 +106,16 @@ def main():
 
     for s in args.sims:
         t0 = time.time()
-        E = pd.read_csv(f"{s}/edge_df.csv")
-        T = pd.read_csv(f"{s}/transmission_df.csv")
-        N = pd.read_csv(f"{s}/nodes_df.csv")
+        p_edge = sim_input(s, "edge_df")
+        p_trans = sim_input(s, "transmission_df")
+        p_nodes = sim_input(s, "nodes_df")
+        E = pd.read_csv(p_edge)
+        T = pd.read_csv(p_trans)
+        N = pd.read_csv(p_nodes)
         nodes = sorted(N[N.columns[0]].astype(int).tolist())
-        for lbl, p in (("edge_df", f"{s}/edge_df.csv"),
-                       ("transmission_df", f"{s}/transmission_df.csv"),
-                       ("nodes_df", f"{s}/nodes_df.csv")):
+        for lbl, p in (("edge_df", p_edge),
+                       ("transmission_df", p_trans),
+                       ("nodes_df", p_nodes)):
             inputs[f"{s}/{lbl}"] = p
 
         inc_t.append(tag(ep.build_incidence(T, N, "total"), s))
@@ -251,6 +264,13 @@ def main():
         for k, p_ in m2.items():
             print(f"   {os.path.basename(p_)}")
         checks["M2 matching: drawn"] = True
+        # M2 reads two tables per simulation that the loop above never
+        # touches. Without this the manifest accounted for S1-S6 and left
+        # M2's inputs unrecorded -- half the provenance for a figure the
+        # same manifest lists under OUTPUTS.
+        for s in args.sims:
+            for lbl in mf.TRACKING_FILES:
+                inputs[f"{s}/{lbl}"] = sim_input(s, lbl)
     else:
         lacking = mf.missing_tracking(args.sims)
         print(f"   skipped: no {' / '.join(mf.TRACKING_FILES)} for "
@@ -258,7 +278,8 @@ def main():
         checks["M2 matching: drawn"] = f"no, {len(lacking)} sim(s) lack tracking files"
 
     print("\nDegree table over the observation period...")
-    s6_table = s6t.compute_and_write(args.sims, tabs_dir, progress=False)
+    s6_table = s6t.compute_and_write(args.sims, tabs_dir, progress=False,
+                                     manifest_dir=man_dir)
     for k, p in s6_table["written"].items():
         print(f"   {os.path.basename(p)}")
     checks["S6 table: degree 0 over the 10-year period"] = \
@@ -266,7 +287,7 @@ def main():
     checks["S6 table: degree 0 over the full 37.4-year run"] = \
         f"{s6_table['degree0_full_run_pct']:.2f}%"
 
-    man = os.path.join(args.out, "SUMMARY_FIGURES_MANIFEST.txt")
+    man = os.path.join(man_dir, "SUMMARY_FIGURES_MANIFEST.txt")
     with open(man, "w") as fh:
         fh.write("=" * 70 + "\nSUMMARY FIGURES S1-S6 — PROVENANCE\n" + "=" * 70 + "\n")
         fh.write(f"written      : {datetime.now().astimezone():%Y-%m-%d %H:%M:%S %Z}\n")
@@ -322,11 +343,15 @@ def main():
                 fh.write(f"  {os.path.basename(p)}  {sha256(p)}\n")
         fh.write("\nENVIRONMENT\n")
         fh.write(f"  python {sys.version.split()[0]}  pandas {pd.__version__}  "
-                 f"numpy {np.__version__}\n  host {platform.node()}\n")
+                 f"numpy {np.__version__}\n"
+                 f"  platform {platform.system()} {platform.machine()}\n")
         fh.write("\nLIMIT\n  Hashes record what was read at read time. Nothing\n"
                  "  here detects a correct input replaced after it was read.\n")
 
-    print(f"\nDone in {time.time()-t_start:.1f}s -> {args.out}/")
+    print(f"\nDone in {time.time()-t_start:.1f}s")
+    print(f"  figures  : {figs_dir}")
+    print(f"  tables   : {tabs_dir}")
+    print(f"  manifest : {man}")
 
 
 if __name__ == "__main__":

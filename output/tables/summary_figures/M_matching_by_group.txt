@@ -1,0 +1,142 @@
+MATCH RATE BY BEHAVIOR AND ACTIVITY
+======================================================================
+   days 2,000-15,649   ·   10 simulations
+   a seeking event is one node-day on which the node sought a
+   partner; it is matched if that produced a partnership.
+   intervals are 95% Wilson on the pooled counts.
+
+   0.5_009
+   group                     seekers    matched     rate      95% interval
+   ----------------------------------------------------------------------
+   WSM — high activity        62,921     52,953   84.16%   83.87% – 84.44 %
+   WSM — low activity         43,234     36,320   84.01%   83.66% – 84.35 %
+   MSW — high activity        65,657     50,485   76.89%   76.57% – 77.21 %
+   MSW — low activity         42,384     32,713   77.18%   76.78% – 77.58 %
+   MSM — high activity        24,744     19,939   80.58%   80.08% – 81.07 %
+   MSM — low activity          2,308      1,863   80.72%   79.06% – 82.28 %
+   MSMW — high activity       14,422     11,279   78.21%   77.53% – 78.87 %
+   MSMW — low activity         1,493      1,188   79.57%   77.45% – 81.54 %
+
+   0.5_017
+   group                     seekers    matched     rate      95% interval
+   ----------------------------------------------------------------------
+   WSM — high activity        73,916     66,264   89.65%   89.43% – 89.87 %
+   WSM — low activity         42,455     38,046   89.61%   89.32% – 89.90 %
+   MSW — high activity        91,956     66,451   72.26%   71.97% – 72.55 %
+   MSW — low activity         41,712     30,210   72.43%   71.99% – 72.85 %
+   MSM — high activity        29,296     24,549   83.80%   83.37% – 84.21 %
+   MSM — low activity          2,100      1,783   84.90%   83.31% – 86.37 %
+   MSMW — high activity       19,984     15,559   77.86%   77.28% – 78.43 %
+   MSMW — low activity         1,454      1,134   77.99%   75.79% – 80.05 %
+
+   0.5_026
+   group                     seekers    matched     rate      95% interval
+   ----------------------------------------------------------------------
+   WSM — high activity        67,557     58,216   86.17%   85.91% – 86.43 %
+   WSM — low activity         42,410     36,509   86.09%   85.75% – 86.41 %
+   MSW — high activity        74,539     56,470   75.76%   75.45% – 76.07 %
+   MSW — low activity         42,903     32,429   75.59%   75.18% – 75.99 %
+   MSM — high activity        22,224     17,484   78.67%   78.13% – 79.21 %
+   MSM — low activity          2,394      1,902   79.45%   77.78% – 81.02 %
+   MSMW — high activity       13,653     10,522   77.07%   76.35% – 77.76 %
+   MSMW — low activity         1,634      1,244   76.13%   74.01% – 78.14 %
+
+   0.5_037
+   group                     seekers    matched     rate      95% interval
+   ----------------------------------------------------------------------
+   WSM — high activity        89,256     71,651   80.28%   80.01% – 80.54 %
+   WSM — low activity         41,635     33,326   80.04%   79.66% – 80.42 %
+   MSW — high activity        74,055     62,025   83.76%   83.49% – 84.02 %
+   MSW — low activity         42,541     35,669   83.85%   83.49% – 84.19 %
+   MSM — high activity        26,255     21,482   81.82%   81.35% – 82.28 %
+   MSM — low activity          2,473      2,033   82.21%   80.65% – 83.66 %
+   MSMW — high activity       15,637     13,016   83.24%   82.64% – 83.82 %
+   MSMW — low activity         1,523      1,278   83.91%   81.98% – 85.67 %
+
+   0.5_046
+   group                     seekers    matched     rate      95% interval
+   ----------------------------------------------------------------------
+   WSM — high activity        77,931     67,397   86.48%   86.24% – 86.72 %
+   WSM — low activity         42,202     36,437   86.34%   86.01% – 86.66 %
+   MSW — high activity        82,401     63,332   76.86%   76.57% – 77.14 %
+   MSW — low activity         41,693     31,837   76.36%   75.95% – 76.77 %
+   MSM — high activity        19,615     15,608   79.57%   79.00% – 80.13 %
+   MSM — low activity          2,466      1,965   79.68%   78.05% – 81.23 %
+   MSMW — high activity       21,164     16,506   77.99%   77.43% – 78.54 %
+   MSMW — low activity         1,412      1,114   78.90%   76.69% – 80.94 %
+
+   0.5_060
+   group                     seekers    matched     rate      95% interval
+   ----------------------------------------------------------------------
+   WSM — high activity        86,528     67,541   78.06%   77.78% – 78.33 %
+   WSM — low activity         42,870     33,334   77.76%   77.36% – 78.15 %
+   MSW — high activity        67,340     57,255   85.02%   84.75% – 85.29 %
+   MSW — low activity         41,635     35,387   84.99%   84.65% – 85.33 %
+   MSM — high activity        23,090     18,685   80.92%   80.41% – 81.42 %
+   MSM — low activity          2,465      2,011   81.58%   80.00% – 83.06 %
+   MSMW — high activity       17,981     14,880   82.75%   82.19% – 83.30 %
+   MSMW — low activity         1,445      1,197   82.84%   80.81% – 84.69 %
+
+   0.5_061
+   group                     seekers    matched     rate      95% interval
+   ----------------------------------------------------------------------
+   WSM — high activity        73,233     64,510   88.09%   87.85% – 88.32 %
+   WSM — low activity         41,421     36,432   87.96%   87.64% – 88.27 %
+   MSW — high activity        82,735     61,263   74.05%   73.75% – 74.34 %
+   MSW — low activity         42,060     31,202   74.18%   73.76% – 74.60 %
+   MSM — high activity        21,387     17,341   81.08%   80.55% – 81.60 %
+   MSM — low activity          2,326      1,874   80.57%   78.91% – 82.12 %
+   MSMW — high activity       21,421     16,606   77.52%   76.96% – 78.08 %
+   MSMW — low activity         1,484      1,164   78.44%   76.27% – 80.45 %
+
+   0.5_066
+   group                     seekers    matched     rate      95% interval
+   ----------------------------------------------------------------------
+   WSM — high activity        87,847     73,011   83.11%   82.86% – 83.36 %
+   WSM — low activity         42,357     35,122   82.92%   82.56% – 83.27 %
+   MSW — high activity        79,545     64,917   81.61%   81.34% – 81.88 %
+   MSW — low activity         42,586     34,762   81.63%   81.26% – 81.99 %
+   MSM — high activity        22,938     18,664   81.37%   80.86% – 81.87 %
+   MSM — low activity          2,492      2,004   80.42%   78.81% – 81.93 %
+   MSMW — high activity       19,381     15,723   81.13%   80.57% – 81.67 %
+   MSMW — low activity         1,456      1,181   81.11%   79.02% – 83.04 %
+
+   0.5_067
+   group                     seekers    matched     rate      95% interval
+   ----------------------------------------------------------------------
+   WSM — high activity        81,364     67,343   82.77%   82.51% – 83.03 %
+   WSM — low activity         42,110     34,845   82.75%   82.38% – 83.11 %
+   MSW — high activity        73,306     59,228   80.80%   80.51% – 81.08 %
+   MSW — low activity         42,014     33,723   80.27%   79.88% – 80.64 %
+   MSM — high activity        24,387     20,155   82.65%   82.17% – 83.12 %
+   MSM — low activity          2,303      1,874   81.37%   79.73% – 82.91 %
+   MSMW — high activity       21,638     17,673   81.68%   81.15% – 82.19 %
+   MSMW — low activity         1,453      1,209   83.21%   81.20% – 85.04 %
+
+   0.5_090
+   group                     seekers    matched     rate      95% interval
+   ----------------------------------------------------------------------
+   WSM — high activity        92,002     72,581   78.89%   78.63% – 79.15 %
+   WSM — low activity         42,077     33,137   78.75%   78.36% – 79.14 %
+   MSW — high activity        73,843     62,914   85.20%   84.94% – 85.45 %
+   MSW — low activity         42,425     36,004   84.87%   84.52% – 85.20 %
+   MSM — high activity        26,812     21,866   81.55%   81.08% – 82.01 %
+   MSM — low activity          2,200      1,785   81.14%   79.45% – 82.72 %
+   MSMW — high activity       14,454     12,104   83.74%   83.13% – 84.33 %
+   MSMW — low activity         1,560      1,291   82.76%   80.80% – 84.55 %
+
+   ACROSS SIMULATIONS
+   group                     median       q25       q75   IQR (pts)  n_sims
+   ----------------------------------------------------------------------
+   WSM — high activity       83.63%    80.90%    86.41%        5.51      10
+   WSM — low activity        83.46%    80.72%    86.28%        5.56      10
+   MSW — high activity       78.84%    76.03%    83.22%        7.19      10
+   MSW — low activity        78.72%    75.78%    83.29%        7.51      10
+   MSM — high activity       81.22%    80.67%    81.75%        1.09      10
+   MSM — low activity        80.93%    80.45%    81.53%        1.07      10
+   MSMW — high activity      79.67%    77.89%    82.48%        4.59      10
+   MSMW — low activity       80.34%    78.55%    82.82%        4.27      10
+
+   Within every behavior the two activity levels agree far
+   inside the spread across simulations. The rate separates by
+   BEHAVIOR, not by activity.

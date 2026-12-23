@@ -20,7 +20,7 @@ of the five values of ρ.
 
 ```
 code/
-  scripts/        analysis, figure and table scripts
+  scripts/        analysis, figure and table scripts — see code/scripts/README.md
     configs/      per-analysis configuration for the generalized figure driver
     superseded/   scripts kept for provenance; they no longer produce a published
                   item, and a current script produces it instead
@@ -32,9 +32,12 @@ output/
   sens_prop_hi/                 MASTER tables, high-activity-proportion sweep
   sens_behav_prop/              MASTER tables, MSMW-share sweep
   baseline_parameter_sweeps/    ground truth sweeps across ρ
+  sensitivity_parameter_sweeps/ screening and bridging values for both sweeps
+  summary_figure_simulations/   the ten simulations behind the summary figures
   treetime_mugration_example/   one representative TreeTime mugration run
   tables/                       analysis tables, one directory per analysis
 figures/          manuscript and supplementary figures, one directory per analysis
+provenance/       one manifest per analysis — see provenance/README.md
 writeup/
 ```
 
@@ -62,11 +65,13 @@ To run from the repository root instead, set `ROOT <- "."` in the script.
 
 ### Regenerating every figure and table
 
-Eleven commands, all from `code/scripts/`, in any order — none reads another's
+Fourteen commands, all from `code/scripts/`, in any order — none reads another's
 output:
 
 ```
 Rscript main_ground_truth_plots.R
+Rscript prop_hi_ground_truth_plots.R
+Rscript behav_prop_ground_truth_plots.R
 Rscript 11_19_downsampling_kw_dunn_analysis.R
 Rscript 11_19_phylo_vs_gt_master_table.R
 Rscript 11_19_rho_kw_tests.R
@@ -79,10 +84,29 @@ Rscript run_figures_shared.R configs/meta_sensitivities.R
 Rscript run_figures_shared.R configs/meta_all_analyses.R
 ```
 
-`run_figures.R` and `run_figures_shared.R` write a `RUN_INFO.txt` beside their
-tables, recording the sha256 of every script, config and input used, the
-parameters in force, and the sha256 of every file produced. The other six
-scripts do not yet write one — see Known gaps.
+and the summary-figure pipeline, which takes the ten committed simulations and
+writes into the same three trees:
+
+```
+python3 -I run_summary_figures.py \
+  --sims ../../output/summary_figure_simulations/0.5_009 \
+         ../../output/summary_figure_simulations/0.5_017 \
+         ../../output/summary_figure_simulations/0.5_026 \
+         ../../output/summary_figure_simulations/0.5_037 \
+         ../../output/summary_figure_simulations/0.5_046 \
+         ../../output/summary_figure_simulations/0.5_060 \
+         ../../output/summary_figure_simulations/0.5_061 \
+         ../../output/summary_figure_simulations/0.5_066 \
+         ../../output/summary_figure_simulations/0.5_067 \
+         ../../output/summary_figure_simulations/0.5_090 \
+  --fig-dir ../../figures/summary_figures \
+  --tab-dir ../../output/tables/summary_figures \
+  --manifest-dir ../../provenance
+```
+
+Every one of these writes a manifest to `provenance/`, recording the sha256 of
+each script and input it read, the parameters in force, and the sha256 of each
+file it produced. See [provenance/README.md](provenance/README.md).
 
 Snakemake workflows are invoked from `code/snakefiles/`; their relative paths assume
 that working directory.
@@ -122,6 +146,12 @@ analyses. Configuration is data, not code: see `configs/main_rho.R`.
 Where more than one lineage could produce a figure, the superseded script has been
 moved to `code/scripts/superseded/`.
 
+Separate from all three is the **Python simulation-plotting pipeline** —
+`run_diagnostics.py` for one simulation and `run_summary_figures.py` for a set,
+over a shared table and style layer. It never touches the bridging estimates;
+it describes the simulated epidemic and network the rest of the analysis runs
+on. `code/scripts/README.md` lays it out, with a schematic.
+
 ## Where each paper item comes from
 
 ### Main text
@@ -150,7 +180,7 @@ published orientation; `gt_yaxis` is `lm(gt ~ phylo)`.
 | S3 | `pairwise_overlay_figure.py` |
 | S4 | `12_19_gt_vs_phylo_downsamples.R` → `01_downsamples_unified` |
 | S5 | not generated — schematic |
-| S6–S12 | `summary_figures.py`, `matching_figures.py`, `rolling_concurrency_tables.py` and the diagnostic family, driven by `run_summary_figures.py` |
+| S6–S12 | `run_summary_figures.py`, driving `summary_figures.py`, `matching_figures.py` and the table layer; output in `figures/summary_figures/` |
 | S13, S17 | `prop_hi_ground_truth_plots.R`, `behav_prop_ground_truth_plots.R` |
 | S14–S16, S18–S20 | `sensitivity_prop_hi_figures.R`, `sensitivity_behav_prop_figures.R` |
 
@@ -180,20 +210,60 @@ committed. That file is what `12_19_gt_vs_phylo_downsamples.R` reads, so Figure 
 and Supplementary Table 7 are reproducible from this repository without cluster
 access. Point `RUN_DIR` at the pipeline output to regenerate it.
 
+## The TreeTime mugration example
+
+`output/treetime_mugration_example/` holds the unmodified output of a single
+TreeTime `mugration` run — `confidence.csv`, `annotated_tree.nexus` and
+`GTR.txt`, exactly as TreeTime wrote them. It is there so the format and the
+typical confidence structure of the ancestral-state reconstruction step can be
+inspected directly, since that step runs inside the pipeline and its output is
+not otherwise visible.
+
+The run is from the `prop_hi` sensitivity analysis, not the main analysis, and
+was chosen as representative rather than because it differs from the others.
+[output/treetime_mugration_example/README.md](output/treetime_mugration_example/README.md)
+gives the replicate, the sampling scheme and the grouping.
+
+## Sequence evolution parameters
+
+The substitution parameters used to simulate sequence evolution are reported
+alongside parameters estimated from a comparable published dataset: the New York
+City *N. gonorrhoeae* collection of Mortimer et al. (2021), whose SNP alignment
+and tree are public. These are **not** a recovery of the values used here — they
+are an independent estimate from real data, reported as such, because the
+original provenance of the simulation's own values could not be established.
+
+Four scripts do it, all in `code/scripts/`:
+
+| script | what it does |
+|---|---|
+| `estimate_gcnyc_substitution_params.sh` | the driver — fits GTR rates, base frequencies and gamma rate heterogeneity on the published alignment with the published topology held fixed |
+| `run_gcnyc_params.sbatch` | runs that driver on the cluster |
+| `count_constant_sites.py` | counts the invariant sites a SNP-only alignment leaves out, which the fit needs |
+| `extract_iqtree_params.py` | pulls the fitted values out of the IQ-TREE report |
+
+The driver downloads nothing. Its three inputs — the reference genome from NCBI
+and the alignment and tree from the GC_NYC repository — are fetched first and
+verified against known sha256 values before use;
+[code/scripts/DOWNLOAD_INPUTS.md](code/scripts/DOWNLOAD_INPUTS.md) gives the
+commands, the expected sizes and hashes, and what each file is. The driver
+refuses to start if its output directory already exists, and writes a manifest
+of input hashes, tool versions and fitted parameters. The resulting values are
+Supplementary Table 10.
+
 ## Known gaps
 
 Stated plainly so that a reader does not go looking for things that are not here.
 
-- **Six of the eleven figure scripts write no provenance record.** Only
-  `run_figures.R` and `run_figures_shared.R` produce a `RUN_INFO.txt`. For the
-  other six, what went into a given output is recoverable from the script and its
-  committed inputs, but is not recorded alongside the output itself.
-- **The per-simulation diagnostic and summary-figure pipeline is not here yet.**
-  Supplementary Figures S6–S12 come from `run_summary_figures.py` and the modules
-  it drives. Those scripts and the simulation inputs they read are not yet
-  committed.
 - **Schematics are not included.** Figures 1, 7 and Supplementary Figure 5 were
   drawn rather than generated.
+- **The per-simulation diagnostic figures are not committed.** `run_diagnostics.py`
+  is here and runs on any of the ten committed simulations, but its output is not
+  checked in; only the across-simulation summary figures are.
+- **The simulations themselves cannot be regenerated from this repository.** The
+  ten under `output/summary_figure_simulations/` are committed as the gzipped
+  tables the plotting pipeline reads, not as the full simulation output. Running
+  the simulator again needs the cluster workflows in `code/snakefiles/`.
 - **Seq-Gen and LSD2** are invoked through absolute paths to binaries compiled from
   source in lab storage. See [environment/README.md](environment/README.md).
 

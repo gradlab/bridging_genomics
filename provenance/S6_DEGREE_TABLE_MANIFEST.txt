@@ -1,0 +1,76 @@
+======================================================================
+S6 DEGREE TABLE — PROVENANCE
+======================================================================
+written      : 2026-12-23 16:54:00 EST
+simulations  : ../../output/summary_figure_simulations/0.5_009, ../../output/summary_figure_simulations/0.5_017, ../../output/summary_figure_simulations/0.5_026, ../../output/summary_figure_simulations/0.5_037, ../../output/summary_figure_simulations/0.5_046, ../../output/summary_figure_simulations/0.5_060, ../../output/summary_figure_simulations/0.5_061, ../../output/summary_figure_simulations/0.5_066, ../../output/summary_figure_simulations/0.5_067, ../../output/summary_figure_simulations/0.5_090  (n = 10)
+elapsed      : 16.9s
+
+CODE
+  concurrency_tables.py              5c7f99cc212824087ac1b5c95788a40b0f4378d20c9effbd12f20c5332d091ae
+  rolling_concurrency_tables.py      b1289a1da10b35aa09d1d27d42132af55b7db5136bf6f4092f97d836f81b0557
+  partnership_tables.py              702286e8fd3d0e9c6537bf32501a3cfe4b4d266ef2ef549e74d90a75b37664ab
+  s6_degree_table.py                 686863c90bd485039c6c37f9b65ed790e095f2efe90cf1fada2e02a935322a80
+
+PARAMETERS
+  measurement period : days 12,000-15,649 (3,650 days = 10.0000 years)
+  windows            : [1, 7, 28, 90, 365, 1825, 3650]
+  degree cap         : 4 (so '4' means 4 or more)
+  convention         : PARTNERSHIPS (repeats count separately)
+  lookback across the period start : ALLOWED (default)
+  order              : median across days WITHIN each
+                       simulation, then median ACROSS
+
+INPUTS
+  ../../output/summary_figure_simulations/0.5_009/edge_df
+    sha256 : 1f607b634279dbeb4b14d369441c7797b4b3b213a58bf6834b6ba78579f18792
+  ../../output/summary_figure_simulations/0.5_009/nodes_df
+    sha256 : 11a7398510ec5877986ec5f1274743392791bb0441fd527e1db3d79115cab231
+  ../../output/summary_figure_simulations/0.5_017/edge_df
+    sha256 : 80b5e6c5eb920430947b365991ccf8124ad8c2cfe19f195e1b97808f4b05a040
+  ../../output/summary_figure_simulations/0.5_017/nodes_df
+    sha256 : eb4c5ca36a3934d567d585762829fe48a98da16cae17cd50fb5964973a262b74
+  ../../output/summary_figure_simulations/0.5_026/edge_df
+    sha256 : 33b22f71706edbcfaf2867d841c777b2a470b147ad17c3a0a120c87b162766c7
+  ../../output/summary_figure_simulations/0.5_026/nodes_df
+    sha256 : fd0ae7e5dbfe6c9035695063b154ae251366999a4b969b42a50c91700e106192
+  ../../output/summary_figure_simulations/0.5_037/edge_df
+    sha256 : 7f026cefa2a7337419b7e1f2065b6d0c9aa89bcc1e00ad5f9f454614db87783c
+  ../../output/summary_figure_simulations/0.5_037/nodes_df
+    sha256 : 4c4a58b231dd428d9db32b71b6bd16f22639b60978a9e5821f7a3322558a295b
+  ../../output/summary_figure_simulations/0.5_046/edge_df
+    sha256 : 613b073ef519897b1fec5e01e045791d591fedbf0fef0c09cbde324c84a6a280
+  ../../output/summary_figure_simulations/0.5_046/nodes_df
+    sha256 : 7260476a4d9172ab578678fdbe1a9097d5c0587b2c89ed89677c2eab80bb7c02
+  ../../output/summary_figure_simulations/0.5_060/edge_df
+    sha256 : f05752520a534c482dea95be791bb0db6e9c5d2a7f0ec88b866142bd74412437
+  ../../output/summary_figure_simulations/0.5_060/nodes_df
+    sha256 : e8b68b59128a096224945af1851bfec286ce8316abaf7bd8d6b9c25ef26b69b7
+  ../../output/summary_figure_simulations/0.5_061/edge_df
+    sha256 : a7263b40597c1e35c390d7e34c64f7a4d5c328b85295904c50952842b7e3c5f3
+  ../../output/summary_figure_simulations/0.5_061/nodes_df
+    sha256 : 460f83723f7c8dcba154c7a0cf4f0b0d0cc225734561f5ab55bd2ecbb03feae5
+  ../../output/summary_figure_simulations/0.5_066/edge_df
+    sha256 : 35cf2a12791fa02430f35ceb957f5a83ddf2994b18042c4ecf9529df5482a859
+  ../../output/summary_figure_simulations/0.5_066/nodes_df
+    sha256 : ad6df2ca48ad2f24f332e8fdbfd3802c88fc009cb0947150ee4b1d1f99f8d65b
+  ../../output/summary_figure_simulations/0.5_067/edge_df
+    sha256 : 1fc7893d6f5d59f385a0d25bc40287af62117ce30ecaf131aef59b357321f891
+  ../../output/summary_figure_simulations/0.5_067/nodes_df
+    sha256 : 5513408c7f66857680dab6e0a757ba8b7afbe5e39e6dc99d4379f03b70a51b62
+  ../../output/summary_figure_simulations/0.5_090/edge_df
+    sha256 : 240a17dd638dff78873c5cbdf45e3ea14d32e51e8744757ea76d49fa13a0c4bc
+  ../../output/summary_figure_simulations/0.5_090/nodes_df
+    sha256 : d44a73829e6f21044094292fa5f4555db7d11331780e44cd9d81b84036e5bd6e
+
+CHECKS
+  W=1     median row sums to 99.9700 (medians need not sum to exactly 100)
+  W=7     median row sums to 99.9850 (medians need not sum to exactly 100)
+  W=28    median row sums to 100.0475 (medians need not sum to exactly 100)
+  W=90    median row sums to 100.0350 (medians need not sum to exactly 100)
+  W=365   median row sums to 99.9300 (medians need not sum to exactly 100)
+  W=1825  median row sums to 99.7900 (medians need not sum to exactly 100)
+  W=3650  median row sums to 99.7550 (medians need not sum to exactly 100)
+
+ENVIRONMENT
+  python 3.13.5  pandas 2.2.3  numpy 2.1.3
+  platform Darwin arm64

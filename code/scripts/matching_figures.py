@@ -63,6 +63,7 @@ from matplotlib.patches import Patch
 
 import figure_style as fs
 import summary_figures as sf       # reuse DPI, _save, the palette, the colors
+from sim_io import sim_input, sha256
 
 fs.apply_rcparams()
 
@@ -121,8 +122,8 @@ def wilson(k, n, z=1.96):
 
 def group_table(sim):
     """Match rate by behavior x activity, over the window. One row per group."""
-    S = pd.read_csv(f"{sim}/seeker_df.csv").set_index("day")
-    E = pd.read_csv(f"{sim}/edge_df.csv")
+    S = pd.read_csv(sim_input(sim, "seeker_df")).set_index("day")
+    E = pd.read_csv(sim_input(sim, "edge_df"))
     ends = pd.concat([
         E[["day", "behavior1", "risk1"]].rename(
             columns={"behavior1": "behavior", "risk1": "activity"}),
@@ -153,8 +154,8 @@ def behavior_series(sim):
     the same thing on every figure. The partnership burn-in is not plotted;
     the TRANSMISSION burn-in, 2,000-11,999, is shaded as usual.
     """
-    S = pd.read_csv(f"{sim}/seeker_df.csv").set_index("day")
-    U = pd.read_csv(f"{sim}/unmatched_df.csv").set_index("day")
+    S = pd.read_csv(sim_input(sim, "seeker_df")).set_index("day")
+    U = pd.read_csv(sim_input(sim, "unmatched_df")).set_index("day")
     idx = S.index.intersection(U.index)
     idx = idx[(idx >= WINDOW_START) & (idx <= WINDOW_END)]
     out = {"day": idx.to_numpy()}
@@ -347,12 +348,23 @@ def render_table(ALL, n_sims):
 # the three 0.5 runs and absent for most others, and a driver must not fail on
 # a simulation that simply did not record them.
 
-TRACKING_FILES = ("seeker_df.csv", "unmatched_df.csv")
+TRACKING_FILES = ("seeker_df", "unmatched_df")
 
 
 def has_tracking(sim):
-    """True when this simulation recorded the seeking/matching tracking."""
-    return all(os.path.isfile(os.path.join(sim, f)) for f in TRACKING_FILES)
+    """True when this simulation recorded the seeking/matching tracking.
+
+    Asks sim_input, so a gzipped simulation counts as having them. Testing
+    for the .csv names directly made a gzipped directory look as though the
+    tracking had never been recorded, and M1/M2 were skipped with a message
+    saying the files were absent when they were merely compressed.
+    """
+    for f in TRACKING_FILES:
+        try:
+            sim_input(sim, f)
+        except FileNotFoundError:
+            return False
+    return True
 
 
 def missing_tracking(sims):
@@ -423,12 +435,9 @@ def across_simulations(sims, figs_dir, tabs_dir):
     return out
 
 
-def sha256(p):
-    h = hashlib.sha256()
-    with open(p, "rb") as fh:
-        for c in iter(lambda: fh.read(1 << 20), b""):
-            h.update(c)
-    return h.hexdigest()
+# Hashes CONTENT, decompressing .gz, so an input's recorded hash is the
+# same whether it sits on disk as .csv or .csv.gz. One definition, in
+# sim_io, shared with the rest of the pipeline.
 
 
 def main():
@@ -444,9 +453,8 @@ def main():
     t0 = time.time()
     allg, allsm, paths, inputs = [], [], {}, {}
     for s in args.sims:
-        for f in ("seeker_df.csv", "unmatched_df.csv", "edge_df.csv",
-                  "nodes_df.csv"):
-            inputs[f"{s}/{f}"] = f"{s}/{f}"
+        for f in ("seeker_df", "unmatched_df", "edge_df", "nodes_df"):
+            inputs[f"{s}/{f}"] = sim_input(s, f)
         g = group_table(s)
         sm = smoothed_series(s)
         allg.append(g)
@@ -502,7 +510,8 @@ def main():
         fh.write(f"  {os.path.basename(tpath)}  {sha256(tpath)}\n")
         fh.write("\nENVIRONMENT\n")
         fh.write(f"  python {sys.version.split()[0]}  pandas {pd.__version__}  "
-                 f"numpy {np.__version__}\n  host {platform.node()}\n")
+                 f"numpy {np.__version__}\n"
+                 f"  platform {platform.system()} {platform.machine()}\n")
 
     print(f"\nDone in {time.time()-t0:.1f}s -> {args.out}/")
 
