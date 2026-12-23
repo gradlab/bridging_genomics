@@ -339,29 +339,32 @@ writeLines(c(
   "SHARED-AXES FIGURE RUN — PROVENANCE",
   "============================================================",
   paste0("written      : ", format(Sys.time(), "%Y-%m-%d %H:%M:%S %Z")),
-  paste0("working dir  : ", getwd()),
+  # Every path below is written relative to the repository root by .repo_rel().
+  # This file is committed, so an absolute path here would publish the home
+  # directory of whoever ran it. See .repo_rel() in figure_config.R.
+  paste0("working dir  : ", .repo_rel(getwd())),
   "",
   "CODE",
   paste0("  driver   : ", if (is.na(DRIVER_PATH)) "unknown (source()d)"
-                          else normalizePath(DRIVER_PATH, mustWork = FALSE)),
+                          else .repo_rel(DRIVER_PATH)),
   paste0("    sha256 : ", if (is.na(DRIVER_PATH)) "UNAVAILABLE"
                           else .sha256(DRIVER_PATH)),
-  paste0("  config lib: ", normalizePath(CONFIG_LIB, mustWork = FALSE)),
+  paste0("  config lib: ", .repo_rel(CONFIG_LIB)),
   paste0("    sha256 : ", .sha256(CONFIG_LIB)),
-  paste0("  helpers  : ", normalizePath(HELPERS_PATH, mustWork = FALSE)),
+  paste0("  helpers  : ", .repo_rel(HELPERS_PATH)),
   paste0("    sha256 : ", .sha256(HELPERS_PATH)),
-  paste0("  meta cfg : ", normalizePath(META_PATH, mustWork = FALSE)),
+  paste0("  meta cfg : ", .repo_rel(META_PATH)),
   paste0("    sha256 : ", .sha256(META_PATH)),
   "",
   "ANALYSES",
   unlist(lapply(names(analyses), function(tag) {
     a <- analyses[[tag]]
     c(paste0("  ", tag),
-      paste0("    config : ", normalizePath(a$cfg$.config_path, mustWork = FALSE)),
+      paste0("    config : ", .repo_rel(a$cfg$.config_path)),
       paste0("      sha256 : ", .sha256(a$cfg$.config_path)),
-      paste0("    phylo  : ", normalizePath(a$paths$phylo, mustWork = FALSE)),
+      paste0("    phylo  : ", .repo_rel(a$paths$phylo)),
       paste0("      sha256 : ", .sha256(a$paths$phylo)),
-      paste0("    gt     : ", normalizePath(a$paths$gt, mustWork = FALSE)),
+      paste0("    gt     : ", .repo_rel(a$paths$gt)),
       paste0("      sha256 : ", .sha256(a$paths$gt)),
       paste0("    levels : ", paste(a$levels, collapse = ", ")),
       paste0("    rows   : ", nrow(a$data)))
@@ -379,11 +382,11 @@ writeLines(c(
           fig4_lims[1], fig4_lims[2]),
   "",
   paste0("OUTPUTS (", length(written), " files)"),
-  # The path as written, not a trimmed tail. Under split fig_base/tab_base a
-  # figure and a table share their last two components, so a tail cannot say
-  # which tree a file landed in.
+  # The whole repo-relative path, not a trimmed tail. Under split
+  # fig_base/tab_base a figure and a table share their last two components, so
+  # a tail cannot say which tree a file landed in.
   vapply(sort(written), function(f)
-    paste0("  ", .sha256(f), "  ", f),
+    paste0("  ", .sha256(f), "  ", .repo_rel(f)),
     character(1), USE.NAMES = FALSE),
   "============================================================"
 ), manifest_path)
@@ -391,11 +394,9 @@ writeLines(c(
 message("\n", strrep("=", 76))
 message("SHARED-AXES FIGURES COMPLETE — ", length(analyses), " analyses")
 message(strrep("=", 76))
-message("Figures  : ", normalizePath(
-  if (is.null(meta$fig_base)) meta$output_base else meta$fig_base,
-  mustWork = FALSE))
-message("Tables   : ", normalizePath(
-  if (is.null(meta$tab_base)) meta$output_base else meta$tab_base,
-  mustWork = FALSE))
-message("Manifest : ", normalizePath(manifest_path, mustWork = FALSE))
+message("Figures  : ", .repo_rel(
+  if (is.null(meta$fig_base)) meta$output_base else meta$fig_base))
+message("Tables   : ", .repo_rel(
+  if (is.null(meta$tab_base)) meta$output_base else meta$tab_base))
+message("Manifest : ", .repo_rel(manifest_path))
 message(strrep("=", 76))

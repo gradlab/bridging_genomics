@@ -2,15 +2,15 @@
 FIGURE RUN — PROVENANCE
 ============================================================
 analysis tag   : sens_prop_hi
-written        : 2026-12-22 21:35:47 EST
-working dir    : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/code/scripts
+written        : 2026-12-23 13:16:36 EST
+working dir    : code/scripts
 
 CODE
-  driver   : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/code/scripts/run_figures.R
-    sha256 : 8e7bb97e3e427a460a3e92194f3ea74d51f06ac4bf75572af8029a4555e4d44f
-  helpers  : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/code/scripts/figure_plot_helpers.R
+  driver   : code/scripts/run_figures.R
+    sha256 : 08c9f1671c6c8783cac2b0d2cd3afe2538cfa932f3c3f7b65ec9b06e757954f3
+  helpers  : code/scripts/figure_plot_helpers.R
     sha256 : a9b53acabb27c49b89b0d56968977146f33d2f4b1e6a88ef7b6df540b205fca0
-  config   : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/code/scripts/configs/sens_prop_hi.R
+  config   : code/scripts/configs/sens_prop_hi.R
     sha256 : 3e0d4d4b189bb88292533a6825e09f58dfa88a79f63bd8a439cfc28ab6924beb
 
 CONFIGURATION (as resolved, including defaults)
@@ -19,15 +19,15 @@ CONFIGURATION (as resolved, including defaults)
   parse_label     : FALSE
   x_lab           : "MSMW proportion high activity"
   expected_levels : 0.075, 0.15, 0.3
-  figures dir     : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/figures/sens_prop_hi
-  tables dir      : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/output/tables/sens_prop_hi
+  figures dir     : figures/sens_prop_hi
+  tables dir      : output/tables/sens_prop_hi
   held fixed      : (none declared)
 
 INPUTS
-  /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/output/sens_prop_hi/MASTER_phylogenetic_bridging.csv
+  output/sens_prop_hi/MASTER_phylogenetic_bridging.csv
     bytes  : 168704
     sha256 : 6a3dffe154cc555b02531e6651bcbf1a9ccfc33dd3adf982dc65d5cf23e33cd0
-  /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/output/sens_prop_hi/MASTER_ground_truth_bridging.csv
+  output/sens_prop_hi/MASTER_ground_truth_bridging.csv
     bytes  : 22868
     sha256 : 6b88747c0e92e8b631876afc9ad513d7318fb43d871ad3664e6ff35318347432
 
@@ -50,7 +50,7 @@ ENVIRONMENT
   broom 1.0.10
   cowplot 1.2.0
 
-OUTPUTS (38 files)
+OUTPUTS (39 files)
   51da22438737e5039e23526c9665cacc667a62ede2afa83e170af5342468de9c  sens_prop_hi__fig3_allseq_3panel.png
   406099c4bdb3d3d1d381ba694fba98e18bf3ec11515011d7b7f20d22b77454b4  sens_prop_hi__fig3_allseq_3panel.rds
   0d6605eebe350d9746e344f8251a1a98ad59f956209155889f0265e5c37e2885  sens_prop_hi__fig3_allseq_3panel.tiff
@@ -89,4 +89,5 @@ OUTPUTS (38 files)
   dca9074f77d42c99fcc49426079cdd47e555de12b058800d5d5d551be336f66d  sens_prop_hi__fig5_regression_results_both_directions.csv
   de3d209ff6d2ce592acb6346c9ada2c98cbfdfdfac4729c96dfc0473c4fb0ab6  sens_prop_hi__fig5_regression_results_gt_xaxis.csv
   1e276180eff78caf6e007a511d1ffbcb1b0e21b6bf65e20ba6ffad131cbb38f8  sens_prop_hi__fig5_regression_results_gt_yaxis.csv
+  9e9108684ab99ed1f6b0721955db2d185f990b1c04a85cce15b15cf1dc08b03d  sens_prop_hi__RUN_INFO.txt
 ============================================================

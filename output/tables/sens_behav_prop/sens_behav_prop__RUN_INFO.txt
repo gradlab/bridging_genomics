@@ -2,15 +2,15 @@
 FIGURE RUN — PROVENANCE
 ============================================================
 analysis tag   : sens_behav_prop
-written        : 2026-12-22 21:36:21 EST
-working dir    : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/code/scripts
+written        : 2026-12-23 13:16:48 EST
+working dir    : code/scripts
 
 CODE
-  driver   : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/code/scripts/run_figures.R
-    sha256 : 8e7bb97e3e427a460a3e92194f3ea74d51f06ac4bf75572af8029a4555e4d44f
-  helpers  : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/code/scripts/figure_plot_helpers.R
+  driver   : code/scripts/run_figures.R
+    sha256 : 08c9f1671c6c8783cac2b0d2cd3afe2538cfa932f3c3f7b65ec9b06e757954f3
+  helpers  : code/scripts/figure_plot_helpers.R
     sha256 : a9b53acabb27c49b89b0d56968977146f33d2f4b1e6a88ef7b6df540b205fca0
-  config   : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/code/scripts/configs/sens_behav_prop.R
+  config   : code/scripts/configs/sens_behav_prop.R
     sha256 : 2a874bbea73d5b625ce005c5cc369db2a56ff893343aa61f24e253a691d85624
 
 CONFIGURATION (as resolved, including defaults)
@@ -19,15 +19,15 @@ CONFIGURATION (as resolved, including defaults)
   parse_label     : FALSE
   x_lab           : "Proportion of the population classified MSMW"
   expected_levels : 0.01, 0.02, 0.04
-  figures dir     : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/figures/sens_behav_prop
-  tables dir      : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/output/tables/sens_behav_prop
+  figures dir     : figures/sens_behav_prop
+  tables dir      : output/tables/sens_behav_prop
   held fixed      : p_MSMW_W = 0.5, MSMW_prop_hi = 0.15
 
 INPUTS
-  /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/output/sens_behav_prop/MASTER_phylogenetic_bridging.csv
+  output/sens_behav_prop/MASTER_phylogenetic_bridging.csv
     bytes  : 168758
     sha256 : a6b338617b4220e67f98aeaa3618febbe81b9eb757e7f1df864ef313cc6e0e15
-  /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/output/sens_behav_prop/MASTER_ground_truth_bridging.csv
+  output/sens_behav_prop/MASTER_ground_truth_bridging.csv
     bytes  : 22882
     sha256 : faefa11ce5583215072de739414484a597deb3a770406c9f1ddd65b28000bef7
 
@@ -50,7 +50,7 @@ ENVIRONMENT
   broom 1.0.10
   cowplot 1.2.0
 
-OUTPUTS (38 files)
+OUTPUTS (39 files)
   16476435fce1ab8bf61b76cb5188c9e45b7c5e9b5fd85ab8f9eac6514815bce2  sens_behav_prop__fig3_allseq_3panel.png
   228bfb52cde99665d86f11c6cc5b2e23d598346931a9f95968c0d47f01ea2172  sens_behav_prop__fig3_allseq_3panel.rds
   528ec0a766ffd17150353ebd0b5da8b3b3a154adbe46a9c857d4a9b6ddf947bb  sens_behav_prop__fig3_allseq_3panel.tiff
@@ -89,4 +89,5 @@ OUTPUTS (38 files)
   9e652496bee0102e01cc1537ebb68d553d8805c04e35eb37db037f5a99e45774  sens_behav_prop__fig5_regression_results_both_directions.csv
   ca4f06052480375d6d6fecdd70a97e131404bd3e2370c3602df92f4f53e2f730  sens_behav_prop__fig5_regression_results_gt_xaxis.csv
   f4c09b8d4405615bf71a0a34613d6248cc425cefb598ae3d3a133a128eed0407  sens_behav_prop__fig5_regression_results_gt_yaxis.csv
+  66d00187e1b17b2268a7823ce39cd5bbc74da8744b01915ca9fd8a2128d60ce1  sens_behav_prop__RUN_INFO.txt
 ============================================================

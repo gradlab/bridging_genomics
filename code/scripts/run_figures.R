@@ -110,13 +110,15 @@ out <- init_outputs(cfg$tag,
                     tab_dir  = cfg$tab_dir,
                     info_dir = cfg$info_dir)
 
-message("\n paths in use:")
-message("   working dir : ", getwd())
-message("   config      : ", normalizePath(CONFIG_PATH, mustWork = FALSE))
-message("   helpers     : ", normalizePath(HELPERS_PATH, mustWork = FALSE))
-message("   inputs      : ", normalizePath(cfg$input_dir, mustWork = FALSE))
-message("   figures     : ", normalizePath(out$fig, mustWork = FALSE))
-message("   tables      : ", normalizePath(out$tab, mustWork = FALSE))
+# Repo-relative, like the manifest: console output gets pasted into notes and
+# issues, so it should not carry a home directory either.
+message("\n paths in use (relative to the repository root):")
+message("   working dir : ", .repo_rel(getwd()))
+message("   config      : ", .repo_rel(CONFIG_PATH))
+message("   helpers     : ", .repo_rel(HELPERS_PATH))
+message("   inputs      : ", .repo_rel(cfg$input_dir))
+message("   figures     : ", .repo_rel(out$fig))
+message("   tables      : ", .repo_rel(out$tab))
 
 
 message("\n Simulations per ", GROUP_COL, " level:")
@@ -320,18 +322,21 @@ writeLines(c(
   "============================================================",
   paste0("analysis tag   : ", cfg$tag),
   paste0("written        : ", format(Sys.time(), "%Y-%m-%d %H:%M:%S %Z")),
-  paste0("working dir    : ", getwd()),
+  # Every path below is written relative to the repository root by .repo_rel().
+  # This file is committed, so an absolute path here would publish the home
+  # directory of whoever ran it. See .repo_rel() in figure_config.R.
+  paste0("working dir    : ", .repo_rel(getwd())),
   "",
   "CODE",
   # .script_dir() returns NA (not NULL) when the script was source()d rather
   # than run with Rscript, so this is an is.na() check, not `%||%`.
   paste0("  driver   : ", if (is.na(DRIVER_PATH)) "unknown (source()d, not Rscript)"
-                          else normalizePath(DRIVER_PATH, mustWork = FALSE)),
+                          else .repo_rel(DRIVER_PATH)),
   paste0("    sha256 : ", if (is.na(DRIVER_PATH)) "UNAVAILABLE"
                           else .sha256(DRIVER_PATH)),
-  paste0("  helpers  : ", normalizePath(HELPERS_PATH, mustWork = FALSE)),
+  paste0("  helpers  : ", .repo_rel(HELPERS_PATH)),
   paste0("    sha256 : ", .sha256(HELPERS_PATH)),
-  paste0("  config   : ", normalizePath(CONFIG_PATH, mustWork = FALSE)),
+  paste0("  config   : ", .repo_rel(CONFIG_PATH)),
   paste0("    sha256 : ", .sha256(CONFIG_PATH)),
   "",
   "CONFIGURATION (as resolved, including defaults)",
@@ -340,8 +345,8 @@ writeLines(c(
   paste0("  parse_label     : ", cfg$parse_label),
   paste0("  x_lab           : ", paste(deparse(cfg$x_lab), collapse = " ")),
   paste0("  expected_levels : ", paste(sort(cfg$expected_levels), collapse = ", ")),
-  paste0("  figures dir     : ", normalizePath(out$fig, mustWork = FALSE)),
-  paste0("  tables dir      : ", normalizePath(out$tab, mustWork = FALSE)),
+  paste0("  figures dir     : ", .repo_rel(out$fig)),
+  paste0("  tables dir      : ", .repo_rel(out$tab)),
   if (!is.null(cfg$fixed_params))
     paste0("  held fixed      : ",
            paste(names(cfg$fixed_params), cfg$fixed_params,
@@ -350,7 +355,7 @@ writeLines(c(
   "",
   "INPUTS",
   unlist(lapply(c(PHYLO_CSV, GT_CSV), function(f) c(
-    paste0("  ", normalizePath(f, mustWork = FALSE)),
+    paste0("  ", .repo_rel(f)),
     paste0("    bytes  : ", file.info(f)$size),
     paste0("    sha256 : ", .sha256(f))))),
   "",
@@ -405,7 +410,7 @@ print(all_regressions %>%
         mutate(across(where(is.numeric), ~round(.x, 5))) %>%
         as.data.frame())
 
-message("\nFigures  : ", normalizePath(out$fig, mustWork = FALSE))
-message("Tables   : ", normalizePath(out$tab, mustWork = FALSE))
-message("Manifest : ", normalizePath(manifest_path, mustWork = FALSE))
+message("\nFigures  : ", .repo_rel(out$fig))
+message("Tables   : ", .repo_rel(out$tab))
+message("Manifest : ", .repo_rel(manifest_path))
 message(strrep("=", 76))

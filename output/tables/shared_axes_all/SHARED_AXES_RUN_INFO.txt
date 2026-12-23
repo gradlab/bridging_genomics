@@ -1,44 +1,44 @@
 ============================================================
 SHARED-AXES FIGURE RUN — PROVENANCE
 ============================================================
-written      : 2026-12-22 21:49:13 EST
-working dir  : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/code/scripts
+written      : 2026-12-23 13:16:54 EST
+working dir  : code/scripts
 
 CODE
-  driver   : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/code/scripts/run_figures_shared.R
-    sha256 : a84b3057e37c8420a94d64cca79116587a1e4f9bfc95eee8ae944562dbab3379
-  config lib: /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/code/scripts/figure_config.R
-    sha256 : fc8bf908e1acf29d2a0bbe4befb56f809c3b98e4c0cd5590f8b69225a7fefd50
-  helpers  : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/code/scripts/figure_plot_helpers.R
+  driver   : code/scripts/run_figures_shared.R
+    sha256 : 6ddce5742ffe913c4dccddcb87ca9cde44347994252a53d4892883413573131b
+  config lib: code/scripts/figure_config.R
+    sha256 : b9ad1baf95bc2837f72fb071945b0e37581629969b9a4f9bd2eaef5a115b4a04
+  helpers  : code/scripts/figure_plot_helpers.R
     sha256 : a9b53acabb27c49b89b0d56968977146f33d2f4b1e6a88ef7b6df540b205fca0
-  meta cfg : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/code/scripts/configs/meta_all_analyses.R
+  meta cfg : code/scripts/configs/meta_all_analyses.R
     sha256 : 06fc84397f9de81b97c1b4f370ebe32cd8dc199e4595206ebc4c8d7114e54b40
 
 ANALYSES
   main_rho
-    config : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/code/scripts/configs/main_rho.R
+    config : code/scripts/configs/main_rho.R
       sha256 : 31d4665b5b8f109f72d4ec8a4b97005878ab277ce10b86520a97f72013567af9
-    phylo  : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/output/main_analysis_rho/MASTER_phylogenetic_bridging_30_results.csv
+    phylo  : output/main_analysis_rho/MASTER_phylogenetic_bridging_30_results.csv
       sha256 : 571a25231dc007691d3eca6be2aa56f90cbaa397d7334a9149eca13b4a5015d0
-    gt     : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/output/main_analysis_rho/MASTER_ground_truth_bridging_results.csv
+    gt     : output/main_analysis_rho/MASTER_ground_truth_bridging_results.csv
       sha256 : 3a7b96e2fe5d22330b0a895cfda2cbd9649447d853edb96708968186af9d6a78
     levels : 0.05, 0.25, 0.5, 0.75, 0.95
     rows   : 350
   sens_prop_hi
-    config : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/code/scripts/configs/sens_prop_hi.R
+    config : code/scripts/configs/sens_prop_hi.R
       sha256 : 3e0d4d4b189bb88292533a6825e09f58dfa88a79f63bd8a439cfc28ab6924beb
-    phylo  : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/output/sens_prop_hi/MASTER_phylogenetic_bridging.csv
+    phylo  : output/sens_prop_hi/MASTER_phylogenetic_bridging.csv
       sha256 : 6a3dffe154cc555b02531e6651bcbf1a9ccfc33dd3adf982dc65d5cf23e33cd0
-    gt     : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/output/sens_prop_hi/MASTER_ground_truth_bridging.csv
+    gt     : output/sens_prop_hi/MASTER_ground_truth_bridging.csv
       sha256 : 6b88747c0e92e8b631876afc9ad513d7318fb43d871ad3664e6ff35318347432
     levels : 0.075, 0.15, 0.3
     rows   : 210
   sens_behav_prop
-    config : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/code/scripts/configs/sens_behav_prop.R
+    config : code/scripts/configs/sens_behav_prop.R
       sha256 : 2a874bbea73d5b625ce005c5cc369db2a56ff893343aa61f24e253a691d85624
-    phylo  : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/output/sens_behav_prop/MASTER_phylogenetic_bridging.csv
+    phylo  : output/sens_behav_prop/MASTER_phylogenetic_bridging.csv
       sha256 : a6b338617b4220e67f98aeaa3618febbe81b9eb757e7f1df864ef313cc6e0e15
-    gt     : /Users/madeleinekline/Library/CloudStorage/OneDrive-HarvardUniversity/_Former_Dropbox/PHS PhD/GradLab/Bridging_genomics/bridging_genomics_repo/bridging_genomics/output/sens_behav_prop/MASTER_ground_truth_bridging.csv
+    gt     : output/sens_behav_prop/MASTER_ground_truth_bridging.csv
       sha256 : faefa11ce5583215072de739414484a597deb3a770406c9f1ddd65b28000bef7
     levels : 0.01, 0.02, 0.04
     rows   : 210
@@ -54,28 +54,28 @@ SHARED LIMITS
   fig4  (all facets)       [0, 0.0133023]
 
 OUTPUTS (24 files)
-  8f4deaefc2503371afd69da1da626af486edb09e576cc24ad3d7a1ea87583e33  ../../figures/shared_axes_all/main_rho/main_rho__fig3_allseq_3panel_sharedaxes.png
-  693ae1a7488783fcfa01f2f1bedce4abaa97fdc4eda73c7e124ff17a4c32a2a3  ../../figures/shared_axes_all/main_rho/main_rho__fig3_allseq_3panel_sharedaxes.tiff
-  2c7db340fe0eab78579ca6123c53d004e17aefead6da61a2c93f7dabc6146d4c  ../../figures/shared_axes_all/main_rho/main_rho__fig3A_bridging_metric_sharedaxes.png
-  e445836ab3943b372029bae79dd4c82d98f793e8732375c54719fa679366ecee  ../../figures/shared_axes_all/main_rho/main_rho__fig3A_bridging_metric_sharedaxes.tiff
-  43115fd1278e706c83ef83e1684fe0a4b6d87e88f84a12c28cbe42747746463f  ../../figures/shared_axes_all/main_rho/main_rho__fig4_complete_pops_sharedaxes.png
-  afde774f054d37e0eccdaa8c95a493f8709bb210a44d37637e253ada0577d4e7  ../../figures/shared_axes_all/main_rho/main_rho__fig4_complete_pops_sharedaxes.tiff
-  93078732c6c1496ad252ef2ce10f13081088e0d4f98002cf5a6ca9423a966fd7  ../../figures/shared_axes_all/sens_behav_prop/sens_behav_prop__fig3_allseq_3panel_sharedaxes.png
-  dec7de3f84a0da477cf4c590a20b0f88eca65872a2e6ff49af202811c918ae7b  ../../figures/shared_axes_all/sens_behav_prop/sens_behav_prop__fig3_allseq_3panel_sharedaxes.tiff
-  c15e42516b85b95407a3d7926f8a901842cdf40f3b26dd1a6b5c239afa47d03e  ../../figures/shared_axes_all/sens_behav_prop/sens_behav_prop__fig3A_bridging_metric_sharedaxes.png
-  da525f54bb8d0cb1d567195ad3dd6492784b090f648a8203375a9616f97d8a4d  ../../figures/shared_axes_all/sens_behav_prop/sens_behav_prop__fig3A_bridging_metric_sharedaxes.tiff
-  29338d325e2b5c9a74512ffd040f5f68e313ad0adf4c196eadea090c2cb92c35  ../../figures/shared_axes_all/sens_behav_prop/sens_behav_prop__fig4_complete_pops_sharedaxes.png
-  db218bcfe54b782730290d8d68e636416e866353bdead663f3a4d05ecef70a31  ../../figures/shared_axes_all/sens_behav_prop/sens_behav_prop__fig4_complete_pops_sharedaxes.tiff
-  024f0357d8ecadf876e6d8741a8f3e63f671ab72cdac9921d35fc40b303dc106  ../../figures/shared_axes_all/sens_prop_hi/sens_prop_hi__fig3_allseq_3panel_sharedaxes.png
-  93879cf8915da72f23684fedae0cbff6f60b26e0c9557d61586412a4a66f4005  ../../figures/shared_axes_all/sens_prop_hi/sens_prop_hi__fig3_allseq_3panel_sharedaxes.tiff
-  22d8312f90736975d8fb0c8a8f51465155dbe9e1a6d22881a419dfd3f10c51f3  ../../figures/shared_axes_all/sens_prop_hi/sens_prop_hi__fig3A_bridging_metric_sharedaxes.png
-  c4ff7a7d41026d399c62dcff13114bcb909b4094601a433f46fefbe105eb0f8b  ../../figures/shared_axes_all/sens_prop_hi/sens_prop_hi__fig3A_bridging_metric_sharedaxes.tiff
-  d64543a22ba5301b105953465325a9c4cd86b52449e08364148697f5b369fdeb  ../../figures/shared_axes_all/sens_prop_hi/sens_prop_hi__fig4_complete_pops_sharedaxes.png
-  c2170a69faa71985ba62f74d298d8c1e270c66e03b07db7aac2d487f9092057e  ../../figures/shared_axes_all/sens_prop_hi/sens_prop_hi__fig4_complete_pops_sharedaxes.tiff
-  f35810117b2670dd7cf6d80317ca35fbc1187d4e56ac04a734828daef9d352eb  ../../output/tables/shared_axes_all/main_rho/main_rho__fig3A_bridging_metric_sharedaxes_plot_data.csv
-  f5169e1d77d756438dac8d9e5596ba718c9f77cf8cc37b627dd6735cb6b5f096  ../../output/tables/shared_axes_all/main_rho/main_rho__fig4_complete_pops_sharedaxes_plot_data.csv
-  c1aa32f4d022cda89780fe5f65b5fe89767e87bd3c55381324aaf18b76c14544  ../../output/tables/shared_axes_all/sens_behav_prop/sens_behav_prop__fig3A_bridging_metric_sharedaxes_plot_data.csv
-  d87de552c1242ad604b903e0fbe08ef2dec922b8c8c9cf3dab9a6635c5f7b80f  ../../output/tables/shared_axes_all/sens_behav_prop/sens_behav_prop__fig4_complete_pops_sharedaxes_plot_data.csv
-  20ad46c70ea61bb4aa5948f93b1cc362cba2b28de73036fa5956e8059283fb47  ../../output/tables/shared_axes_all/sens_prop_hi/sens_prop_hi__fig3A_bridging_metric_sharedaxes_plot_data.csv
-  ac93729f3b6183d140b6700ab359d9eea1516fed6f127d586db86fb86333df65  ../../output/tables/shared_axes_all/sens_prop_hi/sens_prop_hi__fig4_complete_pops_sharedaxes_plot_data.csv
+  8f4deaefc2503371afd69da1da626af486edb09e576cc24ad3d7a1ea87583e33  figures/shared_axes_all/main_rho/main_rho__fig3_allseq_3panel_sharedaxes.png
+  693ae1a7488783fcfa01f2f1bedce4abaa97fdc4eda73c7e124ff17a4c32a2a3  figures/shared_axes_all/main_rho/main_rho__fig3_allseq_3panel_sharedaxes.tiff
+  2c7db340fe0eab78579ca6123c53d004e17aefead6da61a2c93f7dabc6146d4c  figures/shared_axes_all/main_rho/main_rho__fig3A_bridging_metric_sharedaxes.png
+  e445836ab3943b372029bae79dd4c82d98f793e8732375c54719fa679366ecee  figures/shared_axes_all/main_rho/main_rho__fig3A_bridging_metric_sharedaxes.tiff
+  43115fd1278e706c83ef83e1684fe0a4b6d87e88f84a12c28cbe42747746463f  figures/shared_axes_all/main_rho/main_rho__fig4_complete_pops_sharedaxes.png
+  afde774f054d37e0eccdaa8c95a493f8709bb210a44d37637e253ada0577d4e7  figures/shared_axes_all/main_rho/main_rho__fig4_complete_pops_sharedaxes.tiff
+  93078732c6c1496ad252ef2ce10f13081088e0d4f98002cf5a6ca9423a966fd7  figures/shared_axes_all/sens_behav_prop/sens_behav_prop__fig3_allseq_3panel_sharedaxes.png
+  dec7de3f84a0da477cf4c590a20b0f88eca65872a2e6ff49af202811c918ae7b  figures/shared_axes_all/sens_behav_prop/sens_behav_prop__fig3_allseq_3panel_sharedaxes.tiff
+  c15e42516b85b95407a3d7926f8a901842cdf40f3b26dd1a6b5c239afa47d03e  figures/shared_axes_all/sens_behav_prop/sens_behav_prop__fig3A_bridging_metric_sharedaxes.png
+  da525f54bb8d0cb1d567195ad3dd6492784b090f648a8203375a9616f97d8a4d  figures/shared_axes_all/sens_behav_prop/sens_behav_prop__fig3A_bridging_metric_sharedaxes.tiff
+  29338d325e2b5c9a74512ffd040f5f68e313ad0adf4c196eadea090c2cb92c35  figures/shared_axes_all/sens_behav_prop/sens_behav_prop__fig4_complete_pops_sharedaxes.png
+  db218bcfe54b782730290d8d68e636416e866353bdead663f3a4d05ecef70a31  figures/shared_axes_all/sens_behav_prop/sens_behav_prop__fig4_complete_pops_sharedaxes.tiff
+  024f0357d8ecadf876e6d8741a8f3e63f671ab72cdac9921d35fc40b303dc106  figures/shared_axes_all/sens_prop_hi/sens_prop_hi__fig3_allseq_3panel_sharedaxes.png
+  93879cf8915da72f23684fedae0cbff6f60b26e0c9557d61586412a4a66f4005  figures/shared_axes_all/sens_prop_hi/sens_prop_hi__fig3_allseq_3panel_sharedaxes.tiff
+  22d8312f90736975d8fb0c8a8f51465155dbe9e1a6d22881a419dfd3f10c51f3  figures/shared_axes_all/sens_prop_hi/sens_prop_hi__fig3A_bridging_metric_sharedaxes.png
+  c4ff7a7d41026d399c62dcff13114bcb909b4094601a433f46fefbe105eb0f8b  figures/shared_axes_all/sens_prop_hi/sens_prop_hi__fig3A_bridging_metric_sharedaxes.tiff
+  d64543a22ba5301b105953465325a9c4cd86b52449e08364148697f5b369fdeb  figures/shared_axes_all/sens_prop_hi/sens_prop_hi__fig4_complete_pops_sharedaxes.png
+  c2170a69faa71985ba62f74d298d8c1e270c66e03b07db7aac2d487f9092057e  figures/shared_axes_all/sens_prop_hi/sens_prop_hi__fig4_complete_pops_sharedaxes.tiff
+  f35810117b2670dd7cf6d80317ca35fbc1187d4e56ac04a734828daef9d352eb  output/tables/shared_axes_all/main_rho/main_rho__fig3A_bridging_metric_sharedaxes_plot_data.csv
+  f5169e1d77d756438dac8d9e5596ba718c9f77cf8cc37b627dd6735cb6b5f096  output/tables/shared_axes_all/main_rho/main_rho__fig4_complete_pops_sharedaxes_plot_data.csv
+  c1aa32f4d022cda89780fe5f65b5fe89767e87bd3c55381324aaf18b76c14544  output/tables/shared_axes_all/sens_behav_prop/sens_behav_prop__fig3A_bridging_metric_sharedaxes_plot_data.csv
+  d87de552c1242ad604b903e0fbe08ef2dec922b8c8c9cf3dab9a6635c5f7b80f  output/tables/shared_axes_all/sens_behav_prop/sens_behav_prop__fig4_complete_pops_sharedaxes_plot_data.csv
+  20ad46c70ea61bb4aa5948f93b1cc362cba2b28de73036fa5956e8059283fb47  output/tables/shared_axes_all/sens_prop_hi/sens_prop_hi__fig3A_bridging_metric_sharedaxes_plot_data.csv
+  ac93729f3b6183d140b6700ab359d9eea1516fed6f127d586db86fb86333df65  output/tables/shared_axes_all/sens_prop_hi/sens_prop_hi__fig4_complete_pops_sharedaxes_plot_data.csv
 ============================================================

@@ -52,6 +52,34 @@
   dirname(normalizePath(p, mustWork = FALSE))
 }
 
+#' The repository root, as an absolute path.
+#'
+#' Scripts here run from their own directory, code/scripts/, so the root is two
+#' levels up. Taken from the running script where R reports it, and from the
+#' working directory otherwise.
+.repo_root <- function() {
+  s <- .script_dir()
+  base <- if (is.na(s)) getwd() else s
+  normalizePath(file.path(base, "..", ".."), mustWork = FALSE)
+}
+
+#' A path as a manifest should record it: relative to the repository root.
+#'
+#' Manifests are committed and public. An absolute path would publish the home
+#' directory of whoever ran the script while telling a reader nothing they can
+#' use, since it names a location that exists only on that machine. A
+#' repo-relative path means the same thing in every clone. A path outside the
+#' repo is named but deliberately not located.
+.repo_rel <- function(p) {
+  if (length(p) != 1L || is.na(p) || !nzchar(p)) return(as.character(p))
+  abs  <- normalizePath(p, mustWork = FALSE)
+  root <- .repo_root()
+  if (identical(abs, root)) return(".")
+  prefix <- paste0(root, .Platform$file.sep)
+  if (startsWith(abs, prefix)) substring(abs, nchar(prefix) + 1L)
+  else paste0("<outside repo>/", basename(abs))
+}
+
 #' Find a file in the working directory, else beside the running script.
 .find_beside_script <- function(name) {
   candidates <- c(name,
