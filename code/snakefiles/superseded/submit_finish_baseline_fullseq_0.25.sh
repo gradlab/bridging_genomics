@@ -13,7 +13,7 @@ echo "Starting phylo finish pipeline at $(date)"
 echo "Job ID: $SLURM_JOB_ID"
 
 # Unlock
-snakemake -s phylo_finish_baseilne_0.25.smk --unlock
+snakemake -s phylo_finish_baseline_0.25.smk --unlock
 
 # Run with detailed logging
 snakemake -s phylo_finish_baseline_0.25.smk --executor slurm --default-resources slurm_account=grad_lab --retries 3 --restart-times 2 --jobs 25 --latency-wait 300 --rerun-incomplete --printshellcmds --verbose --keep-going

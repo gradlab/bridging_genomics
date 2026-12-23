@@ -4,11 +4,21 @@
 # ============================================================================
 
 # CONFIGURATION - CUSTOMIZE FOR EACH DIRECTORY
-SIM_DIR = "../../output/baseline_sim_phylotest_new_bridge_test"  # CHANGE THIS FOR EACH SNAKEFILE
+SIM_DIR = "../../output/baseline_params_0.95_rep_387"  # CHANGE THIS FOR EACH SNAKEFILE
 PIPELINE_SEED = 42
 
 # Software paths
-LSD2_PATH = "/n/holylfs05/LABS/grad_lab/Users/mkline/bridging_sims/software/lsd2/src/lsd2"
+# ----------------------------------------------------------------------------
+# Cluster locations. This pipeline ran on Harvard FASRC. The paths are built
+# from $USER so that another account on the same filesystems runs them
+# unchanged, and so that no username is published with the code. Export the
+# variables below to point somewhere else.
+import os
+_USER = os.environ.get("USER", "")
+_SOFTWARE = os.environ.get("BRIDGING_SOFTWARE",
+    f"/n/holylfs05/LABS/grad_lab/Users/{_USER}/bridging_sims/software")
+# ----------------------------------------------------------------------------
+LSD2_PATH = f"{_SOFTWARE}/lsd2/src/lsd2"
 
 # Resource scaling and partition functions
 def get_compute_partition(wildcards, attempt):

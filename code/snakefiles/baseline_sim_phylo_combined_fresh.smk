@@ -22,8 +22,18 @@ N_REPLICATES = 10
 HIGH_ACTIVITY_SUBSAMPLE = 0.25
 
 # Software paths
-SEQGEN_PATH = "/n/holylfs05/LABS/grad_lab/Users/mkline/bridging_sims/software/Seq-Gen/source/seq-gen"
-LSD2_PATH = "/n/holylfs05/LABS/grad_lab/Users/mkline/bridging_sims/software/lsd2/src/lsd2"
+# ----------------------------------------------------------------------------
+# Cluster locations. This pipeline ran on Harvard FASRC. The paths are built
+# from $USER so that another account on the same filesystems runs them
+# unchanged, and so that no username is published with the code. Export the
+# variables below to point somewhere else.
+import os
+_USER = os.environ.get("USER", "")
+_SOFTWARE = os.environ.get("BRIDGING_SOFTWARE",
+    f"/n/holylfs05/LABS/grad_lab/Users/{_USER}/bridging_sims/software")
+# ----------------------------------------------------------------------------
+SEQGEN_PATH = f"{_SOFTWARE}/Seq-Gen/source/seq-gen"
+LSD2_PATH = f"{_SOFTWARE}/lsd2/src/lsd2"
 
 # Resource limits
 MAX_MEM_MB = 64000

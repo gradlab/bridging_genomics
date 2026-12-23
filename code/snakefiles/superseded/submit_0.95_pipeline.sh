@@ -12,7 +12,7 @@ source ~/.bashrc
 conda activate phylo
 
 # Change to the right directory
-cd /n/netscratch/grad_lab/Lab/mkline/bridging_project/code/snakefiles
+cd "/n/netscratch/grad_lab/Lab/$USER/bridging_project/code/snakefiles"
 
 # Run the pipeline
 snakemake -s basic_sim_run_0.95.smk \

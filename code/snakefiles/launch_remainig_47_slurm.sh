@@ -9,7 +9,7 @@
 
 source ~/.bashrc
 conda activate phylo
-cd /n/netscratch/grad_lab/Lab/mkline/bridging_project/code/snakefiles
+cd "/n/netscratch/grad_lab/Lab/$USER/bridging_project/code/snakefiles"
 
 echo "🚀 Launching remaining 47 simulations (PROVEN WORKING APPROACH) at $(date)"
 
@@ -50,7 +50,7 @@ for sim_id in "${REMAINING_SIMS[@]}"; do
 
 source ~/.bashrc
 conda activate phylo
-cd /n/netscratch/grad_lab/Lab/mkline/bridging_project/code/snakefiles
+cd "/n/netscratch/grad_lab/Lab/$USER/bridging_project/code/snakefiles"
 
 echo "🚀 Starting pipeline for $sim_id at \$(date)"
 
@@ -103,4 +103,4 @@ echo "   TOTAL ACTIVE PIPELINES: $((SUBMITTED + 3))"
 
 echo ""
 echo "🎉 LAUNCH COMPLETED at $(date)"
-echo "📊 Monitor with: watch 'squeue -u mkline | wc -l'"
+echo "📊 Monitor with: watch 'squeue -u $USER | wc -l'"

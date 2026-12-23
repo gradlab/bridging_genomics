@@ -78,7 +78,21 @@ shell.prefix(
 # ----------------------------------------------------------------------------
 # PATHS — edit these
 # ----------------------------------------------------------------------------
-REVISIONS = "/n/netscratch/grad_lab/Lab/mkline/bridging_project/revisions"
+# ----------------------------------------------------------------------------
+# Cluster locations. This pipeline ran on Harvard FASRC. The paths are built
+# from $USER so that another account on the same filesystems runs them
+# unchanged, and so that no username is published with the code. Export the
+# variables below to point somewhere else.
+import os
+_USER = os.environ.get("USER", "")
+_SOFTWARE = os.environ.get("BRIDGING_SOFTWARE",
+    f"/n/holylfs05/LABS/grad_lab/Users/{_USER}/bridging_sims/software")
+_PROJECT = os.environ.get("BRIDGING_PROJECT",
+    f"/n/netscratch/grad_lab/Lab/{_USER}/bridging_project")
+_REPO = os.environ.get("BRIDGING_REPO",
+    f"/n/lab_storage/grad_lab/Users/{_USER}/bridging_project")
+# ----------------------------------------------------------------------------
+REVISIONS = f"{_PROJECT}/revisions"
 
 # ---------------------------------------------------------------------------
 # WHICH SWEEP
@@ -109,11 +123,11 @@ SELECTION    = config.get("selection",  f"{SWEEP_ROOT}/selection_summary.csv")
 # half-finished or stale output in the real tree.
 OUT = config.get("outdir", f"{SWEEP_ROOT}/phylo_output")
 
-REPO_SCRIPTS = "/n/lab_storage/grad_lab/Users/mkline/bridging_project/code/scripts"
+REPO_SCRIPTS = f"{_REPO}/code/scripts"
 NEW_SCRIPTS  = f"{REVISIONS}/code"                 # sensitivity_* scripts
 
-SEQGEN = "/n/holylfs05/LABS/grad_lab/Users/mkline/bridging_sims/software/Seq-Gen/source/seq-gen"
-LSD2   = "/n/holylfs05/LABS/grad_lab/Users/mkline/bridging_sims/software/lsd2/src/lsd2"
+SEQGEN = f"{_SOFTWARE}/Seq-Gen/source/seq-gen"
+LSD2   = f"{_SOFTWARE}/lsd2/src/lsd2"
 
 PIPELINE_SEED = 42
 # GROUP_COL is set from config above, with "prop_hi" as its default. It used to

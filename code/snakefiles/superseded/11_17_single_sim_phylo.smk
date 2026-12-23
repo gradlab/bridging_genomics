@@ -13,8 +13,20 @@ wildcard_constraints:
     batch_id=r"[0-9]+"
 
 # Configuration
-OUTPUT_BASE = "/n/netscratch/grad_lab/Lab/mkline/bridging_project/output/baseline_phylo_bridging_complete_50each"
-PARAM_DIR = "/n/netscratch/grad_lab/Lab/mkline/bridging_project/code/parameters/11_13_selected_baseline_params_50/params"
+# ----------------------------------------------------------------------------
+# Cluster locations. This pipeline ran on Harvard FASRC. The paths are built
+# from $USER so that another account on the same filesystems runs them
+# unchanged, and so that no username is published with the code. Export the
+# variables below to point somewhere else.
+import os
+_USER = os.environ.get("USER", "")
+_SOFTWARE = os.environ.get("BRIDGING_SOFTWARE",
+    f"/n/holylfs05/LABS/grad_lab/Users/{_USER}/bridging_sims/software")
+_PROJECT = os.environ.get("BRIDGING_PROJECT",
+    f"/n/netscratch/grad_lab/Lab/{_USER}/bridging_project")
+# ----------------------------------------------------------------------------
+OUTPUT_BASE = f"{_PROJECT}/output/baseline_phylo_bridging_complete_50each"
+PARAM_DIR = f"{_PROJECT}/code/parameters/11_13_selected_baseline_params_50/params"
 PIPELINE_SEED = 42
 
 # Phylo pipeline parameters
@@ -23,8 +35,8 @@ N_REPLICATES = 10
 HIGH_ACTIVITY_SUBSAMPLE = 0.25
 
 # Software paths
-SEQGEN_PATH = "/n/holylfs05/LABS/grad_lab/Users/mkline/bridging_sims/software/Seq-Gen/source/seq-gen"
-LSD2_PATH = "/n/holylfs05/LABS/grad_lab/Users/mkline/bridging_sims/software/lsd2/src/lsd2"
+SEQGEN_PATH = f"{_SOFTWARE}/Seq-Gen/source/seq-gen"
+LSD2_PATH = f"{_SOFTWARE}/lsd2/src/lsd2"
 
 # Resource limits
 MAX_MEM_MB = 128000

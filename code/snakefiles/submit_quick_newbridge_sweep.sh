@@ -9,7 +9,7 @@
 
 source ~/.bashrc
 conda activate phylo
-cd /n/netscratch/grad_lab/Lab/mkline/bridging_project/code/snakefiles
+cd "/n/netscratch/grad_lab/Lab/$USER/bridging_project/code/snakefiles"
 
 echo "Starting QUICK parameter sweep pipeline (100 sims per value)..."
 
