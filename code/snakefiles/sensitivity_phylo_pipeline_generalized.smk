@@ -584,7 +584,7 @@ rule run_seqgen:
 # The five FILTERED populations, each at 100% coverage.
 # (The sixth dataset, 'all' / full_sequences, comes from the next rule.)
 #
-# --n-replicates 0 disables downsampling with no change to MK's script:
+# --n-replicates 0 disables downsampling with no change to 10_26:
 #
 #   for rate in downsample_rates:
 #       for replicate in range(n_replicates):     <- range(0), never executes

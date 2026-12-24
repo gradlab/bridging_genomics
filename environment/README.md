@@ -50,20 +50,27 @@ the Snakemake interface packages, but not Snakemake. The workflows were
 driven by Snakemake 9.13.4 invoked from outside `phylo`, which then activated
 `phylo` per rule.
 
-**Seq-Gen 1.3.5** and **LSD2**. Both are invoked through absolute paths to
-binaries compiled from source in lab storage:
+**Seq-Gen 1.3.5** and **LSD2**. Neither is in the environment. Both were
+compiled from source into a software directory in lab storage and called by
+absolute path. Every snakefile that uses them builds that path the same way:
 
-```
-/n/holylfs05/LABS/grad_lab/Users/mkline/bridging_sims/software/Seq-Gen/source/seq-gen
-/n/holylfs05/LABS/grad_lab/Users/mkline/bridging_sims/software/lsd2/src/lsd2
+```python
+_SOFTWARE = os.environ.get("BRIDGING_SOFTWARE",
+    f"/n/holylfs05/LABS/grad_lab/Users/{_USER}/bridging_sims/software")
+SEQGEN_PATH = f"{_SOFTWARE}/Seq-Gen/source/seq-gen"
+LSD2_PATH = f"{_SOFTWARE}/lsd2/src/lsd2"
 ```
 
-These paths are set at the top of `sim_phylo_10each_11_17_single_sim_phylo.smk`,
-`sim_phylo_10each_baseline_sim_phylo_combined_fresh.smk` and
-`single_sim_full_runs_phylo_phylo_dual_test.smk`. Running the workflows
-elsewhere requires building both tools and editing those paths. Note that the
-conda environment also carries `lsd=2.2.3`; the hardcoded path takes
-precedence, so that package was not the one used.
+So running the workflows elsewhere means building both tools and pointing
+`BRIDGING_SOFTWARE` at the directory that holds them. The snakefiles
+themselves do not need editing.
+
+Ten snakefiles call these binaries: `baseline_sim_phylo_combined_fresh.smk`,
+`sensitivity_phylo_pipeline_generalized.smk` and
+`single_sim_phylo_existing.smk`, plus seven under `superseded/`.
+
+The conda environment also carries `lsd=2.2.3`. The explicit path wins, so
+that package is not the one the analysis used.
 
 ## Local — figures and tables
 
