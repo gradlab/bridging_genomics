@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-23T22:09:04",
+  "generated": "2026-12-23T22:19:12",
   "script": "pairwise_overlay_figure.py",
-  "script_sha256": "d7605eaaec441a3a2a6418a993e34dec23dc4484ae06ab3d4e40ac4c038ef9a8",
+  "script_sha256": "19c7a0311df1f40007ee843483be7addfc283f85e2629ae3cb5abd8a8774434c",
   "figure_style_sha256": "72338a25e76e898f0fd1ce3066aee3528ea2ef063206ba34ba55888a8045b9ab",
   "inputs": {
     "downsampling_dunn_results.csv": {
@@ -88,7 +88,7 @@
   "provenance_notes": [
     "Panel order and colors copied from 11_19_gt_vs_phylo_complete_pops.R lines 87-109.",
     "Pair canonicalization reuses the hierarchy in 11_19_downsampling_dunn_vis_ordering.R lines 24-25.",
-    "The `all` population is excluded per MK 2026-12-17; the published Supp Figure 2 drops it too, via filter(!grepl('^all', ...)).",
+    "The `all` population is excluded; the published Supp Figure 2 drops it too, via filter(!grepl('^all', ...)).",
     "Connectors pool across coverage levels; the panel itself is the 100% coverage condition. See pooled_vs_panel_disagreements."
   ],
   "environment": {
