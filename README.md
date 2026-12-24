@@ -39,6 +39,7 @@ output/
   treetime_mugration_example/   one representative TreeTime mugration run
   tables/                       analysis tables, one directory per analysis
 figures/          manuscript and supplementary figures, one directory per analysis
+                  — see figures/README.md
   schematics/     the three drawn figures — see figures/schematics/README.md
 provenance/       one manifest per analysis — see provenance/README.md
 writeup/
@@ -180,7 +181,7 @@ published orientation; `gt_yaxis` is `lm(gt ~ phylo)`.
 |---|---|
 | S1 | `11_22_gt_vs_phylo_allseq.R` |
 | S2 | `12_19_gt_vs_phylo_downsamples.R` → `05_dunn_heatmap_colored_labels` |
-| S3 | `pairwise_overlay_figure.py` |
+| S3 | `pairwise_overlay_figure.py` → `pairwise_overlay_ovals` |
 | S4 | `12_19_gt_vs_phylo_downsamples.R` → `01_downsamples_unified` |
 | S5 | not generated — drawing; `figures/schematics/pipeline_main_analysis_2026-12-19e.pdf` |
 | S6–S12 | `run_summary_figures.py`, driving `summary_figures.py`, `matching_figures.py` and the table layer; output in `figures/summary_figures/` |
@@ -193,7 +194,7 @@ published orientation; `gt_yaxis` is `lm(gt ~ phylo)`.
 | item | script |
 |---|---|
 | T1 | `main_ground_truth_plots.R` |
-| T2 | `11_19_phylo_vs_gt_master_table.R` (requires `11_19_helper_functions.R`) |
+| T2 | `11_19_phylo_vs_gt_master_table.R` (requires `11_19_helper_functions.R`); the median and IQR column from `ground_truth_iqr_table.R` |
 | T3 | `run_figures.R` with `configs/main_rho.R` |
 | T4, T12 | prose — not generated |
 | T5, T6 | `11_19_downsampling_kw_dunn_analysis.R` |

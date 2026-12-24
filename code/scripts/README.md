@@ -19,9 +19,9 @@ The simulation figures have two entry points, one for a single simulation and
 one for a set. Both read the same five tables and share the same table and
 style layers.
 
-![Plotting pipeline](schematic_plotting_pipeline.png)
-
-A vector version is in `schematic_plotting_pipeline.pdf`.
+A schematic of it is in `figures/schematics/`, as
+[SVG](../../figures/schematics/pipeline_main_analysis_2026-12-19e.svg) and
+[PDF](../../figures/schematics/pipeline_main_analysis_2026-12-19e.pdf).
 
 The schematic predates `sim_io.py`, which now sits in the shared layer:
 `run_summary_figures.py`, `matching_figures.py` and `s6_degree_table.py` take
@@ -97,8 +97,12 @@ Rscript prop_hi_ground_truth_plots.R
 Rscript behav_prop_ground_truth_plots.R
 ```
 
-`ground_truth_iqr_table.R` gives the median and IQR behind
-Supplementary Table 2.
+`ground_truth_iqr_table.R` supplies the "Median Ground Truth (IQR)" column of
+Supplementary Table 2, for all three bridging measures. The rest of that table
+comes from `11_19_phylo_vs_gt_master_table.R`. It summarizes a file the main
+run already wrote, so it changes no figure and needs no re-run of anything
+else. Unlike the scripts above it writes no manifest, and its output is not
+committed.
 
 The two sensitivity scripts call `create_bridging_plots_grouped` in
 `bridging_plot_helpers.R`, which is agnostic to which parameter was swept: the
@@ -195,8 +199,9 @@ build the sequence sets phylogenetic inference runs on.
 `10_17_infection_behavior_classification_analysis.py` and
 `10_17_single_lineage_test_script.py` are the screens a candidate simulation has
 to pass. `interpret_json_parameters.py` prints a parameter file in readable
-form. `pairwise_overlay_figure.py` draws Supplementary Figure 2's significance
-pattern on top of the rho = 0.5 panel of Figure 4.
+form. `pairwise_overlay_figure.py` produces Supplementary Figure 3, which draws
+Supplementary Figure 2's significance pattern on top of the ρ = 0.5 panel of
+Figure 4.
 
 `10_20_plotting_script.py` and `10_20_plotting_script_split.py` are the earlier
 diagnostic plotters, kept because the simulations were first looked at through

@@ -92,18 +92,29 @@ fs.FONT_STACK = ["Arial", "Helvetica", "Helvetica Neue", "Liberation Sans",
 # CONFIGURATION
 # ==========================================================================
 
-INPUT_DIR = "supp_fig2_inputs"
+# Paths are resolved from this script's own location, so it runs from
+# code/scripts/ like everything else here.
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+
+INPUT_DIR = os.path.join(ROOT, "output", "tables", "gt_vs_phylo_downsamples")
 
 DUNN_CSV = os.path.join(INPUT_DIR, "downsampling_dunn_results.csv")
 KW_CSV = os.path.join(INPUT_DIR, "downsampling_kw_results.csv")
 PLOT_CSV = os.path.join(INPUT_DIR, "downsamples_plot_data.csv")
 GT_CSV = os.path.join(INPUT_DIR, "downsamples_gt_data.csv")
 
-# v8 and v9 draw the SAME figure. v9 exists only because the manifest gained
-# the three font fields below after v8 had already been written, and this
-# script refuses to overwrite an existing output directory. v9 is the one to
-# use; v8 is kept because nothing here deletes anything.
-OUTPUT_ROOT = "pairwise_overlay_output_2026-12-20_v9"
+# Output goes to the repository's trees, the same split the R drivers use:
+# figures with the figures, the table with the tables, the manifest in
+# provenance/. A rerun overwrites its own previous output, as every other
+# figure script here does.
+FIG_DIR = os.path.join(ROOT, "figures", "pairwise_overlay")
+TAB_DIR = os.path.join(ROOT, "output", "tables", "pairwise_overlay")
+INFO_DIR = os.path.join(ROOT, "provenance")
+
+
+def rel(path):
+    """A path as written in the repository, for printing."""
+    return os.path.relpath(os.path.abspath(path), os.path.abspath(ROOT))
 
 PANEL_RHO = "0.5"           # which Figure 4 facet to draw
 PANEL_RATE = "100"          # 100 = the complete-population condition = Figure 4
@@ -452,10 +463,8 @@ def draw(points, rungs, glyph, outstem, n_strata):
 
     for ext in ("png", "pdf"):
         path = f"{outstem}.{ext}"
-        if os.path.exists(path):
-            sys.exit(f"STOP: {path} already exists; refusing to overwrite")
         fig.savefig(path, dpi=300, facecolor="white")
-        print(f"  wrote {path}  sha256={sha256(path)[:16]}")
+        print(f"  wrote {rel(path)}  sha256={sha256(path)[:16]}")
     plt.close(fig)
 
 
@@ -511,7 +520,7 @@ def draw_ovals(fig, ax, points, rungs):
 # ==========================================================================
 
 def main():
-    print(f"\nReading from {INPUT_DIR}/")
+    print(f"\nReading from {rel(INPUT_DIR)}/")
     dunn, kw, plot_rows, gt_rows = load()
 
     n_strata = len({(r["Rho"], r["Downsample Rate (%)"]) for r in dunn})
@@ -547,16 +556,17 @@ def main():
     rungs = ladder(pooled, positions)
     print(f"\n  Connectors to draw: {len(rungs)}")
 
-    os.makedirs(OUTPUT_ROOT, exist_ok=False)
-    print(f"\nWriting into {OUTPUT_ROOT}/")
+    for d in (FIG_DIR, TAB_DIR, INFO_DIR):
+        os.makedirs(d, exist_ok=True)
+    print(f"\nWriting into {rel(FIG_DIR)}/, {rel(TAB_DIR)}/ and {rel(INFO_DIR)}/")
 
     draw(points, rungs, "ellipse",
-         os.path.join(OUTPUT_ROOT, "pairwise_overlay_ovals"), n_strata)
+         os.path.join(FIG_DIR, "pairwise_overlay_ovals"), n_strata)
     draw(points, rungs, "bracket",
-         os.path.join(OUTPUT_ROOT, "pairwise_overlay_brackets"), n_strata)
+         os.path.join(FIG_DIR, "pairwise_overlay_brackets"), n_strata)
 
     # The collapse table, so the figure's line weights are checkable by hand.
-    table = os.path.join(OUTPUT_ROOT, "pairwise_collapse_table.csv")
+    table = os.path.join(TAB_DIR, "pairwise_collapse_table.csv")
     with open(table, "w", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["population_a", "population_b", "verdict_pooled",
@@ -571,7 +581,7 @@ def main():
                         pv[0] if pv else "", pv[1] if pv else "",
                         pv[2] if pv else "",
                         strokes[v], STYLE[v]["color"]])
-    print(f"  wrote {table}  sha256={sha256(table)[:16]}")
+    print(f"  wrote {rel(table)}  sha256={sha256(table)[:16]}")
 
     manifest = {
         "generated": datetime.now().isoformat(timespec="seconds"),
@@ -636,10 +646,10 @@ def main():
             "font_stack": list(fs.FONT_STACK),
         },
     }
-    mpath = os.path.join(OUTPUT_ROOT, "PAIRWISE_OVERLAY_MANIFEST.json")
+    mpath = os.path.join(INFO_DIR, "PAIRWISE_OVERLAY_MANIFEST.json")
     with open(mpath, "w") as fh:
         json.dump(manifest, fh, indent=2)
-    print(f"  wrote {mpath}  sha256={sha256(mpath)[:16]}")
+    print(f"  wrote {rel(mpath)}  sha256={sha256(mpath)[:16]}")
     print("\nDone.\n")
 
 

@@ -1,0 +1,109 @@
+{
+  "generated": "2026-12-23T21:29:35",
+  "script": "pairwise_overlay_figure.py",
+  "script_sha256": "d89896c9ed2762f619514ae82a039928bef474d44173f0ecc5aea4c4f2272102",
+  "figure_style_sha256": "99961af586451ed51f0b12ddc8cd474550e01ed94e5a8bf0d53599959ec75c9e",
+  "inputs": {
+    "downsampling_dunn_results.csv": {
+      "sha256": "937548b686c757dc7b6f926d746a92df134a614605208569a00b744690cad120",
+      "bytes": 50815
+    },
+    "downsampling_kw_results.csv": {
+      "sha256": "f0f0ab85e22516d214f08d830bcb68da5c119f858d376d763f12ffcacc776783",
+      "bytes": 1921
+    },
+    "downsamples_plot_data.csv": {
+      "sha256": "469fbe58c2ca6812de74f40c20be800efd02ca62ba879e49e018de424b6a7fde",
+      "bytes": 21211
+    },
+    "downsamples_gt_data.csv": {
+      "sha256": "03d5788aa18072a07db6d88515f9fdd5edb8e521d46709f4195b2017f94073dd",
+      "bytes": 3290
+    }
+  },
+  "parameters": {
+    "panel_rho": "0.5",
+    "panel_downsample_rate": "100",
+    "excluded_populations": [
+      "all"
+    ],
+    "n_strata_pooled": 45,
+    "n_pairs_drawn": 10,
+    "collapse_rule": {
+      "never": {
+        "stroke": "solid",
+        "color": "#000000"
+      },
+      "sometimes": {
+        "stroke": "dash-dot",
+        "color": "#46515D"
+      },
+      "always": {
+        "stroke": "dotted",
+        "color": "#8B939D"
+      }
+    },
+    "connector_emphasis_ramp": {
+      "never": {
+        "stroke_pattern": "solid",
+        "color": "#000000",
+        "linewidth": 2.1,
+        "alpha": 0.92
+      },
+      "sometimes": {
+        "stroke_pattern": "dash-dot",
+        "color": "#46515D",
+        "linewidth": 1.3,
+        "alpha": 0.78
+      },
+      "always": {
+        "stroke_pattern": "dotted",
+        "color": "#8B939D",
+        "linewidth": 0.9,
+        "alpha": 0.6
+      }
+    },
+    "significance_column": "Significant (FDR 0.05)",
+    "significance_basis": "within-stratum Benjamini-Hochberg, alpha 0.05; the Bonferroni column in the Dunn CSV is computed but unused upstream",
+    "annotate_sometimes": false
+  },
+  "pooled_vs_panel_disagreements": [
+    {
+      "pair": [
+        "symptomatic_only",
+        "symptomatic_men"
+      ],
+      "pooled": "sometimes",
+      "this_panel": "never"
+    },
+    {
+      "pair": [
+        "symptomatic_men",
+        "high_activity_symptomatic_men"
+      ],
+      "pooled": "sometimes",
+      "this_panel": "always"
+    }
+  ],
+  "provenance_notes": [
+    "Panel order and colors copied from 11_19_gt_vs_phylo_complete_pops.R lines 87-109.",
+    "Pair canonicalization reuses the hierarchy in 11_19_downsampling_dunn_vis_ordering.R lines 24-25.",
+    "The `all` population is excluded per MK 2026-12-17; the published Supp Figure 2 drops it too, via filter(!grepl('^all', ...)).",
+    "Connectors pool across coverage levels; the panel itself is the 100% coverage condition. See pooled_vs_panel_disagreements."
+  ],
+  "environment": {
+    "python": "3.13.5",
+    "matplotlib": "3.10.0",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "font_family": "Arial",
+    "font_file": "/System/Library/Fonts/Supplemental/Arial.ttf",
+    "font_stack": [
+      "Arial",
+      "Helvetica",
+      "Helvetica Neue",
+      "Liberation Sans",
+      "Nimbus Sans",
+      "DejaVu Sans"
+    ]
+  }
+}

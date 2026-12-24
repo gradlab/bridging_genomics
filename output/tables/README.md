@@ -1,8 +1,8 @@
 # output/tables/
 
-Every table the analysis produces, one directory per analysis. Each directory
-is named for the `tag` that analysis files its manifest under, so a table and
-its manifest can be found from each other.
+Every table the analysis produces, one directory per analysis. Most are named
+for the `tag` the analysis files its manifest under, so a table and its
+manifest can be found from each other. The exceptions are noted below.
 
 | Directory | Written by | Behind |
 |---|---|---|
@@ -18,10 +18,24 @@ its manifest can be found from each other.
 | `gt_vs_phylo_allseq/` | `11_22_gt_vs_phylo_allseq.R` | Supplementary Figure 1 |
 | `gt_vs_phylo_downsamples/` | `12_19_gt_vs_phylo_downsamples.R` | Figure 6, Supplementary Figures 2 and 4, Supplementary Table 7 |
 | `summary_figures/` | `run_summary_figures.py` | the supplementary summary figures |
+| `pairwise_overlay/` | `pairwise_overlay_figure.py` | Supplementary Figure 3 |
 
-`ground_truth_bridging/` holds three analyses' output, so its filenames carry
-the analysis as a prefix: `gt_param_sweep_*` for the main ground-truth figure,
-`prop_hi_*` and `behav_prop_*` for the two sensitivity versions.
+`ground_truth_bridging/` is the first exception. It holds three analyses'
+output, so its filenames carry the analysis as a prefix: `gt_param_sweep_*`
+for the main ground-truth figure, `prop_hi_*` and `behav_prop_*` for the two
+sensitivity versions. Their manifests are filed separately, under
+`ground_truth_bridging`, `prop_hi_ground_truth` and `behav_prop_ground_truth`.
+
+`summary_figures/` is the second. Its manifests are named for what they record
+rather than for a tag: `SUMMARY_FIGURES_MANIFEST.txt` and
+`S6_DEGREE_TABLE_MANIFEST.txt`.
+
+`pairwise_overlay/` is the third, for the same reason — its manifest is
+`provenance/PAIRWISE_OVERLAY_MANIFEST.json`. See
+`figures/pairwise_overlay/README.md`.
+
+Those three are the only directories here written by Python; the rest come
+from R.
 
 ## Regenerating
 

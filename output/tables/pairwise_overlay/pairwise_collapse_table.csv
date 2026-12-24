@@ -1,0 +1,11 @@
+population_a,population_b,verdict_pooled,n_significant_pooled,n_strata_pooled,verdict_this_panel,n_significant_this_panel,n_strata_this_panel,line_style,line_color
+detected_only,symptomatic_only,never,0,45,never,0,1,solid,#000000
+symptomatic_only,symptomatic_men,sometimes,12,45,never,0,1,dash-dot,#46515D
+symptomatic_men,high_activity_symptomatic_men,sometimes,16,45,always,1,1,dash-dot,#46515D
+high_activity_symptomatic_men,random_subsample_high_activity,never,0,45,never,0,1,solid,#000000
+detected_only,symptomatic_men,never,0,45,never,0,1,solid,#000000
+symptomatic_only,high_activity_symptomatic_men,always,45,45,always,1,1,dotted,#8B939D
+symptomatic_men,random_subsample_high_activity,always,45,45,always,1,1,dotted,#8B939D
+detected_only,high_activity_symptomatic_men,always,45,45,always,1,1,dotted,#8B939D
+symptomatic_only,random_subsample_high_activity,always,45,45,always,1,1,dotted,#8B939D
+detected_only,random_subsample_high_activity,always,45,45,always,1,1,dotted,#8B939D

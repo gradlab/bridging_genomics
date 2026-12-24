@@ -22,6 +22,10 @@ can be compared directly.
 
 ## Config fields
 
+The three per-analysis configs define a list called `CONFIG`. The two meta
+configs define one called `META`, with a different set of fields; those are
+below.
+
 `tag` names the run. The manifest in `provenance/` is filed under it.
 
 `input_dir`, `phylo_csv` and `gt_csv` say which MASTER files to read. Each
@@ -43,5 +47,29 @@ the main analysis the five values of ρ are written in rather than read from
 the data, so a MASTER file that does not hold exactly those five raises an
 error instead of producing a figure with four.
 
+`fixed_params` is optional. It names the parameters an analysis holds fixed
+while it varies `group_col`, and those values are written into the manifest.
+Only `sens_behav_prop.R` sets it. Nothing is computed from it.
+
+`fig3_title` and `fig4_title` are optional overrides for two panel titles, and
+`output_base` is an older single-root alternative to `fig_dir` and `tab_dir`.
+None of the shipped configs set them.
+
 `figure_config.R` defines the contract and validates a config before the
 driver uses it.
+
+## Meta config fields
+
+`configs` lists two or more of the per-analysis configs above, by path.
+
+`fig_base` and `tab_base` are the roots for the shared-axis figures and
+tables; each analysis gets its own subdirectory under them. They have to
+differ from the per-analysis `fig_dir` and `tab_dir`, or a shared-axis figure
+would land on top of the independent-axis one. `run_figures_shared.R` resolves
+both and refuses to run if they collide.
+
+`tag` and `info_dir` work as they do above.
+
+`pad_frac` is the padding on the shared scale, as a fraction of the span
+(default 0.05). `clamp_zero` keeps the lower bound from falling below zero
+(default `TRUE`), since these are proportions.
