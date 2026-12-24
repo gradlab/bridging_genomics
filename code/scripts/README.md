@@ -19,9 +19,9 @@ The simulation figures have two entry points, one for a single simulation and
 one for a set. Both read the same five tables and share the same table and
 style layers.
 
-A schematic of it is in `figures/schematics/`, as
-[SVG](../../figures/schematics/pipeline_main_analysis_2026-12-19e.svg) and
-[PDF](../../figures/schematics/pipeline_main_analysis_2026-12-19e.pdf).
+![Plotting pipeline](schematic_plotting_pipeline.png)
+
+A vector version is in `schematic_plotting_pipeline.pdf`.
 
 The schematic predates `sim_io.py`, which now sits in the shared layer:
 `run_summary_figures.py`, `matching_figures.py` and `s6_degree_table.py` take
