@@ -1,12 +1,12 @@
 """
 Summary figures S1-S6 — thin renderers over the aggregated tables.
 
-Every number these draw is computed elsewhere and verified by a test suite.
-Nothing here computes a statistic; if a figure needs a number that is not in
-its table, the table is wrong, not the figure.
+Every number these draw is computed elsewhere. Nothing here computes a
+statistic; if a figure needs a number that is not in its table, the table is
+wrong, not the figure.
 
-HOUSE STYLE — MK's standing conventions
-----------------------------------------
+HOUSE STYLE
+-----------
 Fonts, type sizes, sentence case, legend placement and the page geometry all
 live in `figure_style.py` now, so this module and `diagnostic_figures.py`
 cannot drift apart again the way 170 and 160 dpi did. The rules themselves:
@@ -15,12 +15,12 @@ cannot drift apart again the way 170 and 160 dpi did. The rules themselves:
    of every figure. Not grid-on-some-panels, not a different alpha per figure.
 
 2. **Legends never cover content.** One legend per figure, down the RIGHT-hand
-   side, stacked vertically, in a band of its own (MK, 2026-11-24 — ggplot's
-   default place). A per-axes legend can always end up on top of a curve as the
+   side, stacked vertically, in a band of its own, which is ggplot's default
+   place. A per-axes legend can always end up on top of a curve as the
    data changes; a figure-level legend outside the panels cannot.
 
-3. **The subtitle sits at the very bottom, to be cropped off.** MK, 2026-11-24:
-   it is working text — how many simulations, what the smoothing was — that
+3. **The subtitle sits at the very bottom, to be cropped off.** It is working
+   text — how many simulations, what the smoothing was — that
    helps when looking through a folder of images and is not wanted in a
    published figure. A straight crop along the bottom removes it. So anything
    needed to PARSE the picture goes in the legend, which survives the crop.
@@ -31,8 +31,8 @@ cannot drift apart again the way 170 and 160 dpi did. The rules themselves:
    themselves -- the quartiles of three points sit between the lowest and
    highest -- so `show_band` can turn it off.
 
-OTHER CONVENTIONS, from figure-triage.md
------------------------------------------
+OTHER CONVENTIONS
+-----------------
   - Smoothing is a CENTERED moving average applied WITHIN each simulation
     before aggregating. Summary time series use 91 days (13 weeks); the
     per-simulation diagnostics keep 7. 91 is odd, so it has a true center.
@@ -68,8 +68,8 @@ def _figsize(w, h):
 WINDOW_START, WINDOW_END = 2000, 15649
 BURNIN_END = 11999
 
-# --- output resolution, MK 2026-11-24 ---------------------------------------
-# Was 170, which is a screen resolution. 300 is the floor most journals ask for
+# --- output resolution ------------------------------------------------------
+# 170 is a screen resolution. 300 is the floor most journals ask for
 # and what a figure needs to survive being placed in a document at full width.
 # A figure declared figsize=(16, 5) therefore lands at 4800 x 1500 pixels.
 DPI = 300
@@ -150,8 +150,8 @@ def _series_panel(ax, agg, per_sim, value_col, level=None, level_col="level",
     Gray works when a panel holds one series; with four behaviors on one panel
     it would be impossible to tell which behavior a gray line belonged to.
 
-    `show_band` defaults to OFF. MK, 2026-11-23: the IQR shading and the
-    burn-in shading were two overlapping things to parse at once, and with the
+    `show_band` defaults to OFF. The IQR shading and the burn-in shading were
+    two overlapping things to parse at once, and with the
     band gone the burn-in is the only shading on the figure. The quantiles are
     not lost -- `median`, `q25`, `q75` and `n_sims` are columns in the table
     written beside every figure.
@@ -173,9 +173,8 @@ def _extra_handles(show_sims=True, show_shade=True, show_band=False,
                    band_color=BAND, sim_color=SIMLINE):
     """The non-series legend entries.
 
-    MK, 2026-11-23, and more so since the subtitle moved to the crop band on
-    2026-11-24: everything needed to PARSE the image visually belongs in the
-    legend, because the subtitle is the part that gets cropped off. So the
+    Everything needed to PARSE the image visually belongs in the legend,
+    because the subtitle is the part that gets cropped off. So the
     faint per-simulation lines and the burn-in shading get real swatches.
 
     The subtitle then carries only what is not visual: how many simulations,
@@ -226,9 +225,9 @@ def draw_s1(agg_total, per_total, agg_group, per_group, path, n_sims=None,
 
     # Behavior colors and ordering come from figure_style, which is what
     # matching_figures and diagnostic_figures read too, so blue means the same
-    # behavior everywhere. MK, 2026-11-24: this CHANGED S1 -- it used to take
-    # its order from sorted(), which put MSM in blue. The diagnostics' order
-    # won, so WSM is blue now. An S1 made before that date will not match.
+    # behavior everywhere. This CHANGED S1 -- it used to take its order from
+    # sorted(), which put MSM in blue. The diagnostics' order won, so WSM is
+    # blue now. An older S1 will not match.
     bcol = fs.behavior_colors(CAT)
     present = {l.rsplit("_", 1)[0] for l in agg_group["level"].unique()}
     behaviors = [b for b in fs.BEHAVIOR_ORDER if b in present] + \
@@ -362,8 +361,8 @@ def draw_s5(agg, per_sim, path, n_sims=None, group_sizes=None,
             share_x_within_row=True):
     """Eight ECDF panels: row 1 all HIGH activity, row 2 all LOW activity.
 
-    MK, 2026-11-23. The previous order paired each behavior's high and low
-    panels, which made within-behavior comparison easy and across-behavior
+    The previous order paired each behavior's high and low panels, which made
+    within-behavior comparison easy and across-behavior
     comparison hard -- and forced a 0-30 panel next to a 0-0.9 panel in the same
     row. Grouping by activity level puts comparable x-ranges in each row, so the
     rows can share an axis, and makes the across-behavior scan readable. That
@@ -450,11 +449,11 @@ def draw_s6(agg, path, windows, n_sims=None, degrees=(0, 1, 2, 3, 4),
     """Degree distribution over time, one panel per degree, one line per window.
 
     `windows` is what the FIGURE draws. The table written beside it may carry
-    more -- W = 180 is computed and tabulated but not plotted (MK, 2026-11-23):
-    90 and 365 bracket it, and six lines per panel was too many. Detail belongs
+    more -- W = 180 is computed and tabulated but not plotted, because 90 and
+    365 bracket it and six lines per panel was too many. Detail belongs
     in the table, legibility in the figure.
 
-    "Degree" is MULTIGRAPH degree from 2026-11-24 on: the number of incident
+    "Degree" is MULTIGRAPH degree: the number of incident
     partnerships, parallel edges counted separately, so partnering twice with
     the same person inside the window is a degree of 2. The word is still the
     right one -- that is what degree means in a multigraph -- but the subtitle
@@ -463,16 +462,15 @@ def draw_s6(agg, path, windows, n_sims=None, degrees=(0, 1, 2, 3, 4),
     # The palette has six colors and the loop below indexes it with j % 6, so
     # a seventh window would silently draw in the same blue as the first.
     # Refuse rather than mislead: this is a figure where two lines sharing a
-    # color would look like a result. Added 2026-11-24 when W = 1825 took the
-    # sixth and last slot.
+    # color would look like a result. W = 1825 takes the sixth and last slot.
     if len(windows) > len(CAT):
         raise ValueError(
             f"{len(windows)} windows but only {len(CAT)} colors in CAT — "
             f"windows {windows[len(CAT):]} would repeat earlier colors. "
             f"Add colors to CAT or draw fewer windows.")
 
-    # Two rows of three, with the legend in the sixth cell. MK, 2026-11-24:
-    # five panels in a row was too tight. This is the ONE figure whose legend
+    # Two rows of three, with the legend in the sixth cell; five panels in a
+    # row was too tight. This is the ONE figure whose legend
     # is not in the right-hand band -- the grid leaves an empty cell, and a
     # legend there is both larger and nearer the panels than the band allows.
     # `layout(legend=False)` below reclaims the band so the panels get the

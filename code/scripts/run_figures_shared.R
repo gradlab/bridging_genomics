@@ -115,10 +115,9 @@ load_meta <- function(path) {
 
   # Resolve each listed config RELATIVE TO THE META FILE as well as to the
   # working directory. A meta config lists its siblings, so it must work
-  # wherever you run from -- this only ever worked before because I happened to
-  # run from the directory containing configs/. Found 2026-11-20 by mirroring
-  # MK's actual folder layout, where the code sits two levels below the root
-  # she runs from.
+  # wherever you run from -- it only ever worked before when run from the
+  # directory containing configs/, which is not where this code normally sits
+  # relative to the project root.
   meta_dir <- dirname(normalizePath(path, mustWork = FALSE))
   m$configs <- vapply(m$configs, function(p) {
     cands <- unique(c(p, file.path(meta_dir, p), file.path(meta_dir, basename(p))))
@@ -204,8 +203,8 @@ meta <- load_meta(META_PATH)
 #' lo..hi padded by pad_frac of the span, with the lower bound optionally
 #' prevented from going below zero.
 #'
-#' MK's rule, 2026-11-19: "clamp at 0 — part of the good thing about IQR is
-#' that it can't be negative." So the clamp is a FLOOR at zero, not a forced
+#' The clamp is at zero, because part of the point of an IQR here is that it
+#' cannot be negative. It is a FLOOR at zero, not a forced
 #' zero origin: an analysis whose envelope sits well above zero keeps a tight
 #' axis rather than being stretched down to the origin.
 pad_range <- function(lo, hi, pad_frac, clamp_zero) {

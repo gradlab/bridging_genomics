@@ -2,14 +2,14 @@
 FIGURE RUN — PROVENANCE
 ============================================================
 analysis tag   : sens_behav_prop
-written        : 2026-12-23 13:34:52 EST
+written        : 2026-12-23 22:06:40 EST
 working dir    : code/scripts
 
 CODE
   driver   : code/scripts/run_figures.R
-    sha256 : 08c9f1671c6c8783cac2b0d2cd3afe2538cfa932f3c3f7b65ec9b06e757954f3
+    sha256 : 019cebb0fc63a54acda34a35be8bb6d15d98a227846a2c4ce0be6fc9d50515cd
   helpers  : code/scripts/figure_plot_helpers.R
-    sha256 : a9b53acabb27c49b89b0d56968977146f33d2f4b1e6a88ef7b6df540b205fca0
+    sha256 : ee5b3fc50154c80f17809ad4ea373459c80c102fad1a4e11751aad1b9898b08f
   config   : code/scripts/configs/sens_behav_prop.R
     sha256 : 9cd85fadb3c2271c074ff35477c01b9d761be0c130a61513519a7f8cd26af844
 
@@ -50,7 +50,8 @@ ENVIRONMENT
   broom 1.0.10
   cowplot 1.2.0
 
-OUTPUTS (38 files)
+OUTPUTS (39 files)
+  bbf828017c0391d72caeb243bf8abb1237e1665b407dc8741208a539b6590452  README.md
   16476435fce1ab8bf61b76cb5188c9e45b7c5e9b5fd85ab8f9eac6514815bce2  sens_behav_prop__fig3_allseq_3panel.png
   228bfb52cde99665d86f11c6cc5b2e23d598346931a9f95968c0d47f01ea2172  sens_behav_prop__fig3_allseq_3panel.rds
   528ec0a766ffd17150353ebd0b5da8b3b3a154adbe46a9c857d4a9b6ddf947bb  sens_behav_prop__fig3_allseq_3panel.tiff

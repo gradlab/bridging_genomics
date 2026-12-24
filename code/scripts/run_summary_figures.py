@@ -35,11 +35,10 @@ import summary_figures as sf
 
 S6_WINDOWS = [1, 7, 28, 90, 180, 365, 1825]
 # What the FIGURE draws. W = 180 is computed and tabulated but not plotted
-# (MK, 2026-11-23): 90 and 365 bracket it and six lines per panel was too many.
+# because 90 and 365 bracket it and six lines per panel was too many.
 #
-# W = 1825 (five years) was previewed and left out on 2026-11-24, then added
-# back the same day. Two things to know about it, both recorded because they
-# are properties of the data and will not go away:
+# W = 1825 (five years) is included. Two things to know about it, both
+# properties of the data rather than of this choice:
 #   - It rescales degrees 2, 3 and 4+. Those panels have free y-axes, so the
 #     five shorter windows compress toward the bottom. That is the cost.
 #   - Its first 1,825 days are the window FILLING, not the network changing:
@@ -49,7 +48,7 @@ S6_WINDOWS = [1, 7, 28, 90, 180, 365, 1825]
 S6_FIGURE_WINDOWS = [1, 7, 28, 90, 365, 1825]
 
 # Smoothing for the SUMMARY time series (S1-S3). The per-simulation diagnostics
-# keep the 7-day window -- MK likes the day-to-day variation there -- but at a
+# keep the 7-day window, where the day-to-day variation is the point, but at a
 # 13,650-day x-axis a 7-day mean is a wall of ink and the median line is lost
 # inside it. Tested at 7 / 29 / 91 / 365 on the same data; 91 is where the
 # median, the band and the per-simulation lines become separable.
@@ -132,7 +131,7 @@ def main():
             dd = rc.build_rolling_day_distribution(iv, nodes)
             dd = dd[dd.day.isin(days)].copy()
             # Multigraph degree: rolling PARTNERSHIP count, so a repeat with
-            # the same person counts twice (MK, 2026-11-24). The column was
+            # the same person counts twice. The column was
             # renamed from n_partners when the definition changed, so a stale
             # caller fails loudly here instead of reading the wrong number.
             dd["degree"] = dd["n_partnerships"].clip(upper=4)
@@ -243,7 +242,7 @@ def main():
     for name, df in tables.items():
         df.to_csv(os.path.join(tabs_dir, f"{name}.csv"), index=False)
 
-    # The table that accompanies S6 (MK, 2026-11-24). It is NOT a summary of
+    # The table that accompanies S6. It is NOT a summary of
     # the figure: the figure spans the full run with the burn-in shaded, while
     # this is the OBSERVATION period only, days 12,000-15,649, which is exactly
     # ten years. Different question, so the two will not agree, and the table's
@@ -253,7 +252,7 @@ def main():
     # a 30-day stride over the full span and this needs every day of a
     # different window. A few seconds, and one code path shared with the
     # command-line version instead of two that could drift.
-    # M2 — matching success across these simulations (MK, 2026-11-24). An
+    # M2 — matching success across these simulations. An
     # across-simulations figure, so it belongs to this driver rather than to a
     # path of its own. It needs seeker_df.csv and unmatched_df.csv for EVERY
     # simulation: a median across an incomplete set would be quietly wrong, so

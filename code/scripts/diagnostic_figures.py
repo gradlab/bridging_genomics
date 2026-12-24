@@ -3,8 +3,8 @@ Per-simulation diagnostic figures, drawn from the tested table layer.
 
 These replace the plotting inside `10_20_plotting_script.py` for the figures
 the triage kept. The old script is NOT edited: it has copies on the cluster
-that have already produced output, and editing it would create exactly the
-local-vs-cluster divergence checklist item C6 tracks.
+that have already produced output, and editing it would create a local-vs-
+cluster divergence.
 
 WHAT THIS FIXES, relative to the old script
 --------------------------------------------
@@ -37,15 +37,15 @@ WHAT THIS FIXES, relative to the old script
 
 HOUSE STYLE
 -----------
-Same conventions as the summary figures, and from 2026-11-24 the same CODE:
-fonts, type sizes, sentence case, legend placement and page geometry all come
+Same conventions as the summary figures, and the same CODE: fonts, type
+sizes, sentence case, legend placement and page geometry all come
 from `figure_style.py`, so these and S1-S6 cannot drift apart again. One white
 backdrop with a faint grid, one legend per figure down the right-hand side,
 the subtitle along the very bottom where it can be cropped off, "activity"
 never "risk".
 
 Diagnostics keep the **7-day** centered mean, drawn bold over the raw daily
-values at low alpha -- MK's design, so the day-to-day variation stays visible.
+values at low alpha, so the day-to-day variation stays visible.
 They also keep the FULL span including the burn-in, because for a diagnostic
 the burn-in is the content.
 """
@@ -90,8 +90,8 @@ CAT = ["#2F5E9E", "#A8574E", "#2F7A5E", "#8A6BBF", "#C08A2E", "#4E8FA8",
 
 # The one ordering, from figure_style. It is ALSO the color order: the panels
 # below color by position in this list, and fs.behavior_colors builds its map
-# the same way, so the two cannot drift. MK settled on this order over S1's on
-# 2026-11-24, and S1 was changed to match rather than the other way round.
+# the same way, so the two cannot drift. This order won over S1's, and S1 was
+# changed to match rather than the other way round.
 BEHAVIOR_ORDER = fs.BEHAVIOR_ORDER
 
 
@@ -132,15 +132,15 @@ def _shade(ax):
 
 
 def _daily_with_mean(ax, days, values, color, show_raw=True):
-    """Raw daily at low alpha, 7-day centered mean bold over it. MK's design."""
+    """Raw daily at low alpha, 7-day centered mean bold over it."""
     if show_raw:
         ax.plot(days, values, color=color, alpha=.18, lw=.45, zorder=2)
     sm = agg.centered_moving_average(values, SMOOTH)
     ax.plot(days, sm, color=color, lw=1.4, zorder=3)
 
 
-# --- output resolution, MK 2026-11-24 ---------------------------------------
-# Was 160, a screen resolution. These are working figures for reading a single
+# --- output resolution ------------------------------------------------------
+# 160 is a screen resolution. These are working figures for reading a single
 # run, not manuscript figures, so they get the same 300 dpi but NOT a PDF each
 # -- 19 figures per simulation is already a lot of files. Set WRITE_PDF True if
 # a particular diagnostic needs to go into a document.
@@ -165,8 +165,8 @@ SUB_SHADE = "shaded band at left = transmission burn-in"
 def _extra_handles(show_raw=True, show_shade=True):
     """The non-series legend entries.
 
-    Since 2026-11-24 the subtitle lives in the crop band, so anything needed to
-    READ the figure has to be in the legend instead: what the faint line is,
+    The subtitle lives in the crop band, so anything needed to READ the
+    figure has to be in the legend instead: what the faint line is,
     what the bold one is, and what the shading means.
     """
     h = []
@@ -205,8 +205,8 @@ def _epi_panel(table, value_col, title, ylab, out_dir, name, tag,
     _shade(ax)
     _style(ax, None, "Day", ylab)
     # The raw daily values are only drawn when there are 1-2 levels; with more
-    # the panel is unreadable. The subtitle said otherwise on every figure
-    # regardless, which the legend made obvious — fixed 2026-11-24.
+    # the panel is unreadable. The subtitle used to say otherwise on every
+    # figure regardless, which the legend made obvious.
     smooth_note = SUB_RAW if show_raw else f"{SMOOTH}-day centered moving average"
     _header(fig, title,
             f"{tag}   ·   {smooth_note}   ·   {SUB_SHADE}{subtitle_extra}")
@@ -296,7 +296,7 @@ def draw_active_partnerships(active, out_dir, tag, top_n=5):
 
 
 def draw_durations(durations, out_dir, tag, sense="duration_in_window"):
-    """Figure 16, no activity split (MK 2026-11-23) and both senses available."""
+    """Figure 16, no activity split, both senses available."""
     d = durations[durations.duration_sense == sense]
     fig, axes = plt.subplots(1, 2, figsize=_figsize(12.5, 5.0))
     fig.patch.set_facecolor("white")
@@ -311,8 +311,8 @@ def draw_durations(durations, out_dir, tag, sense="duration_in_window"):
             f"   ·   {sense.replace('_', ' ')}"
             "   ·   y-axes and ranges are per-panel")
     # This figure had no legend at all, so the panel colors meant nothing on
-    # their own. MK, 2026-11-24: the legend has to carry what is needed to
-    # read the picture, since the subtitle is the part that gets cropped.
+    # their own. The legend has to carry what is needed to read the picture,
+    # since the subtitle is the part that gets cropped.
     _legend(fig, [Patch(facecolor=CAT[0], alpha=.85, label="casual (panel A)"),
                   Patch(facecolor=CAT[1], alpha=.85, label="steady (panel B)")])
     return {"partnership_duration_facets":
@@ -344,8 +344,8 @@ def draw_partner_counts(partner_counts, out_dir, tag, include_unpartnered=False)
             f"   ·   divided by {float(pc.n_years.iloc[0]):.3f} years"
             "   ·   EPISODES, not distinct partners   ·   axes are per-panel")
     # NOT "row 1 / row 2": the panels run WSM-hi, WSM-lo, MSW-hi, MSW-lo, ...
-    # so high and low alternate WITHIN each row. S5 was reordered on
-    # 2026-11-23 to group by activity level; this figure was not.
+    # so high and low alternate WITHIN each row. S5 was reordered to group
+    # by activity level; this figure was not.
     _legend(fig, [Patch(facecolor=CAT[0], alpha=.85, label="high activity"),
                   Patch(facecolor=CAT[3], alpha=.85, label="low activity")])
     return {"network_partner_counts":
@@ -359,9 +359,9 @@ def draw_partner_counts(partner_counts, out_dir, tag, include_unpartnered=False)
 def draw_max_concurrency(node_summary_derived, out_dir, tag, n_nodes_total):
     """Figure 26, with the zero bin restored and the first two bars LABELED.
 
-    MK: "what does it mean to have a maximum concurrency of 1? and why is there
-    no one in the 0 bucket?" Both came from the missing roster. 0 means never
-    partnered at all; 1 means partnered but never concurrent.
+    A maximum concurrency of 1, and an empty 0 bucket, both came from the
+    missing roster. 0 means never partnered at all; 1 means partnered but
+    never concurrent.
     """
     d = node_summary_derived
     mx = (d[d.n_days > 0].groupby("node_id")["n_partners"].max()

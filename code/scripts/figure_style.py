@@ -9,8 +9,8 @@ drifted to 170 and 160 dpi without anyone deciding they should differ. Every
 shared rule now lives here once; each figure module keeps thin wrappers so its
 own call sites do not change.
 
-MK's style decisions, 2026-11-24
----------------------------------
+Style decisions
+---------------
 1. **Helvetica.** `FONT_STACK` is tried in order and the first one installed
    wins. On this Mac that is the real system Helvetica. The fallbacks matter on
    the cluster, where Helvetica is usually absent -- a figure built there will
@@ -24,7 +24,7 @@ MK's style decisions, 2026-11-24
    Down the right-hand side, vertically centered, in a band reserved for it, so
    it cannot sit on top of a curve no matter what the data does. With `ncol=2`
    matplotlib fills COLUMN-WISE (first half of the entries down column one, the
-   rest down column two), which is the reading order MK asked for.
+   rest down column two), which is the intended reading order.
 
 4. **The subtitle is at the very bottom, with a gap above it**, so a straight
    crop along the bottom edge removes it and leaves the figure intact. It is
@@ -50,8 +50,8 @@ import matplotlib.font_manager as _fm
 # Font
 # --------------------------------------------------------------------------
 
-# Tried in order; matplotlib uses the first that is installed. Helvetica is
-# MK's choice; Arial is metrically compatible and present on most machines;
+# Tried in order; matplotlib uses the first that is installed. Arial is
+# metrically compatible with Helvetica and present on most machines;
 # DejaVu Sans ships with matplotlib and is the guaranteed last resort.
 FONT_STACK = ["Helvetica", "Helvetica Neue", "Arial", "Liberation Sans",
               "Nimbus Sans", "DejaVu Sans"]
@@ -78,8 +78,8 @@ def font_in_use():
 # Type sizes
 # --------------------------------------------------------------------------
 
-# One knob for all of it. 1.0 is the size MK settled on 2026-11-24; raise it if
-# a figure is going into a talk, lower it if a label starts colliding.
+# One knob for all of it. Raise it if a figure is going into a talk, lower it
+# if a label starts colliding.
 SCALE = 1.0
 
 _BASE = {
@@ -118,8 +118,8 @@ SUBTITLE_UP_IN = 0.10   # subtitle baseline, up from the bottom edge
 # Behavior colors — one mapping, so a color means one thing
 # --------------------------------------------------------------------------
 #
-# MK, 2026-11-24, settling a conflict raised the same day: THE DIAGNOSTICS'
-# ORDER WINS, and S1, M1 and M2 were changed to match it.
+# Settling a conflict between two mappings: THE DIAGNOSTICS' ORDER WINS, and
+# S1, M1 and M2 were changed to match it.
 #
 # There had been two mappings. S1's came from `draw_s1` calling
 # `sorted({...})` over the behavior names, which returns MSM, MSMW, MSW, WSM
@@ -127,8 +127,8 @@ SUBTITLE_UP_IN = 0.10   # subtitle baseline, up from the bottom edge
 # ["WSM", "MSW", "MSM", "MSMW"], which is a deliberate ordering. Blue
 # therefore meant MSM in S1 and WSM in every per-simulation diagnostic.
 #
-# The deliberate one was kept. S1's colors CHANGED as a result, so any S1
-# generated before 2026-11-24 has MSM in blue and the current one does not.
+# The deliberate one was kept. S1's colors CHANGED as a result, so an older
+# S1 has MSM in blue and the current one does not.
 #
 # Everything that colors by behavior reads this: summary_figures.draw_s1,
 # matching_figures (M1, M2) and diagnostic_figures, which now imports the
@@ -139,7 +139,7 @@ BEHAVIOR_ORDER = ["WSM", "MSW", "MSM", "MSMW"]
 # The time axis
 # --------------------------------------------------------------------------
 #
-# MK, 2026-11-24: every time-series figure starts at day 0, not at day 2,000,
+# Every time-series figure starts at day 0, not at day 2,000,
 # so the x-axis means the same thing on every figure and two of them can be
 # put side by side without rescaling one in your head.
 #
@@ -277,7 +277,7 @@ def legend_right(fig, handles, ink, ncol=1, labels=None):
 def _warn_if_clipped(fig, leg, labs):
     """Shout if a legend label runs off the right-hand edge of the figure.
 
-    Caught S4 on 2026-11-24, where "Casual (panel A), median" was being cut to
+    Caught S4, where "Casual (panel A), median" was being cut to
     "...media" and the figure still rendered and saved without complaint. A
     clipped label is a silent fault -- the image looks finished -- so it gets
     a warning on stderr rather than being left to be noticed by eye.

@@ -1,21 +1,21 @@
 ======================================================================
 SUMMARY FIGURES S1-S6 — PROVENANCE
 ======================================================================
-written      : 2026-12-23 16:54:00 EST
+written      : 2026-12-23 22:08:59 EST
 simulations  : ../../output/summary_figure_simulations/0.5_009, ../../output/summary_figure_simulations/0.5_017, ../../output/summary_figure_simulations/0.5_026, ../../output/summary_figure_simulations/0.5_037, ../../output/summary_figure_simulations/0.5_046, ../../output/summary_figure_simulations/0.5_060, ../../output/summary_figure_simulations/0.5_061, ../../output/summary_figure_simulations/0.5_066, ../../output/summary_figure_simulations/0.5_067, ../../output/summary_figure_simulations/0.5_090  (n = 10)
-elapsed      : 81.7s
+elapsed      : 84.6s
 
 CODE
   epidemiology_tables.py               9aac98d7efa8b4aef273d9535e9257eb897d8bd56760f3c97fb97e2c606d067f
   partnership_tables.py                702286e8fd3d0e9c6537bf32501a3cfe4b4d266ef2ef549e74d90a75b37664ab
-  concurrency_tables.py                5c7f99cc212824087ac1b5c95788a40b0f4378d20c9effbd12f20c5332d091ae
-  rolling_concurrency_tables.py        b1289a1da10b35aa09d1d27d42132af55b7db5136bf6f4092f97d836f81b0557
+  concurrency_tables.py                765ddf8692a505906c5a60e67c6508e77053bf13a5c0b7e84848559898f276d9
+  rolling_concurrency_tables.py        724be1029aa5f6cac8e78e8d1e6fe4c397e9635bd91485c2f1d229732fd57180
   aggregate_across_simulations.py      822136d8288539f4c3b2e7b4b0c9f5ce296c44c60dcc3f474bbf317031449a62
-  figure_style.py                      99961af586451ed51f0b12ddc8cd474550e01ed94e5a8bf0d53599959ec75c9e
-  matching_figures.py                  a1a2c8ee31d2679c751b8a55f7010790156a29ad6516b4313ebbd32eab449272
-  s6_degree_table.py                   686863c90bd485039c6c37f9b65ed790e095f2efe90cf1fada2e02a935322a80
-  summary_figures.py                   2a4061aff64b90e63333ce4052154b4f0c3037fbc314b215eabbb61bd61c880b
-  run_summary_figures.py               3a84949503fa09af07cd3f694d3554762e94772c26a2b4eb363a4627568d070f
+  figure_style.py                      72338a25e76e898f0fd1ce3066aee3528ea2ef063206ba34ba55888a8045b9ab
+  matching_figures.py                  aa97f4a2036e9b6d98924a4e9b68a774d66330e5d5345887131a3a7f83c11bb9
+  s6_degree_table.py                   1417b2be18df99512e5cb51d4308ef544a58735f014b62afd370381ee2dbdec9
+  summary_figures.py                   7573dbffd92a016e916c9cb788181d12d712bcf84cfa79294e500a2c1b2ea91e
+  run_summary_figures.py               47bdb9b0e8e2868dab0b0febac5389ee38f28b2bc716a15469644746a9bf0848
 
 WINDOW
   days 2000-15649 (13650 days, 37.3973 years)
@@ -175,7 +175,7 @@ OUTPUTS
   S6_degree_table_final_day.csv  773a34c705fd68b419b82ef344a79a9e2ee9f0fb11fd8fe1fb8d3c68c27b412a
   S6_degree_table_per_simulation.csv  56b5ade669da29c61f7067f4c5e532d3fddef9dd2c4f507d9c81ebbfd8088d9f
   S6_degree_table.txt  192c6c20b12655a3e9fed0049238022878fbd3cf6a4b319c37521714abe202bc
-  S6_DEGREE_TABLE_MANIFEST.txt  f8a250d21c18acfeb7f4d49dafdf6e0e86e94305a8e05fa804edf30b59b80284
+  S6_DEGREE_TABLE_MANIFEST.txt  e048b0f8b2841aaf3284c966ec2ecd76f06aeafad760e2c49e7a7b5383c4f3ff
   M2_matching_summary.png  b1a8aeed95bbb3b234712ac0ac31f26ae184bc9dd6ba114ef881c19640634ef8
   M_matching_by_group_all_simulations.csv  d2525e73624d3a657bf1a21fda1dd0aa5923c34b3f7d1c434ef355f6d104dc0f
   M_matching_series_per_simulation.csv  c1595997ba9c9d617aafb2c29b0b8d1f5edc12d3c94b73a0ed4d9c26eaf4ef4c

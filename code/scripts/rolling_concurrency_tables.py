@@ -21,14 +21,13 @@ so each partnership contributes ONE interval of output days per partner, and a
 node's distinct-partner count is piecewise constant between interval endpoints.
 Exact — not a sample, not an approximation.
 
-EPISODES, NOT DISTINCT PARTNERS — decided by MK, 2026-11-24
------------------------------------------------------------
+EPISODES, NOT DISTINCT PARTNERS
+-------------------------------
 Partnering twice with the same person inside the window counts as TWO. This is
 the convention `partnership_tables.py` already uses for the partner counts, and
 the convention `concurrency_tables.py` has always used for same-day concurrency
 (it emits one +1/-1 per partnership per node and never asks who the partner
-was). Until 2026-11-24 this module was the only one that deduplicated, so the
-three now agree.
+was). This module was the only one that deduplicated; the three now agree.
 
 The reason to count this way is that the quantity of interest is partnering
 activity, and in this model a repeat partnership is a fresh transmission
@@ -38,8 +37,8 @@ partnership with a new one. The contrary reading, that a degree is a count of
 neighbours, is the reason the module originally deduplicated; it is recorded
 here so the choice stays visible rather than looking like an oversight.
 
-How much it moves: measured 2026-11-24 on barometer_0.5_009, computing the
-whole distribution both ways. Share at 2 or more, episodes vs distinct:
+How much it moves, measured on one simulation by computing the whole
+distribution both ways. Share at 2 or more, episodes vs distinct:
 
     W=1  1.80 / 1.80    W=7  2.09 / 2.09    W=28  3.05 / 3.05
     W=90 5.02 / 5.02    W=365 10.05 / 10.05
@@ -81,8 +80,8 @@ import pandas as pd
 
 from concurrency_tables import WINDOW_START, WINDOW_END
 
-# MK, 2026-11-24: FALSE. Partnering twice with the same person inside the
-# window counts as two partnerships, matching the partner counts and same-day
+# FALSE. Partnering twice with the same person inside the window counts as
+# two partnerships, matching the partner counts and same-day
 # concurrency. See the module docstring for the reasoning and for how little
 # the numbers move. Setting this True restores the distinct-partner count; the
 # tests cover both paths against separate brute-force references.

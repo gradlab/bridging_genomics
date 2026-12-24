@@ -19,7 +19,7 @@ suppressPackageStartupMessages({
 })
 
 source("bridging_plot_helpers.R")   # was prop_hi_plot_helpers.R; renamed
-                                    # 2026-11-18, executable code identical
+                                    # executable code identical
 source("run_manifest.R")
 
 # ----------------------------------------------------------------------------

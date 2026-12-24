@@ -106,7 +106,7 @@ def main():
     paths.update(df_.draw_concurrency_mix(cns, figs, tagname))
     paths.update(df_.draw_infection_counts(T, N, figs, tagname))
 
-    # M1 — matching success for THIS simulation (MK, 2026-11-24). It belongs
+    # M1 — matching success for THIS simulation. It belongs
     # here rather than in a path of its own because it is a per-simulation
     # figure, which is what this driver is for. It needs seeker_df.csv and
     # unmatched_df.csv, which are optional simulator outputs: when they are

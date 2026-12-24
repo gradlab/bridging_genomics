@@ -2,14 +2,14 @@
 FIGURE RUN — PROVENANCE
 ============================================================
 analysis tag   : sens_prop_hi
-written        : 2026-12-23 13:34:42 EST
+written        : 2026-12-23 22:06:26 EST
 working dir    : code/scripts
 
 CODE
   driver   : code/scripts/run_figures.R
-    sha256 : 08c9f1671c6c8783cac2b0d2cd3afe2538cfa932f3c3f7b65ec9b06e757954f3
+    sha256 : 019cebb0fc63a54acda34a35be8bb6d15d98a227846a2c4ce0be6fc9d50515cd
   helpers  : code/scripts/figure_plot_helpers.R
-    sha256 : a9b53acabb27c49b89b0d56968977146f33d2f4b1e6a88ef7b6df540b205fca0
+    sha256 : ee5b3fc50154c80f17809ad4ea373459c80c102fad1a4e11751aad1b9898b08f
   config   : code/scripts/configs/sens_prop_hi.R
     sha256 : 8cb0e1008cb8916fb87daf90696f3eed15ccb841dc8c54dd449958edf1a39278
 
@@ -50,7 +50,8 @@ ENVIRONMENT
   broom 1.0.10
   cowplot 1.2.0
 
-OUTPUTS (38 files)
+OUTPUTS (39 files)
+  655997f162d7a068adad43e0991e4fac3ebc3dbb98608b600a79b46700f60aed  README.md
   51da22438737e5039e23526c9665cacc667a62ede2afa83e170af5342468de9c  sens_prop_hi__fig3_allseq_3panel.png
   406099c4bdb3d3d1d381ba694fba98e18bf3ec11515011d7b7f20d22b77454b4  sens_prop_hi__fig3_allseq_3panel.rds
   0d6605eebe350d9746e344f8251a1a98ad59f956209155889f0265e5c37e2885  sens_prop_hi__fig3_allseq_3panel.tiff

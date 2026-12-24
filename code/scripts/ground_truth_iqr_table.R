@@ -1,7 +1,6 @@
 #!/usr/bin/env Rscript
 # ===========================================================================
 # Ground-truth median and IQR, for all three bridging measures.
-# MK, 2026-12-21.  Checklist item R3.
 # ===========================================================================
 #
 # WHY THIS EXISTS

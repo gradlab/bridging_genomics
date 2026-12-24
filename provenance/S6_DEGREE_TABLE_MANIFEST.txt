@@ -1,15 +1,15 @@
 ======================================================================
 S6 DEGREE TABLE — PROVENANCE
 ======================================================================
-written      : 2026-12-23 16:54:00 EST
+written      : 2026-12-23 22:08:59 EST
 simulations  : ../../output/summary_figure_simulations/0.5_009, ../../output/summary_figure_simulations/0.5_017, ../../output/summary_figure_simulations/0.5_026, ../../output/summary_figure_simulations/0.5_037, ../../output/summary_figure_simulations/0.5_046, ../../output/summary_figure_simulations/0.5_060, ../../output/summary_figure_simulations/0.5_061, ../../output/summary_figure_simulations/0.5_066, ../../output/summary_figure_simulations/0.5_067, ../../output/summary_figure_simulations/0.5_090  (n = 10)
-elapsed      : 16.9s
+elapsed      : 17.1s
 
 CODE
-  concurrency_tables.py              5c7f99cc212824087ac1b5c95788a40b0f4378d20c9effbd12f20c5332d091ae
-  rolling_concurrency_tables.py      b1289a1da10b35aa09d1d27d42132af55b7db5136bf6f4092f97d836f81b0557
+  concurrency_tables.py              765ddf8692a505906c5a60e67c6508e77053bf13a5c0b7e84848559898f276d9
+  rolling_concurrency_tables.py      724be1029aa5f6cac8e78e8d1e6fe4c397e9635bd91485c2f1d229732fd57180
   partnership_tables.py              702286e8fd3d0e9c6537bf32501a3cfe4b4d266ef2ef549e74d90a75b37664ab
-  s6_degree_table.py                 686863c90bd485039c6c37f9b65ed790e095f2efe90cf1fada2e02a935322a80
+  s6_degree_table.py                 1417b2be18df99512e5cb51d4308ef544a58735f014b62afd370381ee2dbdec9
 
 PARAMETERS
   measurement period : days 12,000-15,649 (3,650 days = 10.0000 years)

@@ -4,8 +4,8 @@ Partner-matching success: M1 (one simulation) and M2 (across simulations).
     python3 -I matching_figures.py --sims 0.5_009 0.5_017 0.5_026 \
         --out matching_output
 
-MK, 2026-11-24: "rate of success in finding a partner when nodes are seeking,
-by high and low activity and behavior group."
+The rate of success in finding a partner when nodes are seeking, by high and
+low activity and behavior group.
 
 WHAT A "SEEKING EVENT" IS
 -------------------------
@@ -33,8 +33,8 @@ THE TWO DENOMINATORS, AND WHY THE PANELS COVER DIFFERENT DAYS
 That asymmetry is why panel B starts at day 0 and panel A does not. It is a
 property of what the simulator wrote, not a choice made here.
 
-VERIFIED BEFORE USE, 2026-11-24
---------------------------------
+VERIFIED BEFORE USE
+-------------------
   - `{b}_seekers == {b}_hi_seekers + {b}_lo_seekers` on all 15,650 days.
   - `seekers == matched + unmatched` per behavior per day on all 13,650 days
     of the window, tying seeker_df, unmatched_df and edge_df together.
@@ -72,7 +72,7 @@ WINDOW_START, WINDOW_END = 2000, 15649
 BURNIN_END = sf.BURNIN_END                 # 11,999
 
 # 91 days, the same window S1-S3 use, so a line here is read the same way as a
-# line there. MK, 2026-11-24. Note what it costs at the small end: MSMW seeks
+# line there. Note what it costs at the small end: MSMW seeks
 # about 1.2 times a day, so a 91-day window pools only ~110 seeking events and
 # that line is visibly noisier than WSM's. That is the data, not the smoother.
 SMOOTH = 91
@@ -92,8 +92,8 @@ def _tag(sim):
     `sim` is a DIRECTORY and may be a path: run_diagnostics.py is routinely
     given `--sim summary_plots/0.5_009`. Interpolating that straight into a
     filename puts a "/" in it, which silently becomes a directory separator
-    and then fails on a directory that does not exist. Fixed 2026-11-24 after
-    exactly that; the rest of run_diagnostics.py already used basename, and
+    and then fails on a directory that does not exist. The rest of
+    run_diagnostics.py already used basename, and
     this module did not.
     """
     return os.path.basename(str(sim).rstrip("/")) or str(sim)
@@ -149,8 +149,8 @@ def behavior_series(sim):
     """Match rate by behavior, per day, over the analysis window.
 
     Uses matched = seekers - unmatched, so edge_df is not involved. It COULD
-    therefore start at day 0, and an earlier version did. MK, 2026-11-24: start
-    at 2,000 like every other time series in this project, so the x-axis means
+    therefore start at day 0, and an earlier version did. It starts at 2,000
+    like every other time series in this project, so the x-axis means
     the same thing on every figure. The partnership burn-in is not plotted;
     the TRANSMISSION burn-in, 2,000-11,999, is shaded as usual.
     """
@@ -203,7 +203,7 @@ def draw_m1(smooth, path, sim):
     """Match rate over the window, one line per behavior. Nothing else.
 
     Panel A of the earlier version -- the eight behavior x activity groups --
-    is a TABLE now (MK, 2026-11-24). It was a single number per group with no
+    is a TABLE now. It was a single number per group with no
     time axis, so a figure was the wrong container for it.
     """
     fig, ax = plt.subplots(figsize=sf._figsize(12.5, 5.2))
@@ -337,8 +337,8 @@ def render_table(ALL, n_sims):
 # Entry points for the two drivers
 # --------------------------------------------------------------------------
 #
-# MK, 2026-11-24: the matching figures belong with the paths they share a
-# SCOPE with, not in a path of their own. M1 is per-simulation, so
+# The matching figures belong with the paths they share a SCOPE with, not in
+# a path of their own. M1 is per-simulation, so
 # run_diagnostics.py draws it; M2 is across simulations, so
 # run_summary_figures.py draws it. `main()` below still does both, for running
 # this module on its own.

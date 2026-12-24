@@ -175,11 +175,10 @@ fig4 <- build_population_comparison(
   title       = cfg$fig4_title
 )
 
-# MK, 2026-12-20: height 6 -> 4.5 (the published figure, and this driver until
-# today, saved 11 x 6). Width is unchanged on purpose — the right-hand legend
-# is the widest fixed element, so narrowing clips it while shortening does not.
-# Fonts and point size were scaled 1.2x inside build_population_comparison to
-# match; see github-triage.md.
+# Height 4.5, where the published figure saved 11 x 6. Width is unchanged on
+# purpose — the right-hand legend is the widest fixed element, so narrowing
+# clips it while shortening does not. Fonts and point size are scaled 1.2x
+# inside build_population_comparison to match.
 out$save_plot(fig4$plot, "fig4_complete_pops", width = 11, height = 4.5)
 out$save_table(fig4$data, "fig4_plot_data")
 
@@ -236,10 +235,9 @@ for (nm in names(ORIENTATIONS)) {
   # 14, and a title row occupying 8% of the height.
   #
   # rel_widths was 1.8 / 1.2, which made panel A half again as wide as panel B.
-  # MK, 2026-11-24: equal, matching the manuscript. The overall width stays 11
+  # They are equal here, matching the manuscript. The overall width stays 11
   # inches, so A narrows from 6.6 to 5.5 and B widens from 4.4 to 5.5.
-  # 11_22_regression_analysis.R:603 still has the 1.8 / 1.2 version; it is the
-  # superseded script this block replaced, and was not edited.
+  # superseded/11_22_regression_analysis.R still has the 1.8 / 1.2 version.
   fig3_A <- fig3_metric$plot +
     labs(title = NULL) + theme(plot.title = element_blank())
   fig3_B <- pA +
@@ -247,9 +245,9 @@ for (nm in names(ORIENTATIONS)) {
 
   fig3_aligned <- align_plots(fig3_A, fig3_B, align = "hv", axis = "b")
 
-  # MK, 2026-12-20: the panel labels and the assembly title went 14 -> 16,
-  # the same 1.2x applied to every font inside the two panels. Canvas stays
-  # 11 x 5; see github-triage.md for why it cannot shrink instead.
+  # The panel labels and the assembly title are 16 rather than 14, the same
+  # 1.2x applied to every font inside the two panels. The canvas stays 11 x 5
+  # rather than shrinking, because shrinking clips the legend.
   fig3_AB <- plot_grid(fig3_aligned[[1]], fig3_aligned[[2]],
                        ncol = 2, rel_widths = c(1, 1),
                        labels = c("A", "B"),
@@ -261,8 +259,8 @@ for (nm in names(ORIENTATIONS)) {
     fig3_AB, ncol = 1, rel_heights = c(0.08, 1))
 
   # Panel B's rightmost x tick label sits flush against the canvas edge: with
-  # the sham sweep it reaches the last pixel column (measured 2026-12-20, right
-  # margin 0 px of 3300). That was already true at the smaller fonts (4 px) and
+  # the sham sweep it reaches the last pixel column (right margin 0 px of
+  # 3300). That was already true at the smaller fonts (4 px) and
   # the 1.2x scale-up closed the gap. A canvas-level right margin keeps the
   # label whole without touching either panel's scales — never shrink the
   # limits to fit a label, which would clip the data instead.

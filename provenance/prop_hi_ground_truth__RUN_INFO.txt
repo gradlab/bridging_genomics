@@ -2,14 +2,14 @@
 ANALYSIS RUN — PROVENANCE
 ============================================================
 analysis tag   : prop_hi_ground_truth
-written        : 2026-12-23 15:43:07 EST
+written        : 2026-12-23 22:07:16 EST
 working dir    : code/scripts
 
 CODE
   script   : code/scripts/prop_hi_ground_truth_plots.R
-    sha256 : ae7fbe7eac27ed656310dce86a8331f6fcf9d863c680f1c9974222cf1a3b8dfa
+    sha256 : cc7c349e5469ab4d715f8c725c97be31657e7bfd6564e37bd92a942aec46de3a
   helper   : code/scripts/bridging_plot_helpers.R
-    sha256 : 555d029ffba427dec2bc5a0a6b9515337e3cefb8d15227718beb842d7895dd75
+    sha256 : 09f52b4114c173e44cc6b2011be2bcb38c3c8abfbfad33a5968ae3082666f0a7
   manifest : code/scripts/run_manifest.R
     sha256 : 4d289895132b99cfa305132e010855792c27a164a2b7f27eaa895e60ec46b1ad
 

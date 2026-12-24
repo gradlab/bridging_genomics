@@ -52,7 +52,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 # ---------------------------------------------------------------------------
-# Defaults chosen with MK on 2026-11-12
+# Defaults
 # ---------------------------------------------------------------------------
 DEFAULT_ARMS = [0.075, 0.15, 0.3]   # MSMW prop_hi; 0.15 is the published baseline
 DEFAULT_RHO = 0.5                   # p_MSMW_W held at baseline

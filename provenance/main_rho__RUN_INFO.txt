@@ -2,16 +2,16 @@
 FIGURE RUN — PROVENANCE
 ============================================================
 analysis tag   : main_rho
-written        : 2026-12-23 13:34:32 EST
+written        : 2026-12-23 22:06:08 EST
 working dir    : code/scripts
 
 CODE
   driver   : code/scripts/run_figures.R
-    sha256 : 08c9f1671c6c8783cac2b0d2cd3afe2538cfa932f3c3f7b65ec9b06e757954f3
+    sha256 : 019cebb0fc63a54acda34a35be8bb6d15d98a227846a2c4ce0be6fc9d50515cd
   helpers  : code/scripts/figure_plot_helpers.R
-    sha256 : a9b53acabb27c49b89b0d56968977146f33d2f4b1e6a88ef7b6df540b205fca0
+    sha256 : ee5b3fc50154c80f17809ad4ea373459c80c102fad1a4e11751aad1b9898b08f
   config   : code/scripts/configs/main_rho.R
-    sha256 : e5959d6c0296281124f26506e2ff875fa12727e34a60eebc1a70424ce12cb0b4
+    sha256 : b4ba086ae07f8c729c90fe86c40675ce5e22ce533b43c3aeeb9606837730a12a
 
 CONFIGURATION (as resolved, including defaults)
   group_col       : p_msmw_w
@@ -52,7 +52,7 @@ ENVIRONMENT
   broom 1.0.10
   cowplot 1.2.0
 
-OUTPUTS (38 files)
+OUTPUTS (39 files)
   0ead32216dcef528367f5dfc0f2df4dc56d56bc612d9e76f31f168bc9781ac8f  main_rho__fig3_allseq_3panel.png
   c962b9e38dba2738a7988ac68e26f04036471d23f8eecca1e7ae5f07b24f4ecc  main_rho__fig3_allseq_3panel.rds
   91867349fa804dd8b31f6e39b45757b0fd68a42652b9601988040ad17ce348a5  main_rho__fig3_allseq_3panel.tiff
@@ -82,6 +82,7 @@ OUTPUTS (38 files)
   38c9719832fa1ede82ee59ff5a79eb4f7fc598e242499c4f53dca9965938e121  main_rho__fig5_five_populations_row_gt_xaxis.tiff
   bec5c3a6a86e69a90627d896989b1fc2fe50f41bb531e98a23e8caea90df6c29  main_rho__fig5_five_populations_row_gt_yaxis.png
   aa3a0bdb2f95e20edae0d78486f3d7023e6a206ed7499337e0e658b087c77d8c  main_rho__fig5_five_populations_row_gt_yaxis.tiff
+  b8ce78d1402ee10a312c06a0e054d4d7d75c3734beedac538e5557069eacee60  README.md
   94ae6792f2ef32ccb4969b85dfdf16cc47aec28ff0be6f7d80040bda2480bb48  main_rho__fig3_allseq_differences_summary.csv
   f21567e31ee6674540104344c0c2914aba5a85f489fec05192fb1b41fa545f10  main_rho__fig3_allseq_plot_data.csv
   59d5847aa8ceda80eadcbce925205de0fff870870954c12ae0ba2193eea78858  main_rho__fig3_allseq_raw_differences.csv

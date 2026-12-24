@@ -238,8 +238,8 @@ def write_manifest(args, bridging_file, summary_df, shortfalls, missing,
 
     WHY THIS EXISTS
     ---------------
-    Until 2026-11-18 this script was the only stage in the pipeline that
-    produced an analysis artefact and recorded nothing about how. The screen
+    This script was previously the only stage in the pipeline that produced
+    an analysis artefact and recorded nothing about how. The screen
     driver writes a run manifest; the phylo controller records its invocation
     and hashes its inputs; the snakefile copies itself next to its output. The
     selection — which decides WHICH simulations enter the analysis, arguably

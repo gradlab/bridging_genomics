@@ -3,7 +3,7 @@
 # ============================================================================
 # Sourced by run_figures.R (one analysis) and run_figures_shared.R (several
 # analyses on common axes). It lives in its own file for one reason: the whole
-# point of the 2026-11-19 generalisation was that three copies of one body had
+# point of the generalisation was that three copies of one body had
 # drifted apart, and a second driver with its own copy of the config loader
 # would recreate that in a day.
 #
@@ -47,7 +47,7 @@
   p <- sub("^--file=", "", hit[1])
   # R encodes spaces in the --file= argument as "~+~", so a path containing a
   # directory like "Application Support" comes back as "Application~+~Support"
-  # and will not be found. Decode before using it. (Found by MK 2026-11-19.)
+  # and will not be found. Decode before using it.
   p <- gsub("~+~", " ", p, fixed = TRUE)
   dirname(normalizePath(p, mustWork = FALSE))
 }

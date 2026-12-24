@@ -61,10 +61,10 @@ POP_LABELS <- c(
 # Figure 4 includes ground truth as a seventh series; Figure 5 does not.
 METHOD_LEVELS <- c("ground_truth", POP_LEVELS)
 
-# MK, 2026-12-20: the "Phylo - " prefix was dropped from the six population
-# entries. The legend title now says "Sampling Scheme", which carries that
-# information, and the prefix repeated on every row was just making the legend
-# wide. "Ground Truth" was never prefixed and is unchanged.
+# The "Phylo - " prefix is dropped from the six population entries. The legend
+# title says "Sampling Scheme", which carries that information, and the prefix
+# repeated on every row only made the legend wide. "Ground Truth" was never
+# prefixed.
 #
 # Scope: METHOD_LABELS is used in exactly ONE place, the Figure 4 legend in
 # build_population_comparison. POP_LABELS, which it is built from, is left
@@ -383,7 +383,7 @@ load_bridging_data <- function(phylo_path, gt_path, group_col, coverage = 100) {
 # Plotmath cannot render arbitrary prose with spaces, so the labeller has to
 # switch with the mode: label_parsed for one, label_value for the other.
 
-# MK, 2026-12-20. Prose facet labels were being clipped by the strip box.
+# Prose facet labels are clipped by the strip box.
 # "MSMW share of population = 0.01" is 31 characters and does not fit a
 # one-of-three facet strip at any font size we use — it was already clipped in
 # the published figure at strip.text 10 on an 11 x 6 canvas, reading
@@ -433,15 +433,14 @@ facet_labeller_for <- function(parse_label) {
 # range. prop_hi spans 0.075-0.3, so the nudge is taken as a FRACTION of the
 # observed range instead of a fixed number.
 #
-# CORRECTED 2026-12-20. This comment previously claimed that offset_frac = 0.02
-# reproduced "roughly the original offset" at rho's range. It did not:
+# The default is 0.0111, the fraction that reproduces the published nudge at
+# rho's range:
 #
 #   original : 0.01 fixed, on a span of 0.90  ->  fraction 0.01111
-#   was      : 0.02 fraction, on a span of 0.90  ->  nudge 0.018, 1.8x wider
 #
-# MK noticed the red and blue points sitting further apart than in the published
-# figure, which is exactly this. The default is now 0.0111, the fraction that
-# reproduces the published nudge at rho's range.
+# An earlier default of 0.02 gave a nudge of 0.018 on the same span, 1.8x
+# wider, which showed as the red and blue points sitting further apart than in
+# the published figure.
 
 MEASURE_PANELS <- c("MSM.MSMW", "MSMW.MSW", "product")
 MEASURE_PANEL_LABELS <- c("Bridging Prop. 1", "Bridging Prop. 2",
@@ -532,9 +531,9 @@ build_allseq_comparison <- function(data,
       values = c("Ground Truth" = "#D73027",
                  "Sequences From All Infections" = "#4DDADA"),
       # The published Figure 3 legend reads "Source", not "Base Population".
-      # MK, 2026-12-20: restored. The OTHER "Base Population" legend in this
-      # file (build_regression_grid, ~line 820) is Figure 5's and is correct
-      # there — it really does list base populations. Do not sweep both.
+      # The OTHER "Base Population" legend in this file
+      # (build_regression_grid) is Figure 5's and is correct there — it really
+      # does list base populations. Do not sweep both.
       name = "Source"
     ) +
     # Legend key glyphs only. The plotted points keep their own size, so the
@@ -546,10 +545,10 @@ build_allseq_comparison <- function(data,
     theme(
       strip.background = element_rect(fill = "grey90", color = "black",
                                       linewidth = 0.5),
-      # MK, 2026-12-20: every size here was scaled 1.2x from the published
-      # figure's (11 / 12 / 10 / 11 / 10) so the text reads larger at the
-      # unchanged 11 x 5 canvas. Shrinking the canvas was the alternative and
-      # it clips the legend below ~11 in — see github-triage.md.
+      # Every size here is 1.2x the published figure's
+      # (11 / 12 / 10 / 11 / 10) so the text reads larger at the unchanged
+      # 11 x 5 canvas. Shrinking the canvas is the alternative, but it clips
+      # the legend below about 11 in.
       strip.text   = element_text(size = 13, face = "bold", color = "black"),
       axis.title   = element_text(size = 14, face = "bold"),
       axis.text    = element_text(size = 12),
@@ -719,17 +718,16 @@ build_population_comparison <- function(data,
 
   p <- ggplot(plot_df, aes(x = method, y = median_value,
                            color = method, fill = method)) +
-    # MK, 2026-12-20: point size was the geom default (1.5). The canvas is
-    # shortening 6 -> 4.5 in, so the points are enlarged with the fonts rather
-    # than left to shrink against the smaller panel. First tried 2.4, which MK
-    # judged a touch too big; 2.0 is the settled value.
+    # Point size was the geom default (1.5). The canvas is 4.5 in rather than
+    # 6, so the points are enlarged along with the fonts rather than left to
+    # shrink against the smaller panel. 2.4 was too big.
     geom_point(size = 2.0) +
     # The caps on the error bars ("cross hatches") were always being drawn —
     # geom_errorbar draws them by definition — but at linewidth 1.0 the cap and
     # the stem were the same visual weight on a 0.2-wide cap, so they read as a
     # plain vertical line. Fixed by making the cap wider and the stroke lighter
-    # rather than by adding anything. Width went 0.2 -> 0.35, which MK found too
-    # prominent, then -> 0.22, still too prominent; settled at 0.15.
+    # rather than by adding anything. Width is 0.15; 0.35 and 0.22 were both
+    # too prominent.
     # linewidth 1.0 -> 0.7, still below the published 0.8, which suits the
     # shorter canvas. The cap reads because of the LIGHTER STROKE, not because
     # of its width — which is why 0.15 is legible here while the original 0.2
@@ -737,13 +735,10 @@ build_population_comparison <- function(data,
     # again should drop linewidth, not width: below about 0.12 the cap stops
     # looking like a cap and starts looking like a rendering artifact.
     geom_errorbar(aes(ymin = q25, ymax = q75), width = 0.15, linewidth = 0.7) +
-    # MK, 2026-12-20: "Method" -> "Sampling Scheme". Unlike Figure 3's
-    # "Source", this is NOT a restoration — the published figure
-    # (11_19_gt_vs_phylo_complete_pops.R:135) also said "Method".
-    # MK confirmed the exact wording "Sampling Scheme" (not "Sample Scheme")
-    # on 2026-12-20, after being asked about the legend's first entry being
-    # "Ground Truth", which is not itself a sampling scheme. Settled; see
-    # github-triage.md. Do not "tidy" this back to Method or to Source.
+    # "Sampling Scheme", where the published figure said "Method". The exact
+    # wording is deliberate: not "Sample Scheme", and kept even though the
+    # legend's first entry is "Ground Truth", which is not itself a sampling
+    # scheme. Do not "tidy" this back to Method or to Source.
     scale_color_manual(values = COLOR_PALETTE, labels = METHOD_LABELS,
                        name = "Sampling Scheme") +
     # Legend key glyphs only; the plotted points keep the size set above.
@@ -755,10 +750,10 @@ build_population_comparison <- function(data,
     theme(
       strip.background = element_rect(fill = "grey90", color = "black",
                                       linewidth = 0.5),
-      # MK, 2026-12-20: every size scaled 1.2x from the published figure's
-      # (10 / 12 / 9 / 11 / 10), the same factor used on Figure 3, while the
-      # canvas shortens 6 -> 4.5 in. Net effect relative to the published
-      # figure is about 1.6x. Width stays 11 in: the legend sits on the right
+      # Every size is 1.2x the published figure's (10 / 12 / 9 / 11 / 10), the
+      # same factor used on Figure 3, while the canvas is 4.5 in rather than
+      # 6. Net effect relative to the published figure is about 1.6x. Width
+      # stays 11 in: the legend sits on the right
       # and its longest label is "Phylo - High Activity Symptomatic Men", so
       # narrowing is what would clip, not shortening.
       strip.text   = element_text(size = 12, face = "bold"),
@@ -774,9 +769,8 @@ build_population_comparison <- function(data,
       panel.spacing.x = unit(1.2, "lines"),
       panel.border = element_blank()
     ) +
-    # MK, 2026-12-20: y label "Bridging Value (Product)" -> "Bridging Metric",
-    # matching the Figure 3 metric panel. Also not a restoration — the
-    # published figure said "Bridging Value (Product)" too.
+    # y label is "Bridging Metric", matching the Figure 3 metric panel. The
+    # published figure said "Bridging Value (Product)".
     labs(x = "", y = "Bridging Metric", title = title)
 
   if (!is.null(y_limits)) {
@@ -1094,9 +1088,9 @@ build_regression_single <- function(fit,
     scale_y_continuous(limits = limits$y) +
     theme_classic() +
     theme(
-      # MK, 2026-12-20: 1.2x the published sizes (12 / 10), matching the
-      # Figure 3 metric panel so the two halves of the assembly agree. The
-      # R-squared / slope annotation above went 3.5 -> 4.2 by the same factor.
+      # 1.2x the published sizes (12 / 10), matching the Figure 3 metric
+      # panel so the two halves of the assembly agree. The R-squared / slope
+      # annotation above is 4.2 rather than 3.5 by the same factor.
       axis.title = element_text(size = 14, face = "bold"),
       axis.text  = element_text(size = 12),
       plot.background = element_rect(fill = "white", color = NA),

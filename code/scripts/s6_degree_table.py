@@ -4,10 +4,10 @@ The table that accompanies S6: degree distribution over the OBSERVATION period.
     python3 -I s6_degree_table.py --sims 0.5_009 0.5_017 0.5_026 \
         --out s6_table_output
 
-MK asked for this on 2026-11-24: "the median in the simulation period for % of
-nodes with degree 0, 1, 2, 3, or 4 or more with windows 1, 7, 28, 90, 365,
-1825, and over the full 10 years. Bc then you could see that only 2% are
-unpartnered over the whole period."
+The median over the simulation period of the share of nodes at degree 0, 1,
+2, 3, or 4 or more, for windows of 1, 7, 28, 90, 365 and 1825 days and over
+the full ten years -- so that, for instance, the share of nodes unpartnered
+across the whole period is readable off it.
 
 THE MEASUREMENT PERIOD
 ----------------------
@@ -31,7 +31,7 @@ different things:
       across simulations, the same order discipline the smoothing uses.
 
   AT THE FINAL DAY    — evaluated once, on day 15,649. For W = 3,650 this is
-      the exact thing MK asked for: the trailing 3,650-day window on the last
+      the quantity of interest: the trailing 3,650-day window on the last
       day covers days 12,000-15,649 and nothing else, so degree 0 there is
       "held no partnership at any point in the ten-year observation period".
       For smaller W it is just one day's value and is reported only so the
@@ -39,7 +39,7 @@ different things:
 
 THE 2% IS A DIFFERENT NUMBER AGAIN — read this before quoting it
 -----------------------------------------------------------------
-The 2.17% measured on 2026-11-24 is the share of nodes holding no partnership
+The 2.17% figure is the share of nodes holding no partnership
 anywhere in the FULL 13,650-day run, which is 37.4 years, not 10. Over a
 10-year window more nodes are idle, simply because it is a quarter of the time.
 This script prints both so they cannot be confused: the W = 3,650 degree-0
@@ -47,7 +47,7 @@ cell, and the full-span figure beside it.
 
 CONVENTION
 ----------
-Episodes, per MK's decision of 2026-11-24: partnering twice with the same
+Episodes: partnering twice with the same
 person inside the window counts as two. `rolling_concurrency_tables.COUNT_DISTINCT`
 is False and this script asserts that rather than assuming it.
 """
@@ -184,7 +184,7 @@ def render_report(A_MED, A_LAST, never_full, n_sims):
     def render(a, title, note):
         # The label column is 15 wide, not 10: "3,650 d (10 y)" is 14
         # characters and was overflowing, which shifted every cell on the two
-        # longest rows out of alignment. Caught 2026-11-24.
+        # longest rows out of alignment.
         W_LAB = 15
         out = [f"\n{title}", "=" * len(title), note, ""]
         head = f"   {'window':>{W_LAB}}  " + "  ".join(

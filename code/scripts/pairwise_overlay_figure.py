@@ -3,11 +3,11 @@
 Supp Figure 2 collapsed onto the Main Text Figure 4 rho = 0.5 panel.
 =====================================================================
 
-MK, 2026-12-17. One panel: the Figure 4 rho = 0.5 points (median + IQR for
-ground truth and each sampling population), with the Supp Figure 2 pairwise
-Dunn results summarized on top of it as connectors between pairs.
+One panel: the Figure 4 rho = 0.5 points (median + IQR for ground truth and
+each sampling population), with the Supp Figure 2 pairwise Dunn results
+summarized on top of it as connectors between pairs.
 
-THE COLLAPSE RULE (MK's, verbatim):
+THE COLLAPSE RULE:
 
     never significant  ->  solid
     always significant ->  dashed
@@ -16,11 +16,11 @@ THE COLLAPSE RULE (MK's, verbatim):
 "Sometimes" is the whole point of the figure: it is the cell where the published
 supplement needs eight facets and 45 boxes to say what one line weight says here.
 
-SCOPE, decided by MK 2026-12-17:
+SCOPE:
 
-  * Collapse over ALL 45 strata = 5 rho values x 9 downsample rates.
-    MK: "that's the point of the summary figure and will be clear in the caption."
-  * EXCLUDE the `all` population. MK: "there is no downsampling" for it -- it
+  * Collapse over ALL 45 strata = 5 rho values x 9 downsample rates. That is
+    the point of the summary figure, and the caption says so.
+  * EXCLUDE the `all` population. There is no downsampling for it -- it
     exists only in the 5 strata at 100% coverage, so its verdict would rest on a
     ninth of the evidence the other pairs have. Excluding it also matches the
     published Supp Figure 2, whose own viz script drops it with
@@ -29,9 +29,8 @@ SCOPE, decided by MK 2026-12-17:
     `All Infections` is still PLOTTED as a Figure 4 point. It simply gets no
     connectors. So does ground truth, which was never in the Dunn test at all.
 
-TWO VERSIONS, same ladder, same rule, different glyph -- that is the comparison
-MK asked for ("one version where there are ovals ... and one version where they
-are brackets instead with the same lineweight rules").
+TWO VERSIONS, same ladder, same rule, different glyph: one drawn with ovals
+and one with brackets, under the same line-weight rules.
 
 A CAVEAT THAT BELONGS IN THE CAPTION, not in this script's output:
 the panel drawn is the 100%-coverage condition, but the connectors pool over all
@@ -42,7 +41,8 @@ nine coverage levels. For two pairs those disagree --
 The run prints both scopes so the difference is visible, and the manifest
 records it.
 
-Writes into a NEW directory. Overwrites nothing.
+Writes into figures/pairwise_overlay/, output/tables/pairwise_overlay/ and
+provenance/. A rerun overwrites its own previous output.
 """
 
 import csv
@@ -64,7 +64,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import figure_style as fs
 
 # --------------------------------------------------------------------------
-# MK, 2026-12-20: why this script overrides the house font stack.
+# Why this script overrides the house font stack.
 #
 # Every `fontweight="bold"` in this file was silently rendering as REGULAR.
 # On this Mac the stack's first entry, Helvetica, is a .ttc that registers
@@ -119,14 +119,14 @@ def rel(path):
 PANEL_RHO = "0.5"           # which Figure 4 facet to draw
 PANEL_RATE = "100"          # 100 = the complete-population condition = Figure 4
 
-EXCLUDE_POPULATIONS = {"all"}   # MK 2026-12-17; see the docstring
+EXCLUDE_POPULATIONS = {"all"}   # see the docstring
 
-ANNOTATE_SOMETIMES = False  # MK 2026-12-17: no "k/n" labels on the connectors
+ANNOTATE_SOMETIMES = False  # no "k/n" labels on the connectors
 
-# MK 2026-12-19: shrink the canvas rather than enlarge the type. Matplotlib
-# font sizes are absolute POINTS, so a smaller figure makes every piece of text
-# bigger relative to the plot without touching a single font size -- which is
-# how MK does this. The two long x labels go to three lines to survive the
+# Shrink the canvas rather than enlarge the type. Matplotlib font sizes are
+# absolute POINTS, so a smaller figure makes every piece of text bigger
+# relative to the plot without touching a single font size. The two long x
+# labels go to three lines to survive the
 # narrower panel, and the legend band narrows to claw back width (the three
 # labels here are short, so the default 2.85in band was mostly empty).
 FIGSIZE = (11.6, 6.6)
@@ -162,11 +162,11 @@ POP_HIERARCHY = ["all", "detected_only", "symptomatic_only", "symptomatic_men",
 
 INK, MUTED, GRID = "#26303B", "#68727F", "#E4E7EC"
 
-# MK 2026-12-19: match Main Text Figure 4's ggplot `theme_classic()` look --
-# solid black axis lines, no grid, bold black labels, black text throughout.
+# Match Main Text Figure 4's ggplot `theme_classic()` look -- solid black axis
+# lines, no grid, bold black labels, black text throughout.
 TEXT_BLACK = "#000000"
 
-# MK 2026-12-17, in three passes:
+# Three channels carry the same distinction:
 #
 #  * "always differ" is DOTTED, not dashed -- dashed and dash-dot were the two
 #    hardest to tell apart, and "sometimes" carries the most information, so it
@@ -180,13 +180,9 @@ TEXT_BLACK = "#000000"
 #    emphasis runs never > sometimes > always on all three channels at once:
 #    stroke pattern, darkness, and weight.
 #
-# On alpha: MK asked on the previous pass to hold it fixed and ramp color
-# alone, then on this pass asked for "never" to be darker still. "never" is
-# already pure black, so color has nothing left to give -- the only remaining
-# lever for darker is opacity. Alpha therefore ramps on this pass, which
-# supersedes the hold-it-fixed instruction rather than contradicting it.
-# Black at 0.65 alpha on white renders about #595959; at 0.92 it is nearly true
-# black, which is the difference being asked for.
+# On alpha: "never" is already pure black, so color has nothing left to give
+# and opacity is the only remaining lever for making it darker still. Black at
+# 0.65 alpha on white renders about #595959; at 0.92 it is nearly true black.
 STYLE = {
     "never":     dict(linestyle="solid", color="#000000",
                       lw=2.1, alpha=0.92, label="Never differ"),
@@ -208,9 +204,8 @@ BRACKET_DROP_FRAC = 0.30    # bracket tick length, as a fraction of one step
 
 # Oval geometry, in INCHES.
 #
-# MK 2026-12-17: "I want them to actually circle the pairs directly like drawing
-# an oval around the two points." So the ovals are NOT on a ladder. Each one is
-# a tilted ellipse whose long axis runs along the line joining the two medians.
+# The ovals are NOT on a ladder. Each one circles its pair directly: a tilted
+# ellipse whose long axis runs along the line joining the two medians.
 #
 # Inches, not data units, because the two axes carry different quantities --
 # x is categorical position, y is a bridging metric -- so an ellipse specified
@@ -218,9 +213,8 @@ BRACKET_DROP_FRAC = 0.30    # bracket tick length, as a fraction of one step
 # to be. Inches are isotropic on the page, which is where the reader is.
 OVAL_END_PAD_IN = 0.26      # long axis, beyond each of the two points
 
-# MK 2026-12-17: "if they are between two points that are farther away from one
-# another, it should be a wider oval so the closer ones sit within the farther
-# ones." So the short axis GROWS with the pair's separation: a wide-span oval is
+# The short axis GROWS with the pair's separation, so that ovals around closer
+# pairs sit inside the ones around farther pairs. A wide-span oval is
 # fat enough for the narrow-span ovals sharing an endpoint to nest inside it,
 # instead of all ten being equally thin slivers crossing each other.
 OVAL_MINOR_BASE_IN = 0.22   # short axis for a pair with zero separation
@@ -251,7 +245,7 @@ def read_rows(path):
 
 
 def classify(flags):
-    """MK's three-way rule. `flags` is a list of booleans, one per stratum."""
+    """The three-way rule. `flags` is a list of booleans, one per stratum."""
     if not flags:
         return None
     s, n = sum(flags), len(flags)
@@ -356,8 +350,8 @@ def ladder(verdicts, positions):
 def classic_axes(ax, ylab):
     """ggplot2 `theme_classic()`, so this sits beside the published Figure 4.
 
-    MK 2026-12-19: "solid back axes and no grid lines, bold black axis labels,
-    black text." This deliberately departs from `figure_style.style_axes`,
+    Solid back axes, no grid lines, bold black axis labels, black text. This
+    deliberately departs from `figure_style.style_axes`,
     whose house look is a faint gray grid with muted gray furniture -- the
     point here is to match the manuscript figure, not the working-figure
     style, so the grid is off and everything is black.
@@ -429,8 +423,7 @@ def draw(points, rungs, glyph, outstem, n_strata):
     ax.set_xticklabels([p[1] for p in points], fontsize=fs.size("tick") + 1.0,
                        color=TEXT_BLACK)
 
-    # MK, 2026-12-20: "Bridging Value (Product)" -> "Bridging Metric", matching
-    # the y label now used on Figures 3 and 4.
+    # "Bridging Metric", matching the y label used on Figures 3 and 4.
     classic_axes(ax, ylab="Bridging Metric")
 
     # Listed dark -> light, so the key itself shows the ramp in the order the
@@ -637,10 +630,10 @@ def main():
             "python": sys.version.split()[0],
             "matplotlib": matplotlib.__version__,
             "platform": platform.platform(),
-            # MK, 2026-12-20: record the font. It is no longer incidental --
-            # the stack is overridden at the top of this file precisely so
-            # that bold renders, and a rebuild on a machine without Arial
-            # would silently lose that again.
+            # Record the font. It is not incidental -- the stack is
+            # overridden at the top of this file precisely so that bold
+            # renders, and a rebuild on a machine without Arial would
+            # silently lose that again.
             "font_family": fs.font_in_use()[0],
             "font_file": fs.font_in_use()[1],
             "font_stack": list(fs.FONT_STACK),

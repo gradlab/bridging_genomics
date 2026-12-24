@@ -7,7 +7,7 @@ deliberately so the computation can be tested without touching disk.
 
 THE WINDOW
 ----------
-Decided 2026-11-23: the FULL partnership span, days 2,000-15,649 (13,650 days).
+The FULL partnership span, days 2,000-15,649 (13,650 days).
 Concurrency describes the network, like the partnership figures, and those run
 from the first partnership to the end of the simulation.
 
@@ -55,7 +55,7 @@ from datetime import datetime
 import numpy as np
 import pandas as pd
 
-# The analysis window. Decided 2026-11-23: the FULL partnership span.
+# The analysis window: the FULL partnership span.
 #
 # Concurrency is a description of the network, like the partnership figures,
 # and those run from the first partnership to the end of the simulation. An

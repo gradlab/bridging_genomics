@@ -196,8 +196,7 @@ ggsave(file.path(FIGURES_DIR, "02_behav_prop_bridging_summary_large.tiff"),
 # ----------------------------------------------------------------------------
 # Separation between arms
 # ----------------------------------------------------------------------------
-# The question the screen exists to answer. Numbers only; reading them is
-# MK's job.
+# The question the screen exists to answer. Numbers only; no interpretation.
 
 message("\n", strrep("=", 70))
 message("BRIDGING METRIC BY ARM")

@@ -11,7 +11,7 @@
 # Generalised from create_bridging_plots_single() in 11_19_helper_functions.R,
 # with the swept parameter passed in rather than hardcoded as p_msmw_w.
 #
-# MK's original function is NOT modified. This is a separate function with a
+# The original function is NOT modified. This is a separate function with a
 # different name, so both can coexist and the published figures stay
 # reproducible from the original code.
 #
@@ -82,7 +82,7 @@ create_bridging_plots_grouped <- function(
   # NULL means each panel of B carries its OWN y-axis title, matching its strip
   # ("Bridging Prop. 1", "Bridging Prop. 2", "Bridging Metric"), as the main
   # text's Figure 2 does. Pass a single string to put that one label on all
-  # three instead, which is what this did before 2026-11-29.
+  # three instead, which is what earlier versions did.
   summary_ylab     = NULL,
   errorbar_width   = NULL
 ) {
