@@ -541,7 +541,7 @@ def main():
         for pair, pooled_v, panel_v in disagree:
             print(f"    {pair[0]} | {pair[1]}: pooled={pooled_v}, "
                   f"panel={panel_v}")
-        print("  The figure draws the POOLED verdict, as MK specified. "
+        print("  The figure draws the POOLED verdict. "
               "This belongs in the caption.")
 
     points = panel_points(plot_rows, gt_rows)
@@ -621,7 +621,7 @@ def main():
             "11_19_gt_vs_phylo_complete_pops.R lines 87-109.",
             "Pair canonicalization reuses the hierarchy in "
             "11_19_downsampling_dunn_vis_ordering.R lines 24-25.",
-            "The `all` population is excluded per MK 2026-12-17; the published "
+            "The `all` population is excluded; the published "
             "Supp Figure 2 drops it too, via filter(!grepl('^all', ...)).",
             "Connectors pool across coverage levels; the panel itself is the "
             "100% coverage condition. See pooled_vs_panel_disagreements.",
