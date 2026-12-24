@@ -185,7 +185,8 @@ published orientation; `gt_yaxis` is `lm(gt ~ phylo)`.
 | S5 | not generated — drawing; `figures/schematics/pipeline_main_analysis_2026-12-19e.pdf` |
 | S6–S12 | `run_summary_figures.py`, driving `summary_figures.py`, `matching_figures.py` and the table layer; output in `figures/summary_figures/` |
 | S13, S17 | `prop_hi_ground_truth_plots.R`, `behav_prop_ground_truth_plots.R` |
-| S14–S16, S18–S20 | `sensitivity_prop_hi_figures.R`, `sensitivity_behav_prop_figures.R` |
+| S14–S16 | `run_figures.R` with `configs/sens_prop_hi.R` |
+| S18–S20 | `run_figures.R` with `configs/sens_behav_prop.R` |
 
 ### Supplementary tables
 

@@ -159,13 +159,14 @@ Each is run on its own, from this directory, and writes its own manifest.
 
 Several scripts here run on the cluster rather than locally, driven by the
 snakefiles in `code/snakefiles/`. They are kept with the rest of the code
-rather than split off, because the pipeline reads as one thing:
+rather than split off, so the pipeline reads as one thing.
 
 `10_16_core_sim.py` runs a simulation. `10_21_build_hybrid_transmission_tree.py`,
 `10_26_infection_filtering_downsampling.py`, `10_27_extract_tip_dates.py` and
 `10_27_extract_tip_states.py` prepare its output for phylogenetic inference.
-`10_30_ground_truth_bridging.py`, `10_30_sampled_bridging.py` and
-`10_30_treetime_bridging.py` compute bridging three ways.
+`10_30_ground_truth_bridging.py` computes bridging from the simulated network
+and `10_30_treetime_bridging.py` from the ancestral state reconstruction;
+`10_30_sampled_bridging.py` is also here.
 `11_7_aggregate_all_bridging_results.py` and `12_7_filtering_analysis.py`
 aggregate across runs into the `MASTER_*.csv` files under
 `output/main_analysis_rho/`.
